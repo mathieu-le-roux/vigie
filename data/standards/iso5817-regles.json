@@ -1,0 +1,25 @@
+{
+  "_source": "ISO 5817:2023, tableau 1 (niveaux de qualité B, C, D ; B = le plus exigeant). Résumé pour la démo : vérifier sur une copie officielle de la norme avant tout usage réel.",
+  "_usage": "Le calcul de conformité est fait par le code à partir de ces règles, jamais par le modèle. null = non admis à ce niveau.",
+  "rules": [
+    {
+      "id": "S:ISO5817-2017",
+      "iso6520_ref": "2017",
+      "name_fr": "Pore débouchant",
+      "measure": "d = diamètre maximal du pore (mm)",
+      "by_thickness": [
+        { "t_min_mm": 0.5, "t_max_mm": 3.0, "levels": { "D": { "d_max_rel_to_s": 0.3 }, "C": null, "B": null } },
+        { "t_min_exclusive_mm": 3.0, "levels": { "D": { "d_max_rel_to_s": 0.3, "d_max_abs_mm": 3.0 }, "C": { "d_max_rel_to_s": 0.2, "d_max_abs_mm": 2.0 }, "B": null } }
+      ],
+      "excerpt_fr": "Pore débouchant (2017), épaisseur supérieure à 3 mm. Niveau D : d ≤ 0,3 s, max 3 mm. Niveau C : d ≤ 0,2 s, max 2 mm. Niveau B : non admis."
+    },
+    {
+      "id": "S:ISO5817-100",
+      "iso6520_ref": "100",
+      "name_fr": "Fissure",
+      "levels": { "D": null, "C": null, "B": null },
+      "excerpt_fr": "Fissure (100) : non admise, quel que soit le niveau de qualité."
+    }
+  ],
+  "_todo": "Autres familles du banc d'essai (5011 caniveau, 401 manque de fusion) : saisir les valeurs depuis la norme. Ne pas les inventer."
+}

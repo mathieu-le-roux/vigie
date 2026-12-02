@@ -1,0 +1,13 @@
+{
+  "_note": "Registre fictif. En production, cette donnée vient du PLM ou de l'ERP du chantier via un connecteur.",
+  "pieces": {
+    "L-27": { "designation": "Raidisseur longitudinal L-27", "bloc": "412", "materiau": "DH36", "epaisseur_mm": 12, "structure": "primaire", "niveau_iso5817": "C", "zone_classee_securite": false },
+    "L-21": { "designation": "Raidisseur longitudinal L-21", "bloc": "412", "materiau": "DH36", "epaisseur_mm": 10, "structure": "primaire", "niveau_iso5817": "C", "zone_classee_securite": false }
+  },
+  "dmos": {
+    "S4-135-012": { "procede_iso4063": "135", "procede_nom": "MAG, fil plein", "assemblage": "bout à bout", "materiau": "DH36", "epaisseurs_mm": [8, 15], "position": "PA (à plat)" }
+  },
+  "postes": {
+    "S4": { "atelier": "coque", "chef_equipe": "Chef d'équipe soudure S4", "ingenieur_soudage": "Ingénieur soudage (IWE)" }
+  }
+}

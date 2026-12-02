@@ -1,0 +1,42 @@
+{
+  "_note": "Vérifier CHAQUE identifiant et CHAQUE prix sur https://docs.mistral.ai/models avant usage. Les prix servent uniquement à estimer le coût affiché ; les mettre à jour depuis la doc.",
+  "tiers": {
+    "api": {
+      "label": "API Mistral",
+      "vision": "mistral-medium-3-5",
+      "ocr": "mistral-ocr-4-1",
+      "stt": "voxtral-mini-transcribe-3-0",
+      "honest_note": null
+    },
+    "site": {
+      "label": "Sur site",
+      "vision": "mistral-small-2603",
+      "ocr": "mistral-ocr-4-1",
+      "stt": "voxtral-mini-transcribe-3-0",
+      "honest_note": "Démo : mêmes poids ouverts (Small 4, Apache 2.0) appelés via l'API. En production : servis sur un nœud GPU du chantier."
+    },
+    "bord": {
+      "label": "Hors réseau",
+      "vision": "A_VERIFIER: identifiant API de Ministral 3 14B (ex. ministral-14b-latest)",
+      "ocr": "mistral-ocr-4-1",
+      "stt": "voxtral-mini-transcribe-3-0",
+      "honest_note": "Démo : mêmes poids ouverts (Ministral 3 14B, Apache 2.0) appelés via l'API. En production : sur le poste durci, sans réseau."
+    },
+    "ref": {
+      "label": "Référence externe",
+      "provider": "openai-compatible",
+      "base_url": "A_DEFINIR",
+      "vision": "A_DEFINIR: un modèle vision open-weight non Mistral",
+      "optional": true
+    }
+  },
+  "prices_usd_per_million_tokens": {
+    "mistral-medium-3-5": { "input": 1.5, "output": 7.5 },
+    "mistral-small-2603": { "input": 0.15, "output": 0.6 },
+    "ministral-3-14b": { "input": 0.2, "output": 0.2 }
+  },
+  "ocr_usd_per_1000_pages": { "plain": 4, "annotated": 5 },
+  "stt_usd_per_minute": "A_VERIFIER sur la page du modèle Voxtral",
+  "budget_eur": { "per_operation_ask_above": 2, "project_total_max": 10 },
+  "image_quality": { "sharpness_threshold": "A_CALIBRER avec les photos 017 (nette) et 018 (floue)" }
+}

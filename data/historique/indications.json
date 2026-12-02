@@ -1,0 +1,8 @@
+{
+  "_note": "Historique fictif des NCR, pour la détection de récurrence (PQ-SOUD-07 §7.1).",
+  "indications": [
+    { "date": "2026-12-02", "poste": "S4", "iso6520_ref": "2017", "ncr": "NC-2026-0412-009" },
+    { "date": "2026-12-03", "poste": "S2", "iso6520_ref": "5011", "ncr": "NC-2026-0412-011" },
+    { "date": "2026-12-04", "poste": "S4", "iso6520_ref": "2017", "ncr": "NC-2026-0412-013" }
+  ]
+}
