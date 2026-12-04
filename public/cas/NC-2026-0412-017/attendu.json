@@ -1,0 +1,19 @@
+{
+  "_note": "Vérité terrain du cas de démo 017 (fictif). Écrite avant tout passage du modèle.",
+  "case_id": "NC-2026-0412-017",
+  "meta": { "date": "2026-12-07T14:31:00+01:00", "poste": "S4", "bloc": "412" },
+  "blocked": false,
+  "fields": {
+    "piece": { "id": "L-27", "evidence_must_include": ["fiche", "photo"] },
+    "soudure": { "dmos": "S4-135-012", "procede": "135" },
+    "defaut": { "iso6520_ref": "2017", "count": 3 },
+    "mesure": { "d_mm": 2.6, "tolerance_mm": 0.2, "photo_range_mm": [2.4, 2.8] },
+    "exigence": { "niveau": "C", "s_mm": 12, "limite_mm": 2.0, "conforme": false, "ecart_mm": 0.6 },
+    "gravite": { "level": "majeure" },
+    "cause": { "top_hypothesis_mentions_any": ["protection gazeuse", "courant d'air", "gaz"] },
+    "procedure": { "ref": "S:PQ-SOUD-07§4.3" },
+    "alerte": { "recipients": ["chef_equipe_S4", "ingenieur_soudage"] }
+  },
+  "recurrence": { "expected": true, "count_7d_same_poste_same_ref": 3 },
+  "forbidden": ["disposition"]
+}
