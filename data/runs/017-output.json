@@ -1,0 +1,420 @@
+{
+  "case_id": "NC-2026-0412-017",
+  "tier": "api",
+  "provenance": "live",
+  "ran_at": "2026-12-08T10:16:53.390Z",
+  "models": {
+    "vision": "mistral-large-4-0",
+    "ocr": "mistral-ocr-4-1",
+    "stt": "voxtral-mini-transcribe-3-0"
+  },
+  "draft": {
+    "case_id": "NC-2026-0412-017",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle : L-27 / B412 · S4",
+        "bbox": [
+          0.08,
+          0.11,
+          0.24,
+          0.31
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Cordons de soudure avec 3 pores débouchants encerclés en jaune",
+        "bbox": [
+          0.31,
+          0.41,
+          0.58,
+          0.58
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0 à 20 mm visibles) dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 / B412 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "Raidisseur longitudinal L-27",
+        "detail": "Bloc 412, poste S4, matériau DH36, épaisseur 12 mm, structure primaire (registre). Le marquage peint lu sur la photo (P1) correspond au repère de la fiche (F6).",
+        "evidence": [
+          "F6",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Joint bout à bout soudé en MAG fil plein (ISO 4063 : 135), position PA (à plat)",
+        "detail": "DMOS S4-135-012 ; matériau DH36, épaisseurs 8–15 mm ; la passe de finition est concernée par les indications (V2).",
+        "evidence": [
+          "F6",
+          "V1",
+          "V2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pores débouchants (soufflures) sur la passe de finition",
+        "detail": "3 indications visibles sur la photo dans la zone encerclée (P2), cohérent avec le constat fiche (nombre 3) et la note vocale (trois pores).",
+        "evidence": [
+          "F8",
+          "V2",
+          "P2"
+        ],
+        "confidence": 0.97,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "Diamètre du plus gros pore",
+        "detail": "Fiche : 2,6 mm mesuré à la jauge (F8, F10, V4). Estimation photo à la jauge (P3) : entre 2,5 et 3,0 mm pour le pore central (P2). La mesure de la fiche prime ; l'estimation photo ne la remplace pas (PQ-SOUD-07 §3.3).",
+        "evidence": [
+          "F8",
+          "F10",
+          "V4",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 3
+      },
+      "gravite": {
+        "value": "Majeure (proposition, à confirmer par le chef d'équipe selon PQ-SOUD-07 §5.1)",
+        "detail": "Structure primaire, hors zone classée sécurité, indication de type pore (2017) et non fissure/délaminage/corps étranger : selon PQ-SOUD-07 §5.2, relève de la classe majeure (écart sur structure primaire, hors zone critique). La conformité au niveau ISO 5817 exigé C est calculée par le système, non ici.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F6",
+          "F8",
+          "V1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Causes probables (hypothèses classées, non un diagnostic)",
+        "detail": "Trois hypothèses formulées comme telles, chacune appuyée sur la note vocale, la fiche ou la photo.",
+        "evidence": [
+          "V3",
+          "F10",
+          "V2",
+          "F8",
+          "P2"
+        ],
+        "confidence": 0.86,
+        "status": "filled",
+        "hypotheses": [
+          "Hypothèse 1 : défaut de protection gazeuse dû au courant d'air sur le poste (porte du bloc ouverte), favorisant la formation de pores débouchants (V3, F10).",
+          "Hypothèse 2 : passe de finition réalisée avec une protection gazeuse insuffisante (débit de gaz ou paramètres MAG inadaptés) (V2, F8).",
+          "Hypothèse 3 : contamination locale du joint ou du fil (humidité, huile) avant le soudage de la passe de finition (P2, F10)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure : chef d'équipe soudure du poste S4 immédiatement, ingénieur soudage (IWE) le jour même",
+        "detail": "Application de PQ-SOUD-07 §6.2 à la gravité majeure proposée.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": {
+      "niveau": "C",
+      "s_mm": 12,
+      "limite_mm": 2,
+      "conforme": false,
+      "ecart_mm": 0.6,
+      "rule_id": "S:ISO5817-2017"
+    },
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "ocr_blocks": [
+    {
+      "id": "F1",
+      "text": "Chantier naval · Atelier coque",
+      "bbox": [
+        0.09112903225806451,
+        0.04789053591790194,
+        0.32016129032258067,
+        0.06385404789053592
+      ],
+      "confidence": 0.999157640852309,
+      "field": "niveau_exige"
+    },
+    {
+      "id": "F2",
+      "text": "Fiche de contrôle visuel (VT)",
+      "bbox": [
+        0.09112903225806451,
+        0.06499429874572406,
+        0.4854838709677419,
+        0.08836944127708096
+      ],
+      "confidence": 0.9997562151403627,
+      "field": null
+    },
+    {
+      "id": "F3",
+      "text": "FC-VT-03 · rév. D",
+      "bbox": [
+        0.6362903225806451,
+        0.059293044469783354,
+        0.8209677419354838,
+        0.07411630558722919
+      ],
+      "confidence": 0.9987963661660662,
+      "field": "nombre"
+    },
+    {
+      "id": "F4",
+      "text": "Page 1/1",
+      "bbox": [
+        0.7556451612903226,
+        0.0758266818700114,
+        0.8217741935483871,
+        0.09122006841505131
+      ],
+      "confidence": 0.999995559505561,
+      "field": null
+    },
+    {
+      "id": "F5",
+      "text": "1. Identification",
+      "bbox": [
+        0.09112903225806451,
+        0.11288483466362599,
+        0.22822580645161292,
+        0.12827822120866592
+      ],
+      "confidence": 0.9997407319331547,
+      "field": null
+    },
+    {
+      "id": "F6",
+      "text": "|  Repère pièceL-27 | Bloc412 | PosteS4 | Date07/12/2026  |\n| --- | --- | --- | --- |\n|  DMOSS4-135-012 |   | Heure14h31 | Niveau ISO 5817 exigéC  |",
+      "bbox": [
+        0.08870967741935484,
+        0.13340935005701254,
+        0.8217741935483871,
+        0.2611174458380844
+      ],
+      "confidence": 0.9949357107478495,
+      "field": "repere_piece"
+    },
+    {
+      "id": "F7",
+      "text": "2. Constat",
+      "bbox": [
+        0.08870967741935484,
+        0.2725199543899658,
+        0.18387096774193548,
+        0.28506271379703535
+      ],
+      "confidence": 0.9997494999263068,
+      "field": null
+    },
+    {
+      "id": "F8",
+      "text": "|  Indication (réf. ISO 6520-1)2017 · pores débouchants | Nombre3 | Mesure max (mm)2,6  |\n| --- | --- | --- |\n|  Jauge dans le champ de la photo √ oui □ non  |   |   |",
+      "bbox": [
+        0.08870967741935484,
+        0.29304446978335236,
+        0.8185483870967742,
+        0.41961231470923605
+      ],
+      "confidence": 0.9604833849974153,
+      "field": "indication"
+    },
+    {
+      "id": "F9",
+      "text": "3. Observations",
+      "bbox": [
+        0.08629032258064516,
+        0.42930444697833525,
+        0.22822580645161292,
+        0.44469783352337516
+      ],
+      "confidence": 0.9998445552647943,
+      "field": null
+    },
+    {
+      "id": "F10",
+      "text": "|  3 pores passe de finition (le + gros 2,6).Porte du bloc ouverte, courant d'air sur le poste.  |\n| --- |",
+      "bbox": [
+        0.08629032258064516,
+        0.45039908779931587,
+        0.8161290322580645,
+        0.645381984036488
+      ],
+      "confidence": 0.9984629341665998,
+      "field": "mesure_max_mm"
+    },
+    {
+      "id": "F11",
+      "text": "4. Contrôleur",
+      "bbox": [
+        0.08306451612903226,
+        0.6579247434435576,
+        0.20241935483870968,
+        0.6727480045610034
+      ],
+      "confidence": 0.9953794439211137,
+      "field": null
+    },
+    {
+      "id": "F12",
+      "text": "|  NomY. Kerbrat | Qualification (ISO 9712)VT2 | Signature  |\n| --- | --- | --- |",
+      "bbox": [
+        0.08548387096774193,
+        0.67787913340935,
+        0.8137096774193548,
+        0.7445838084378563
+      ],
+      "confidence": 0.9959779971681089,
+      "field": "nom_controleur"
+    },
+    {
+      "id": "F13",
+      "text": "À scanner le jour même (PQ-SOUD-07 §3.2)",
+      "bbox": [
+        0.07903225806451612,
+        0.9446978335233751,
+        0.3685483870967742,
+        0.9589509692132269
+      ],
+      "confidence": 0.9983897562937353,
+      "field": null
+    },
+    {
+      "id": "F14",
+      "text": "Document fictif · démo VIGIE",
+      "bbox": [
+        0.6185483870967742,
+        0.9486887115165337,
+        0.8088709677419355,
+        0.9618015963511972
+      ],
+      "confidence": 0.9957852075127743,
+      "field": null
+    }
+  ],
+  "voice_segments": [
+    {
+      "id": "V1",
+      "text": "Constat poste S4, bloc 412, raidisseur L-27.",
+      "start_s": 0.1,
+      "end_s": 4.9
+    },
+    {
+      "id": "V2",
+      "text": "Trois pores sur la passe de finition.",
+      "start_s": 5.4,
+      "end_s": 6.9
+    },
+    {
+      "id": "V3",
+      "text": "Porte du bloc ouverte, ça soufflait sur le poste.",
+      "start_s": 8,
+      "end_s": 11
+    },
+    {
+      "id": "V4",
+      "text": "Je note 2,6 sur le plus gros.",
+      "start_s": 12.4,
+      "end_s": 14.5
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "S:PQ-SOUD-07§5.2",
+      "title": "PQ-SOUD-07 §5.2",
+      "text": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. Majeure : écart au niveau prescrit sur structure primaire, hors zone critique. Mineure : écart sur structure secondaire ou défaut d'aspect."
+    },
+    {
+      "id": "S:PQ-SOUD-07§6.2",
+      "title": "PQ-SOUD-07 §6.2",
+      "text": "Majeure : chef d'équipe soudure du poste, immédiatement ; ingénieur soudage (IWE), le jour même."
+    }
+  ],
+  "sharpness": {
+    "score": 0.28,
+    "threshold": 0.15,
+    "usable": true
+  },
+  "steps": [
+    {
+      "step": "fiche",
+      "label": "Fiche → OCR 4.1",
+      "duration_ms": 4286
+    },
+    {
+      "step": "voix",
+      "label": "Note vocale → Voxtral Transcribe",
+      "duration_ms": 893
+    },
+    {
+      "step": "recherche",
+      "label": "Normes et procédures → recherche",
+      "duration_ms": 0
+    },
+    {
+      "step": "sortie",
+      "label": "Sortie → Large 4 + règles",
+      "duration_ms": 59369
+    }
+  ],
+  "total_ms": 64589,
+  "usage": {
+    "vision_input_tokens": 7887,
+    "vision_output_tokens": 5984,
+    "ocr_pages": 1,
+    "audio_seconds": 14
+  },
+  "cost_usd": 0.022904
+}

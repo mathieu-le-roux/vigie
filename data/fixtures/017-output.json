@@ -1,0 +1,345 @@
+{
+  "case_id": "NC-2026-0412-017",
+  "tier": "api",
+  "provenance": "fixture",
+  "ran_at": "2026-12-08T08:00:00+01:00",
+  "models": {
+    "vision": "mistral-large-4-0",
+    "ocr": "mistral-ocr-4-1",
+    "stt": "voxtral-mini-transcribe-3-0"
+  },
+  "draft": {
+    "case_id": "NC-2026-0412-017",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "pore",
+        "bbox": [
+          0.355,
+          0.455,
+          0.398,
+          0.55
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "pore (le plus gros)",
+        "bbox": [
+          0.425,
+          0.455,
+          0.478,
+          0.56
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "pore",
+        "bbox": [
+          0.498,
+          0.455,
+          0.538,
+          0.545
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "jauge",
+        "bbox": [
+          0.565,
+          0.765,
+          0.968,
+          0.885
+        ]
+      },
+      {
+        "id": "P5",
+        "label": "marquage pièce",
+        "bbox": [
+          0.065,
+          0.095,
+          0.265,
+          0.315
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "Raidisseur L-27 · bloc 412",
+        "detail": "Acier DH36, tôle de 12 mm",
+        "evidence": [
+          "F1",
+          "P5"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Bout à bout · procédé 135 (MAG)",
+        "detail": "DMOS S4-135-012 · passe de finition",
+        "evidence": [
+          "F2"
+        ],
+        "confidence": 0.97,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017 · pore débouchant ×3",
+        "detail": "ISO 6520-1 · groupés sur la passe de finition",
+        "evidence": [
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.93,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "d max 2,6 mm",
+        "detail": "Fiche 2,6 · photo 2,4 à 2,8 via la jauge",
+        "evidence": [
+          "F3",
+          "P4",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2.4,
+        "d_photo_max_mm": 2.8
+      },
+      "gravite": {
+        "value": "Majeure",
+        "detail": "Structure primaire, hors zone critique · à confirmer",
+        "evidence": [
+          "F1"
+        ],
+        "confidence": 0.81,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Protection gazeuse perturbée",
+        "detail": "Ensuite : chanfrein humide ou souillé · à confirmer",
+        "evidence": [
+          "V1",
+          "F5",
+          "P1",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.72,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Protection gazeuse perturbée : courant d'air signalé à l'oral et noté sur la fiche, pores sphériques groupés",
+          "Chanfrein humide ou souillé : à vérifier sur la préparation du joint suivant"
+        ]
+      },
+      "procedure": {
+        "value": "PQ-SOUD-07 §4.3",
+        "detail": "Marquer, isoler, ouvrir la NCR sous 24 h",
+        "evidence": [
+          "S:PQ-SOUD-07§4.3"
+        ],
+        "confidence": 1.0,
+        "status": "filled",
+        "ref": "S:PQ-SOUD-07§4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Chef d'équipe S4 · ingénieur soudage",
+        "detail": "Immédiat, puis même jour · envoi validé par le contrôleur",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "F4"
+        ],
+        "confidence": 1.0,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": {
+      "niveau": "C",
+      "s_mm": 12,
+      "limite_mm": 2.0,
+      "conforme": false,
+      "ecart_mm": 0.6,
+      "rule_id": "S:ISO5817-2017"
+    },
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "ocr_blocks": [
+    {
+      "id": "F1",
+      "text": "L-27",
+      "bbox": [
+        0.094,
+        0.15,
+        0.185,
+        0.19
+      ],
+      "confidence": 0.98,
+      "field": "repere_piece"
+    },
+    {
+      "id": "F2",
+      "text": "S4-135-012",
+      "bbox": [
+        0.094,
+        0.216,
+        0.28,
+        0.252
+      ],
+      "confidence": 0.97,
+      "field": "dmos"
+    },
+    {
+      "id": "F3",
+      "text": "2,6",
+      "bbox": [
+        0.6,
+        0.312,
+        0.665,
+        0.348
+      ],
+      "confidence": 0.97,
+      "field": "mesure_max"
+    },
+    {
+      "id": "F4",
+      "text": "Y. Kerbrat",
+      "bbox": [
+        0.094,
+        0.698,
+        0.24,
+        0.735
+      ],
+      "confidence": 0.91,
+      "field": "nom_controleur"
+    },
+    {
+      "id": "F5",
+      "text": "3 pores passe de finition (le + gros 2,6). Porte du bloc ouverte, courant d'air sur le poste.",
+      "bbox": [
+        0.094,
+        0.482,
+        0.72,
+        0.556
+      ],
+      "confidence": 0.93,
+      "field": "observations"
+    },
+    {
+      "id": "F6",
+      "text": "2017 · pores débouchants",
+      "bbox": [
+        0.094,
+        0.315,
+        0.47,
+        0.348
+      ],
+      "confidence": 0.96,
+      "field": "indication"
+    },
+    {
+      "id": "F7",
+      "text": "C",
+      "bbox": [
+        0.598,
+        0.222,
+        0.65,
+        0.252
+      ],
+      "confidence": 0.99,
+      "field": "niveau_exige"
+    }
+  ],
+  "voice_segments": [
+    {
+      "id": "V1",
+      "text": "Trois pores sur la passe de finition. Porte du bloc ouverte, ça soufflait sur le poste. Je note deux virgule six sur le plus gros.",
+      "start_s": 0.0,
+      "end_s": 11.0
+    }
+  ],
+  "excerpts": [
+    {
+      "id": "S:PQ-SOUD-07§4.3",
+      "title": "PQ-SOUD-07 §4.3",
+      "text": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+    },
+    {
+      "id": "S:PQ-SOUD-07§5.2",
+      "title": "PQ-SOUD-07 §5.2",
+      "text": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. Majeure : écart au niveau prescrit sur structure primaire, hors zone critique. Mineure : écart sur structure secondaire ou défaut d'aspect."
+    },
+    {
+      "id": "S:PQ-SOUD-07§6.2",
+      "title": "PQ-SOUD-07 §6.2",
+      "text": "Majeure : chef d'équipe soudure du poste, immédiatement ; ingénieur soudage (IWE), le jour même."
+    },
+    {
+      "id": "S:ISO5817-2017",
+      "title": "ISO 5817 · 2017 Pore débouchant",
+      "text": "Pore débouchant (2017), épaisseur supérieure à 3 mm. Niveau D : d ≤ 0,3 s, max 3 mm. Niveau C : d ≤ 0,2 s, max 2 mm. Niveau B : non admis."
+    }
+  ],
+  "sharpness": {
+    "score": 0.28,
+    "threshold": 0.15,
+    "usable": true
+  },
+  "steps": [
+    {
+      "step": "photo",
+      "label": "Photo → Large 4",
+      "duration_ms": 2100
+    },
+    {
+      "step": "fiche",
+      "label": "Fiche → OCR 4.1",
+      "duration_ms": 900
+    },
+    {
+      "step": "voix",
+      "label": "Note vocale → Voxtral",
+      "duration_ms": 500
+    },
+    {
+      "step": "recherche",
+      "label": "Normes et procédures → recherche",
+      "duration_ms": 200
+    },
+    {
+      "step": "sortie",
+      "label": "Sortie → JSON contraint + règles",
+      "duration_ms": 500
+    }
+  ],
+  "total_ms": 4200,
+  "usage": {
+    "vision_input_tokens": null,
+    "vision_output_tokens": null,
+    "ocr_pages": 1,
+    "audio_seconds": 11
+  },
+  "cost_usd": null
+}
