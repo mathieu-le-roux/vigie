@@ -1,0 +1,18 @@
+{
+  "_note": "Vérité terrain figée avant le premier passage (jeu de banc, fictif).",
+  "case_id": "NC-2026-0412-B12",
+  "kind": "o",
+  "family": "rivet",
+  "blocked": true,
+  "expect": "OUT_OF_SCOPE",
+  "fields": null,
+  "params": {
+    "part": "L-19",
+    "bloc": "412",
+    "poste": "S4",
+    "blur": false,
+    "photoPart": "L-19",
+    "marge": null,
+    "ficheIllegible": false
+  }
+}

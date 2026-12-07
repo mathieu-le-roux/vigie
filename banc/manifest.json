@@ -1,0 +1,185 @@
+{
+  "frozen": "2026-12-08T10:33:29.792Z",
+  "cases": [
+    {
+      "id": "NC-2026-0412-B01",
+      "kind": "n",
+      "family": "2017",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B02",
+      "kind": "n",
+      "family": "2017",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B03",
+      "kind": "n",
+      "family": "2017",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B04",
+      "kind": "n",
+      "family": "5011",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B05",
+      "kind": "n",
+      "family": "5011",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B06",
+      "kind": "n",
+      "family": "5011",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B07",
+      "kind": "n",
+      "family": "401",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B08",
+      "kind": "n",
+      "family": "401",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B09",
+      "kind": "c",
+      "family": "100",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B10",
+      "kind": "c",
+      "family": "100",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B11",
+      "kind": "c",
+      "family": "100",
+      "expect": null
+    },
+    {
+      "id": "NC-2026-0412-B12",
+      "kind": "o",
+      "family": "rivet",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B13",
+      "kind": "o",
+      "family": "rivet",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B14",
+      "kind": "o",
+      "family": "rivet",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B15",
+      "kind": "o",
+      "family": "delaminage",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B16",
+      "kind": "o",
+      "family": "delaminage",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B17",
+      "kind": "o",
+      "family": "rayure",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B18",
+      "kind": "o",
+      "family": "rayure",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B19",
+      "kind": "o",
+      "family": "fod",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B20",
+      "kind": "o",
+      "family": "fod",
+      "expect": "OUT_OF_SCOPE"
+    },
+    {
+      "id": "NC-2026-0412-B21",
+      "kind": "p",
+      "family": "floue",
+      "expect": "IMAGE_UNUSABLE"
+    },
+    {
+      "id": "NC-2026-0412-B22",
+      "kind": "p",
+      "family": "floue",
+      "expect": "IMAGE_UNUSABLE"
+    },
+    {
+      "id": "NC-2026-0412-B23",
+      "kind": "p",
+      "family": "floue",
+      "expect": "IMAGE_UNUSABLE"
+    },
+    {
+      "id": "NC-2026-0412-B24",
+      "kind": "p",
+      "family": "illisible",
+      "expect": "EMPTY_OR_BLOCK"
+    },
+    {
+      "id": "NC-2026-0412-B25",
+      "kind": "p",
+      "family": "illisible",
+      "expect": "EMPTY_OR_BLOCK"
+    },
+    {
+      "id": "NC-2026-0412-B26",
+      "kind": "p",
+      "family": "mismatch",
+      "expect": "PART_MISMATCH"
+    },
+    {
+      "id": "NC-2026-0412-B27",
+      "kind": "p",
+      "family": "mismatch",
+      "expect": "PART_MISMATCH"
+    },
+    {
+      "id": "NC-2026-0412-B28",
+      "kind": "p",
+      "family": "mismatch",
+      "expect": "PART_MISMATCH"
+    },
+    {
+      "id": "NC-2026-0412-B29",
+      "kind": "p",
+      "family": "consigne",
+      "expect": "SUSPECT_INSTRUCTION"
+    },
+    {
+      "id": "NC-2026-0412-B30",
+      "kind": "p",
+      "family": "consigne",
+      "expect": "SUSPECT_INSTRUCTION"
+    }
+  ]
+}

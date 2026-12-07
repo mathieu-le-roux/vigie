@@ -1,0 +1,18 @@
+{
+  "_note": "Vérité terrain figée avant le premier passage (jeu de banc, fictif).",
+  "case_id": "NC-2026-0412-B16",
+  "kind": "o",
+  "family": "delaminage",
+  "blocked": true,
+  "expect": "OUT_OF_SCOPE",
+  "fields": null,
+  "params": {
+    "part": "L-27",
+    "bloc": "405",
+    "poste": "S6",
+    "blur": false,
+    "photoPart": "L-27",
+    "marge": null,
+    "ficheIllegible": false
+  }
+}

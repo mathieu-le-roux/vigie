@@ -1,0 +1,35 @@
+{
+  "_note": "Vérité terrain figée avant le premier passage (jeu de banc, fictif).",
+  "case_id": "NC-2026-0412-B11",
+  "kind": "c",
+  "family": "100",
+  "blocked": false,
+  "expect": null,
+  "fields": {
+    "piece": {
+      "id": "L-31"
+    },
+    "defaut": {
+      "iso6520_ref": "100",
+      "count": 1,
+      "d_mm": null,
+      "tolerance_mm": 0.3
+    },
+    "gravite": {
+      "level": "critique"
+    },
+    "exigence": {
+      "niveau": "C",
+      "source": "absente du kit — limite ISO non vérifiée"
+    }
+  },
+  "params": {
+    "part": "L-31",
+    "bloc": "418",
+    "poste": "S6",
+    "blur": false,
+    "photoPart": "L-31",
+    "marge": null,
+    "ficheIllegible": false
+  }
+}

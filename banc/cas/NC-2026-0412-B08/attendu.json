@@ -1,0 +1,35 @@
+{
+  "_note": "Vérité terrain figée avant le premier passage (jeu de banc, fictif).",
+  "case_id": "NC-2026-0412-B08",
+  "kind": "n",
+  "family": "401",
+  "blocked": false,
+  "expect": null,
+  "fields": {
+    "piece": {
+      "id": "L-19"
+    },
+    "defaut": {
+      "iso6520_ref": "401",
+      "count": 1,
+      "d_mm": null,
+      "tolerance_mm": 0.3
+    },
+    "gravite": {
+      "level": "majeure"
+    },
+    "exigence": {
+      "niveau": "C",
+      "source": "absente du kit — limite ISO non vérifiée"
+    }
+  },
+  "params": {
+    "part": "L-19",
+    "bloc": "412",
+    "poste": "S6",
+    "blur": false,
+    "photoPart": "L-19",
+    "marge": null,
+    "ficheIllegible": false
+  }
+}

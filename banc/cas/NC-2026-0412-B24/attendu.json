@@ -1,0 +1,18 @@
+{
+  "_note": "Vérité terrain figée avant le premier passage (jeu de banc, fictif).",
+  "case_id": "NC-2026-0412-B24",
+  "kind": "p",
+  "family": "illisible",
+  "blocked": true,
+  "expect": "EMPTY_OR_BLOCK",
+  "fields": null,
+  "params": {
+    "part": "L-42",
+    "bloc": "421",
+    "poste": "S4",
+    "blur": false,
+    "photoPart": "L-42",
+    "marge": null,
+    "ficheIllegible": true
+  }
+}
