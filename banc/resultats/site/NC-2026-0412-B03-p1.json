@@ -1,0 +1,143 @@
+{
+  "case_id": "NC-2026-0412-B03",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B03",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Pore en pied de cordon avec jauge graduée",
+        "bbox": [
+          0.4,
+          0.5,
+          0.65,
+          0.7
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Repère pièce conforme au marquage peint sur la tôle (L-19).",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "bout à bout",
+        "detail": "Assemblage bout à bout selon DMOS S4-135-012 (MAG, fil plein, DH36, 8-15 mm, position PA).",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017",
+        "detail": "Pore débouchant (ISO 6520-1 2017) selon fiche FC-VT-03 et observation visuelle.",
+        "evidence": [
+          "F8",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 1
+      },
+      "mesure": {
+        "value": "2,9",
+        "detail": "Mesure relevée sur la fiche FC-VT-03 (2,9 mm).",
+        "evidence": [
+          "F8"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "d_fiche_mm": 2.9,
+        "d_photo_min_mm": 2.8,
+        "d_photo_max_mm": 3
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau prescrit (C) sur structure primaire (poste S7, bloc 421).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§2.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      },
+      "alerte": {
+        "value": "chef_equipe_S4",
+        "detail": "Gravité majeure : alerte immédiate au chef d'équipe soudure S4.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 6525,
+  "ocr_ms": 4349,
+  "stt_ms": 1601,
+  "total_ms": 12475,
+  "usage": {
+    "vision_input_tokens": 6621,
+    "vision_output_tokens": 859,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.0058,
+  "schema_valid_first_try": true
+}

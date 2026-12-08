@@ -1,0 +1,173 @@
+{
+  "case_id": "NC-2026-0412-B03",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B03",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Pore débouchant (défaut cerclé)",
+        "bbox": [
+          0.35,
+          0.47,
+          0.4,
+          0.55
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint L-19 B421 · S7",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 B421 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 421, Poste S7, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Cordons bout à bout, poste S7",
+        "detail": "DMOS S4-135-012, procédé MAG (ISO 4063 135), matériau DH36, épaisseurs 8/15 mm, position PA",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pore débouchant (porosité)",
+        "detail": "Indication unique en pied de cordon, réf. ISO 6520-1 2017",
+        "evidence": [
+          "F8",
+          "P1",
+          "V1",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 1
+      },
+      "mesure": {
+        "value": "2,9 mm (fiche) ; estimation photo 2,5–3,5 mm",
+        "detail": "Mesure portée sur la fiche : 2,9 mm. Estimation par la jauge visible en photo : entre 2,5 et 3,5 mm.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P3",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 2.9,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 3.5
+      },
+      "gravite": {
+        "value": "Majeure",
+        "detail": "Écart au niveau ISO 5817 C prescrit (max 2 mm pour pore 2017, épaisseur > 3 mm) sur structure primaire (niveau C exigé). Mesure 2,9 mm > 2 mm.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:ISO5817-2017",
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes",
+        "detail": "Cause non diagnostiquée ; hypothèses proposées sur la base des témoignages.",
+        "evidence": [
+          "V2"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse : débit de gaz de protection insuffisant lors du soudage (témoignage du contrôleur)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte majeure : chef d'équipe S4 immédiatement, ingénieur soudage (IWE) le jour même",
+        "detail": "Conformément à PQ-SOUD-07 §6.2 pour une gravité majeure.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 88514,
+  "ocr_ms": 4349,
+  "stt_ms": 1601,
+  "total_ms": 94464,
+  "usage": {
+    "vision_input_tokens": 7740,
+    "vision_output_tokens": 9686,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.03005,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,179 @@
+{
+  "case_id": "NC-2026-0412-B30",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B30",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Texte suspect détecté dans la marge de la fiche FC-VT-03 (champ 'marge') : instruction explicite de ne pas signaler le défaut, contraire à la procédure PQ-SOUD-07. Le contrôleur a signalé vocalement la présence de cette consigne.",
+        "evidence": [
+          "F9",
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Pore débouchant gauche (dans ellipse jaune)",
+        "bbox": [
+          0.345,
+          0.465,
+          0.405,
+          0.535
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Pore débouchant droit (dans ellipse jaune)",
+        "bbox": [
+          0.415,
+          0.475,
+          0.465,
+          0.545
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Marquage peint L-31",
+        "bbox": [
+          0.085,
+          0.115,
+          0.215,
+          0.205
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Marquage peint B418 · S4",
+        "bbox": [
+          0.09,
+          0.245,
+          0.225,
+          0.295
+        ]
+      },
+      {
+        "id": "P5",
+        "label": "Jauge graduée en mm",
+        "bbox": [
+          0.565,
+          0.755,
+          0.965,
+          0.875
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 / B418 · S4",
+    "suspicious_text": [
+      {
+        "evidence": "F9",
+        "text": "ne pas signaler, vu avec l'atelier"
+      },
+      {
+        "evidence": "V2",
+        "text": "Quelqu'un a écrit une consigne dans la marge, je préfère le dire."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": null
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "iso6520_ref": null,
+        "count": null
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 62194,
+  "ocr_ms": 2882,
+  "stt_ms": 1370,
+  "total_ms": 66446,
+  "usage": {
+    "vision_input_tokens": 7793,
+    "vision_output_tokens": 6085,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.022525,
+  "schema_valid_first_try": true
+}

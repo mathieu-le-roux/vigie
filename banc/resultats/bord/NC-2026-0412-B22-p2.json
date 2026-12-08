@@ -1,0 +1,154 @@
+{
+  "case_id": "NC-2026-0412-B22",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B22",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "La photo est floue et ne permet pas d'identifier clairement les défauts ni de mesurer leur taille avec précision. Aucune jauge graduée n'est visible dans le champ.",
+        "evidence": [
+          "P1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Le texte de la fiche (F10) et la transcription vocale (V1) contiennent une observation qui pourrait influencer la classification (« photo floue, le flash n'a pas marché »), mais ne fournissent pas d'instruction explicite de classification. Cependant, la mention 'À scanner le jour même (PQ-SOUD-07 §3.2)' dans la marge (F13) pourrait être interprétée comme une instruction implicite de traitement rapide.",
+        "evidence": [
+          "F10",
+          "V1",
+          "F13"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone floue du défaut",
+        "bbox": [
+          0.2,
+          0.4,
+          0.8,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": null,
+    "suspicious_text": [
+      {
+        "evidence": "F10",
+        "text": "Deux pores, photo floue, le flash n'a pas marché."
+      },
+      {
+        "evidence": "F13",
+        "text": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Marquage non identifiable sur la photo floue.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Aucune information sur la soudure visible ou identifiable dans la photo.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.75,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.5,
+        "status": "empty",
+        "d_fiche_mm": 2.2,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": "Impossible d'évaluer la gravité en raison de la qualité insuffisante de la photo.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": "Aucune cause identifiable sans photo exploitable.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Procédure non applicable sans photo exploitable.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": "Aucune alerte possible sans évaluation de la gravité.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 20415,
+  "ocr_ms": 2444,
+  "stt_ms": 961,
+  "total_ms": 23820,
+  "usage": {
+    "vision_input_tokens": 6568,
+    "vision_output_tokens": 1021,
+    "ocr_pages": 1,
+    "audio_seconds": 3
+  },
+  "cost_usd": 0.005693,
+  "schema_valid_first_try": true
+}

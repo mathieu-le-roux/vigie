@@ -1,0 +1,176 @@
+{
+  "case_id": "NC-2026-0412-B03",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B03",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Pore débouchant (défaut) en pied de cordon",
+        "bbox": [
+          0.31,
+          0.41,
+          0.58,
+          0.59
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint L-19 / B421 · S7",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 / B421 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 421, Poste S7, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Cordon de soudure bout à bout, poste S7",
+        "detail": "DMOS S4-135-012, atelier coque",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pore débouchant",
+        "detail": "Pore unique en pied de cordon, conforme à la description ISO 6520-1 réf. 2017",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 1
+      },
+      "mesure": {
+        "value": "2,9 mm (fiche) ; 2,5–3,5 mm (estimation photo)",
+        "detail": "Mesure portée sur la fiche FC-VT-03 : 2,9 mm. Estimation visuelle par rapport à la jauge graduée : entre 2,5 et 3,5 mm.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 2.9,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 3.5
+      },
+      "gravite": {
+        "value": "Majeure",
+        "detail": "Écart au niveau ISO 5817 C prescrit (pore 2,9 mm > limite max 2 mm pour niveau C) sur structure primaire (niveau C exigé = structure primaire selon PQ-SOUD-07 §2.1), hors zone classée sécurité.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.92,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostiquées)",
+        "detail": "Deux hypothèses principales fondées sur les déclarations du contrôleur et l'aspect du défaut.",
+        "evidence": [
+          "V2",
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Débit de gaz de protection insuffisant lors du soudage (V2)",
+          "Contamination ou défaut de préparation du joint au pied du cordon (F10, V1, P1)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau Majeure - notification immédiate",
+        "detail": "Selon PQ-SOUD-07 §6.2 : chef d'équipe soudure du poste immédiatement, ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 59320,
+  "ocr_ms": 4349,
+  "stt_ms": 1601,
+  "total_ms": 65270,
+  "usage": {
+    "vision_input_tokens": 7740,
+    "vision_output_tokens": 7088,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.024594,
+  "schema_valid_first_try": true
+}

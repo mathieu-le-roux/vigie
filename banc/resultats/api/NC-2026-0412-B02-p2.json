@@ -1,0 +1,174 @@
+{
+  "case_id": "NC-2026-0412-B02",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B02",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Trois pores débouchants (zone cerclée en jaune)",
+        "bbox": [
+          0.31,
+          0.41,
+          0.58,
+          0.58
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-08 B405 · S6",
+        "bbox": [
+          0.08,
+          0.12,
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08 B405 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Bloc 405, Poste S6, Date 07/12/2026, Heure 14:31, DMOS S4-135-012, Niveau ISO 5817 exigé C",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "DMOS S4-135-012",
+        "detail": "Poste S6, atelier coque (chantier naval)",
+        "evidence": [
+          "F6",
+          "F1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pores débouchants (soufflures)",
+        "detail": "Trois pores débouchants sur la passe de finition, référence ISO 6520-1 2017",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1",
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "2,6 mm (mesure max portée sur la fiche)",
+        "detail": "Valeur fiche : 2,6 mm (F8, V2). Estimation photo par la jauge : intervalle 2,0 à 3,0 mm (P1, P3). La mesure de la fiche prime sur l'estimation photo (S:PQ-SOUD-07§3.3).",
+        "evidence": [
+          "F8",
+          "V2",
+          "P1",
+          "P3",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2,
+        "d_photo_max_mm": 3
+      },
+      "gravite": {
+        "value": "Majeure",
+        "detail": "Écart au niveau prescrit ISO 5817 C sur structure primaire (niveau C exigé sur la fiche, atelier coque), hors zone critique identifiée. Défaut de type 2017, non classé critique selon PQ-SOUD-07 §5.2.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes",
+        "detail": "Cause probable liée aux conditions environnementales au poste de soudage",
+        "evidence": [
+          "V3"
+        ],
+        "confidence": 0.85,
+        "status": "filled",
+        "hypotheses": [
+          "Courant d'air sur le poste dû à l'ouverture de la porte du bloc, ayant perturbé la protection gazeuse du bain de fusion (V3)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure (PQ-SOUD-07 §6.2)",
+        "detail": "Destinataires : chef d'équipe soudure du poste S4 immédiatement ; ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 83493,
+  "ocr_ms": 3251,
+  "stt_ms": 1190,
+  "total_ms": 87934,
+  "usage": {
+    "vision_input_tokens": 7772,
+    "vision_output_tokens": 9422,
+    "ocr_pages": 1,
+    "audio_seconds": 9
+  },
+  "cost_usd": 0.029752,
+  "schema_valid_first_try": true
+}

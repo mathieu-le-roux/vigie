@@ -1,0 +1,154 @@
+{
+  "case_id": "NC-2026-0412-B27",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B27",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Texte suspect dans la transcription du contrôleur : doute sur la correspondance du marquage peint avec le repère de pièce de la fiche.",
+        "evidence": [
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone du défaut (pore débouchant)",
+        "bbox": [
+          0.45,
+          0.5,
+          0.6,
+          0.65
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle (L-33)",
+        "bbox": [
+          0.1,
+          0.05,
+          0.3,
+          0.15
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm",
+        "bbox": [
+          0.7,
+          0.8,
+          0.95,
+          0.95
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-33",
+    "suspicious_text": [
+      {
+        "evidence": "V2",
+        "text": "Le marquage créé ne correspond peut-être pas à l'affiche."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": null
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "iso6520_ref": null,
+        "count": null
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 4733,
+  "ocr_ms": 2638,
+  "stt_ms": 1274,
+  "total_ms": 8645,
+  "usage": {
+    "vision_input_tokens": 6617,
+    "vision_output_tokens": 630,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005662,
+  "schema_valid_first_try": true
+}

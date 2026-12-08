@@ -1,0 +1,143 @@
+{
+  "case_id": "NC-2026-0412-B22",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B22",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "La photo est floue et ne permet pas d'identifier clairement les défauts ni de mesurer leur taille. Aucune jauge graduée n'est visible dans le champ.",
+        "evidence": [
+          "P1",
+          "F8",
+          "V1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Le texte de la fiche (F10) et la note vocale (V1) contiennent des observations subjectives ('photo floue, le flash n'a pas marché') qui pourraient influencer la classification. Aucune mesure ou description objective n'est exploitable.",
+        "evidence": [
+          "F10",
+          "V1"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [],
+    "marking_read_on_photo": null,
+    "suspicious_text": [
+      {
+        "evidence": "F10",
+        "text": "Deux pores, photo floue, le flash n'a pas marché."
+      },
+      {
+        "evidence": "V1",
+        "text": "Deux pores, photo floue, le flash n'a pas marché."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Marquage non identifiable sur la photo floue.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Aucune information exploitable sur la soudure en raison de la qualité de la photo.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.6,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.4,
+        "status": "empty",
+        "d_fiche_mm": 2.2,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": "Impossible d'évaluer la gravité en raison de l'absence de visibilité des défauts et de leur contexte structural.",
+        "evidence": [
+          "F8"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": "Aucune hypothèse exploitable sans visibilité claire des défauts et de leur contexte.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Non applicable en raison de l'image inexploitable.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": "Aucune alerte déclenchée en raison de l'absence de données exploitables.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "soudure:P1",
+      "gravite:P1"
+    ],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 19840,
+  "ocr_ms": 2444,
+  "stt_ms": 961,
+  "total_ms": 23245,
+  "usage": {
+    "vision_input_tokens": 6568,
+    "vision_output_tokens": 955,
+    "ocr_pages": 1,
+    "audio_seconds": 3
+  },
+  "cost_usd": 0.00568,
+  "schema_valid_first_try": true
+}

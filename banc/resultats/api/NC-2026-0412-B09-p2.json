@@ -1,0 +1,180 @@
+{
+  "case_id": "NC-2026-0412-B09",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B09",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 5 mm contre estimation photo 15–20 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Défaut (fissure longitudinale)",
+        "bbox": [
+          0.33,
+          0.45,
+          0.71,
+          0.55
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle",
+        "bbox": [
+          0.08,
+          0.12,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42 B405 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Bloc 405, Poste S7, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "DMOS S4-135-012",
+        "detail": "Procédé MAG (ISO 4063: 135), fil plein, assemblage bout à bout, matériau DH36, épaisseurs 8-15 mm, position PA (à plat)",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale (ISO 6520-1: 100)",
+        "detail": "Indication unique située au milieu du cordon de soudure",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "d_fiche_mm": 5,
+        "d_photo_min_mm": 15,
+        "d_photo_max_mm": 20
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Toute fissure est classée critique selon PQ-SOUD-07 §5.2, indépendamment du niveau ISO 5817 exigé (C) et de la zone. La référence ISO 5817 indique que la fissure (100) est non admise à tout niveau.",
+        "evidence": [
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:ISO5817-100"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de causes à investiguer",
+        "detail": "Trois hypothèses classées, formulées comme telles, à confirmer par l'ingénieur soudage. Aucune n'est un diagnostic.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Fissuration à froid induite par l'hydrogène (apport par consommables humides ou atmosphère humide) — appuyée sur la nature de la fissure (F8) et sa localisation (P1).",
+          "Fissuration de solidification due à une forte restraint ou un profil de cordon défavorable — appuyée sur le caractère longitudinal (V1, F8).",
+          "Défaut de reprise de bain ou cratère au milieu du cordon — appuyée sur la position médiane (F10, P1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §5.2",
+        "quote": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. Majeure : écart au niveau prescrit sur structure primaire, hors zone critique. Mineure : écart sur structure secondaire ou défaut d'aspect."
+      },
+      "alerte": {
+        "value": "Alerte immédiate - gravité critique",
+        "detail": "Conformément à PQ-SOUD-07 §6.1, notification immédiate au chef d'équipe soudure du poste S4, à l'ingénieur soudage (IWE) et au responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 111556,
+  "ocr_ms": 2939,
+  "stt_ms": 1632,
+  "total_ms": 116127,
+  "usage": {
+    "vision_input_tokens": 7757,
+    "vision_output_tokens": 10878,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.032624,
+  "schema_valid_first_try": true
+}

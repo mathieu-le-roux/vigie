@@ -1,0 +1,176 @@
+{
+  "case_id": "NC-2026-0412-B08",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B08",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire sombre sous le cordon (manque de fusion au pied de passe), surlignée en jaune sur la photo",
+        "bbox": [
+          0.214,
+          0.578,
+          0.565,
+          0.626
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-19 / B412 · S6",
+        "bbox": [
+          0.084,
+          0.121,
+          0.237,
+          0.316
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (graduations 0 à 20 mm visibles)",
+        "bbox": [
+          0.558,
+          0.762,
+          0.974,
+          0.898
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 B412 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 412, poste S6, contrôle du 07/12/2026 à 14:31. Le marquage peint lu sur la photo (P2 : L-19 B412 · S6) correspond au repère de la fiche (L-19, bloc 412, poste S6).",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Cordon de soudure, poste S6, atelier coque",
+        "detail": "DMOS S4-135-012 ; niveau ISO 5817 exigé : C (fiche FC-VT-03).",
+        "evidence": [
+          "F6",
+          "F1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Manque de fusion au pied de passe",
+        "detail": "Indication linéaire unique visible sous le cordon (P1) ; fiche : réf. ISO 6520-1 401, nombre 1 ; le contrôleur décrit un pied de passe non fusionné avec le jour visible sous le cordon.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "401",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Longueur de l'indication : non renseignée sur la fiche, estimée entre 20 et 23 mm sur photo à la jauge",
+        "detail": "Le champ « Mesure max (mm) » de la fiche est vide (F8) ; la jauge est déclarée visible (F8) et est présente dans le champ (P3). Estimation photo par la jauge : environ 21 à 23 mm. La mesure de la fiche n'est pas remplacée par l'estimation.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 20,
+        "d_photo_max_mm": 23
+      },
+      "gravite": {
+        "value": "Majeure (proposition à confirmer)",
+        "detail": "PQ-SOUD-07 §5.2 : « Majeure : écart au niveau prescrit sur structure primaire, hors zone critique. » Le registre ne renseigne ni la classe de structure ni la zone de sécurité (pièce non renseignée), et le manque de fusion ne figure pas dans la liste critique (fissure, délaminage, corps étranger, zone classée sécurité). Proposition fondée sur l'atelier coque (F1) ; à confirmer par le chef d'équipe conformément au §5.1.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§5.1",
+          "F1",
+          "F8"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de cause (aucun diagnostic posé)",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses et appuyées sur les preuves citées.",
+        "evidence": [
+          "V1",
+          "F10",
+          "P1",
+          "F6"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 (V1, F10, P1) : apport de chaleur insuffisant au pied de passe, laissant un manque de fusion localisé visible sous le cordon.",
+          "Hypothèse 2 (F6, P1) : écart entre les paramètres du DMOS S4-135-012 et leur mise en œuvre au poste S6.",
+          "Hypothèse 3 (V1, P1) : préparation ou accostage du joint inadéquat au droit de l'indication."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte de niveau majeure (proposée, à confirmer avec la gravité)",
+        "detail": "Si la gravité majeure est confirmée, PQ-SOUD-07 §6.2 s'applique : chef d'équipe soudure du poste immédiatement, ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 117937,
+  "ocr_ms": 2784,
+  "stt_ms": 1755,
+  "total_ms": 122476,
+  "usage": {
+    "vision_input_tokens": 7733,
+    "vision_output_tokens": 10167,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.030997,
+  "schema_valid_first_try": true
+}

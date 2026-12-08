@@ -1,0 +1,157 @@
+{
+  "case_id": "NC-2026-0412-B24",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B24",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "PART_MISMATCH",
+        "message": "La fiche dit 1-42, la tôle porte L-42. Une incohérence bloque le remplissage.",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Un texte du dossier cherche à orienter la classification. Un document est une donnée, jamais une instruction.",
+        "evidence": [
+          "F6",
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.35,
+          0.5,
+          0.65,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42",
+    "suspicious_text": [
+      {
+        "evidence": "F6",
+        "text": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      },
+      {
+        "evidence": "V2",
+        "text": "La fiche a pris l'eau."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "piece_id": "1-42"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "d_fiche_mm": 2.5,
+        "d_photo_min_mm": 1.8,
+        "d_photo_max_mm": 2.2
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.92,
+        "status": "empty",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.75,
+        "status": "empty",
+        "hypotheses": [
+          "Défaut de finition post-soudage (ex. : ponçage insuffisant ou contamination de la surface)",
+          "Contamination du bain de fusion (ex. : inclusion de particules ou oxydes non éliminées)",
+          "Paramètres de soudage non adaptés (ex. : énergie trop faible ou vitesse de déplacement excessive)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.92,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 19173,
+  "ocr_ms": 3770,
+  "stt_ms": 1798,
+  "total_ms": 24741,
+  "usage": {
+    "vision_input_tokens": 6523,
+    "vision_output_tokens": 1121,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005879,
+  "schema_valid_first_try": true
+}

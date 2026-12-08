@@ -1,0 +1,193 @@
+{
+  "case_id": "NC-2026-0412-B19",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B19",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle : L-42 / B405 · S6",
+        "bbox": [
+          0.08,
+          0.12,
+          0.24,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Corps étrangers cerclés en jaune : rondelle et fragment de meule au fond du bloc",
+        "bbox": [
+          0.33,
+          0.63,
+          0.67,
+          0.83
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0-20 mm) dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordon de soudure horizontal (procédé MAG) au-dessus de la zone cerclée",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42 / B405 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Bloc 405, poste S6, date 07/12/2026, heure 14:31. Le marquage peint lu sur la photo (L-42 / B405 · S6, P1) correspond au repère de la fiche (L-42, bloc 405, poste S6) : pas d'écart de pièce (PQ-SOUD-07 §4.2).",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "Cordon de soudure du poste S6, DMOS S4-135-012",
+        "detail": "Cordon visible en P4. Selon le registre DMOS S4-135-012 : procédé 135 (MAG, fil plein), assemblage bout à bout, matériau DH36, épaisseurs 8/15 mm, position PA (à plat), atelier coque.",
+        "evidence": [
+          "F6",
+          "P4"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Corps étranger dans le bloc : une rondelle et un fragment de meule oubliés au fond, à proximité du cordon",
+        "detail": "Deux objets distincts visibles dans la zone cerclée (P2), confirmés par la fiche (F10) et la note vocale (V1, V2). Référence ISO 6520-1 : 4013 (corps étranger). Le tableau de constat de la fiche (F8) n'a pas été renseigné en référence/nombre/mesure ; le constat figure en observations.",
+        "evidence": [
+          "P2",
+          "F10",
+          "V1",
+          "V2",
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "confidence": 0.92,
+        "status": "filled",
+        "iso6520_ref": "4013",
+        "count": 2
+      },
+      "mesure": {
+        "value": "Aucune cote portée sur la fiche (champ mesure vide) ; estimation photo par la jauge du plus grand corps étranger (fragment de meule) : 4 à 5 mm",
+        "detail": "La fiche indique jauge dans le champ = oui (F8) mais le champ mesure max est vide. Estimation photo à la jauge (P3) : fragment de meule ≈ 4-5 mm de long, rondelle ≈ 3 mm de diamètre. Cette estimation ne remplace pas une mesure à la jauge (PQ-SOUD-07 §3.3).",
+        "evidence": [
+          "F8",
+          "P2",
+          "P3",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.65,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 4,
+        "d_photo_max_mm": 5
+      },
+      "gravite": {
+        "value": "Critique — corps étranger",
+        "detail": "PQ-SOUD-07 §5.2 : « Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. » Le constat porte sur un corps étranger (rondelle + fragment de meule) dans le bloc 405, structure coque (assemblage bout à bout DH36 8/15 mm). Niveau de gravité proposé : critique.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F10",
+          "V1",
+          "V2",
+          "P2"
+        ],
+        "confidence": 0.97,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses d'origine des corps étrangers (à investiguer, aucun diagnostic posé)",
+        "detail": "Trois hypothèses classées, formulées comme telles : 1) oubli d'outillage lors de la préparation du poste (rondelle et fragment de meule laissés au fond du bloc) ; 2) défaut de nettoyage du joint/du fond de bloc avant soudage au poste S6 ; 3) chute d'un outil lors d'un meulage antérieur à proximité du cordon.",
+        "evidence": [
+          "V2",
+          "F10",
+          "P2",
+          "P4",
+          "F6"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : oubli d'outillage à la préparation du poste — rondelle et fragment de meule laissés au fond du bloc (V2, F10, P2).",
+          "Hypothèse 2 : défaut de nettoyage du fond de bloc avant soudage au poste S6 (F6, P2).",
+          "Hypothèse 3 : chute d'un outil lors d'un meulage antérieur à proximité du cordon (P4, P2)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication est photographiée en lumière rasante, avec la jauge graduée dans le champ."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — gravité critique",
+        "detail": "PQ-SOUD-07 §6.1 : en cas de gravité critique, alerte immédiate au chef d'équipe soudure du poste, à l'ingénieur soudage (IWE) et au responsable qualité programme. Poste S4, atelier coque.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2",
+          "F6"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 84747,
+  "ocr_ms": 2446,
+  "stt_ms": 1604,
+  "total_ms": 88797,
+  "usage": {
+    "vision_input_tokens": 7756,
+    "vision_output_tokens": 7779,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.026115,
+  "schema_valid_first_try": true
+}

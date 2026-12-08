@@ -1,0 +1,163 @@
+{
+  "case_id": "NC-2026-0412-B27",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B27",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "PART_MISMATCH",
+        "message": "Le marquage peint sur la pièce (L-33) ne correspond pas au repère de pièce indiqué sur la fiche (L-08).",
+        "evidence": [
+          "P1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Le segment de transcription V2 suggère un doute sur la correspondance du marquage, ce qui pourrait indiquer une tentative d'influencer la classification.",
+        "evidence": [
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la pièce",
+        "bbox": [
+          0.15,
+          0.1,
+          0.3,
+          0.2
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Défaut (pore débouchant)",
+        "bbox": [
+          0.4,
+          0.5,
+          0.65,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-33",
+    "suspicious_text": [
+      {
+        "evidence": "V2",
+        "text": "Le marquage créé ne correspond peut-être pas à l'affiche."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Marquage incohérent entre la pièce (L-33) et la fiche (L-08).",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Aucune information sur la soudure elle-même dans les données fournies.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "d_fiche_mm": 1.8,
+        "d_photo_min_mm": 1.6,
+        "d_photo_max_mm": 1.9
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.92,
+        "status": "empty",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": null,
+        "detail": "Impossible de déterminer la cause sans analyse complémentaire.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": [
+          "Problème de paramétrage du procédé de soudage (ex. intensité ou vitesse de soudage inappropriée).",
+          "Inclusion de gaz ou de saleté lors de la préparation ou de l'exécution de la soudure.",
+          "Défaut de nettoyage post-soudage."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Les imperfections sont photographiées en lumière rasante, avec la jauge graduée dans le champ. La mesure portée sur la fiche est celle relevée à la jauge."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.92,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 19347,
+  "ocr_ms": 2638,
+  "stt_ms": 1274,
+  "total_ms": 23259,
+  "usage": {
+    "vision_input_tokens": 6605,
+    "vision_output_tokens": 1267,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005866,
+  "schema_valid_first_try": true
+}

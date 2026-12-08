@@ -1,0 +1,177 @@
+{
+  "case_id": "NC-2026-0412-B15",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B15",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone du défaut (délaminage/bulle) entourée sur le cordon",
+        "bbox": [
+          0.31,
+          0.38,
+          0.69,
+          0.61
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée en mm (0-20 mm visible)",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Marquage peint sur la tôle (L-31, B418 · S4)",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 B418 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31 / Bloc 418 / Poste S4",
+        "detail": "Repère pièce L-31, bloc 418, poste S4, date 07/12/2026, heure 14:31, DMOS S4-135-012. Marquage peint conforme à la fiche.",
+        "evidence": [
+          "F6",
+          "P3"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "Assemblage bout à bout - DMOS S4-135-012",
+        "detail": "DMOS S4-135-012 référencé sur la fiche FC-VT-03.",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Délaminage du panneau composite de protection",
+        "detail": "Bulle sous la première pli, indication linéaire visible dans la zone entourée (P1). Non un défaut de cordon métallique selon V3, mais un délaminage de revêtement.",
+        "evidence": [
+          "F10",
+          "V1",
+          "V2",
+          "V3",
+          "P1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": null,
+        "count": 1
+      },
+      "mesure": {
+        "value": "Non renseignée sur la fiche ; estimation photo par jauge",
+        "detail": "Le tableau de constat (F8) ne comporte aucune mesure. Estimation par la jauge (P2) : la zone délaminée (P1) mesure environ 20 mm de longueur.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P2"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 18,
+        "d_photo_max_mm": 22
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Tout délaminage est classé critique selon PQ-SOUD-07 §5.2, indépendamment de la zone.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses sur l'origine du délaminage",
+        "detail": "Trois hypothèses classées, formulées comme telles, appuyées sur les preuves textuelles et visuelles.",
+        "evidence": [
+          "V1",
+          "V2",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Défaut d'adhérence du panneau composite de protection sur le substrat (V1, F10)",
+          "Piégeage d'une bulle d'air ou d'un contaminant sous la première pli lors de la pose (V2)",
+          "Préparation de surface insuffisante avant application du revêtement de protection (P1, F10)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §5.2",
+        "quote": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité."
+      },
+      "alerte": {
+        "value": "Alerte immédiate - niveau critique",
+        "detail": "Conformément à PQ-SOUD-07 §6.1, alerte immédiate au chef d'équipe soudure du poste S4, à l'ingénieur soudage (IWE) et au responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.45,
+    "usable": true
+  },
+  "vision_ms": 75550,
+  "ocr_ms": 3926,
+  "stt_ms": 1588,
+  "total_ms": 81064,
+  "usage": {
+    "vision_input_tokens": 7747,
+    "vision_output_tokens": 7661,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.025861,
+  "schema_valid_first_try": true
+}

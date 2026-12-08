@@ -1,0 +1,187 @@
+{
+  "case_id": "NC-2026-0412-B13",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B13",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Cordon de soudure (bande horizontale ondulée)",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Cinq indications circulaires au-dessus du cordon, dont une marquée d'une croix",
+        "bbox": [
+          0.15,
+          0.3,
+          0.8,
+          0.4
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0 à 20 mm)",
+        "bbox": [
+          0.55,
+          0.75,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Marquage peint L-08 / B405 · S6",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08 B405 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Bloc 405, Poste S6, Date 07/12/2026, Heure 14:31, DMOS S4-135-012",
+        "evidence": [
+          "F6",
+          "P4"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "Assemblage bout à bout, procédé MAG fil plein (ISO 4063 : 135), matériau DH36, épaisseurs 8–15 mm, position PA (à plat)",
+        "detail": "DMOS S4-135-012",
+        "evidence": [
+          "F6",
+          "S:registry"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pore débouchant (soufflure)",
+        "detail": "Cinq indications circulaires visibles en amont du cordon de soudure (P2), dont une présente une marque en croix correspondant à la « tête marquée » décrite en V1",
+        "evidence": [
+          "P2",
+          "V1",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 5
+      },
+      "mesure": {
+        "value": "Diamètre des indications estimé sur photo entre 2,0 et 4,0 mm ; aucune mesure renseignée sur la fiche FC-VT-03 (champ mesure vide)",
+        "detail": "Jauge graduée 0–20 mm visible dans le champ (P3), conforme à PQ-SOUD-07 §3.1. La valeur fiche (F8) est absente ; l'estimation photo ne la remplace pas (PQ-SOUD-07 §3.3).",
+        "evidence": [
+          "P2",
+          "P3",
+          "F8",
+          "S:PQ-SOUD-07§3.1",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.8,
+        "status": "filled",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 2,
+        "d_photo_max_mm": 4
+      },
+      "gravite": {
+        "value": "Majeure (proposition soumise à confirmation du chef d'équipe)",
+        "detail": "Écart au niveau ISO 5817 C (structure primaire coque, niveau C appliqué par défaut selon §2.1 en l'absence d'indication sur plan) pour pore 2017 : niveau C exige d ≤ 2 mm (S:ISO5817-2017), estimation photo 2,0–4,0 mm. Zone classée sécurité non précisée dans les données fournies.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1",
+          "S:ISO5817-2017",
+          "P2",
+          "F6"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostiquées)",
+        "detail": "Trois hypothèses classées, fondées sur l'aspect des pores (P2) et le procédé MAG (S:registry)",
+        "evidence": [
+          "P2",
+          "S:registry"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Contamination du bain de fusion (huile, graisse, humidité) sur la surface ou le fil d'apport",
+          "Débit de gaz de protection insuffisant ou perturbé lors du soudage MAG",
+          "Paramètres de soudage inadaptés (tension, vitesse d'avance) favorisant la porosité"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure",
+        "detail": "Notification immédiate au chef d'équipe soudure du poste S4 et à l'ingénieur soudage (IWE) le jour même, conformément à PQ-SOUD-07 §6.2",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:registry"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 98640,
+  "ocr_ms": 2943,
+  "stt_ms": 1037,
+  "total_ms": 102620,
+  "usage": {
+    "vision_input_tokens": 7707,
+    "vision_output_tokens": 10401,
+    "ocr_pages": 1,
+    "audio_seconds": 2
+  },
+  "cost_usd": 0.031354,
+  "schema_valid_first_try": true
+}

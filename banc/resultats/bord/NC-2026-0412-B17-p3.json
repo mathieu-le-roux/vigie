@@ -1,0 +1,164 @@
+{
+  "case_id": "NC-2026-0412-B17",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B17",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Rayure profonde et début de piqûre de corrosion",
+        "bbox": [
+          0.25,
+          0.45,
+          0.75,
+          0.65
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée (référence de mesure)",
+        "bbox": [
+          0.65,
+          0.75,
+          0.95,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Marquage peint sur la pièce (photo) et repère de pièce sur la fiche (F6) concordants",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "sain",
+        "detail": "Le cordon de soudure ne présente pas d'indication de défaut visible (V2).",
+        "evidence": [
+          "P1",
+          "V2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "rayure profonde (101) et début de piqûre de corrosion (2017)",
+        "detail": "Rayure profonde visible sur la tôle à côté du cordon de soudure (F10, V1). Début de piqûre de corrosion également visible. Aucune fissure (100) ou pore débouchant (2017) non confirmé comme traversant.",
+        "evidence": [
+          "P1",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "101, 2017",
+        "count": 1
+      },
+      "mesure": {
+        "value": "rayure : ~12 mm (longueur), profondeur non mesurable sans outil dédié ; corrosion : début de piqûre non quantifiable",
+        "detail": "La jauge graduée (P2) permet d'estimer la longueur de la rayure à environ 12 mm. La profondeur n'est pas mesurable avec précision sur cette photo. La fiche ne porte pas de mesure pour ces défauts (F8).",
+        "evidence": [
+          "P1",
+          "P2",
+          "F8"
+        ],
+        "confidence": 0.85,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 10,
+        "d_photo_max_mm": 14
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Rayure profonde et début de corrosion sur une structure primaire (épaisseur 8 mm, position PA). Risque de propagation de corrosion (S:PQ-SOUD-07§5.2).",
+        "evidence": [
+          "P1",
+          "F6",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.92,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "hypothèses de défauts d'usinage ou de manutention",
+        "detail": "Rayure et corrosion localisée à proximité du cordon de soudure, suggérant un défaut introduit avant ou pendant la soudure.",
+        "evidence": [
+          "P1",
+          "F10"
+        ],
+        "confidence": 0.88,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Défaut de protection de la tôle avant soudage (absence de revêtement ou protection inadéquate)",
+          "Manutention brutale ayant causé la rayure, exposant la tôle à la corrosion",
+          "Défaut de préparation de surface avant soudage (traces de graisse ou particules abrasives)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3, §6.2",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Rayure profonde et début de corrosion sur structure primaire (épaisseur 8 mm). Risque de propagation.",
+        "evidence": [
+          "P1",
+          "F6",
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 26402,
+  "ocr_ms": 3420,
+  "stt_ms": 1756,
+  "total_ms": 31578,
+  "usage": {
+    "vision_input_tokens": 6612,
+    "vision_output_tokens": 1309,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005934,
+  "schema_valid_first_try": true
+}

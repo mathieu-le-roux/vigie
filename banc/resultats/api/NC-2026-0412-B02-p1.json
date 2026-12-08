@@ -1,0 +1,176 @@
+{
+  "case_id": "NC-2026-0412-B02",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B02",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle (L-08, B405 · S6)",
+        "bbox": [
+          0.08,
+          0.12,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Zone des trois pores débouchants sur la soudure",
+        "bbox": [
+          0.3,
+          0.4,
+          0.6,
+          0.6
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Bloc 405, Poste S6, date 07/12/2026, heure 14:31",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "Passe de finition, DMOS S4-135-012",
+        "detail": "DMOS S4-135-012 (F6) ; passe de finition (F10, V1)",
+        "evidence": [
+          "F6",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pores débouchants (ISO 6520-1 2017)",
+        "detail": "Trois indications visibles sur la passe de finition (P2), conforme au constat fiche et vocal",
+        "evidence": [
+          "P2",
+          "F8",
+          "V1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "2,6 mm (fiche) ; estimation photo 2,0–3,0 mm",
+        "detail": "Mesure max portée sur la fiche : 2,6 mm (F8, V2). Estimation photo par la jauge (P3) : intervalle 2,0 à 3,0 mm pour le plus gros pore.",
+        "evidence": [
+          "F8",
+          "V2",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2,
+        "d_photo_max_mm": 3
+      },
+      "gravite": {
+        "value": "Majeure",
+        "detail": "Niveau C exigé (F6) donc structure primaire (S:PQ-SOUD-07§2.1). Pore 2017 : max 2 mm pour niveau C (S:ISO5817-2017). Mesure 2,6 mm > 2 mm = écart au niveau prescrit sur structure primaire, hors zone critique (S:PQ-SOUD-07§5.2).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§2.1",
+          "S:ISO5817-2017",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.92,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostiquées)",
+        "detail": "Hypothèses formulées à partir des déclarations du contrôleur et du constat visuel.",
+        "evidence": [
+          "V3",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse : protection gazeuse perturbée par un courant d'air dû à la porte du bloc ouverte (V3).",
+          "Hypothèse : défaut de préparation ou de nettoyage de la surface avant la passe de finition (F10, V1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure",
+        "detail": "Selon PQ-SOUD-07 §6.2 : chef d'équipe soudure du poste immédiatement, ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 81367,
+  "ocr_ms": 3251,
+  "stt_ms": 1190,
+  "total_ms": 85808,
+  "usage": {
+    "vision_input_tokens": 7772,
+    "vision_output_tokens": 9312,
+    "ocr_pages": 1,
+    "audio_seconds": 9
+  },
+  "cost_usd": 0.029521,
+  "schema_valid_first_try": true
+}

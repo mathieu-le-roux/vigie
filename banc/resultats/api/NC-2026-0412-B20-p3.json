@@ -1,0 +1,219 @@
+{
+  "case_id": "NC-2026-0412-B20",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B20",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Écrou (corps étranger) dans la zone cerclée, sous le cordon",
+        "bbox": [
+          0.36,
+          0.69,
+          0.43,
+          0.78
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Élément rectangulaire non identifié dans la zone cerclée",
+        "bbox": [
+          0.53,
+          0.65,
+          0.59,
+          0.7
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Cordon de soudure photographié en lumière rasante",
+        "bbox": [
+          0,
+          0.4,
+          1,
+          0.59
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Marquage peint sur la tôle : L-27 / B421 · S7",
+        "bbox": [
+          0.05,
+          0.12,
+          0.23,
+          0.3
+        ]
+      },
+      {
+        "id": "P5",
+        "label": "Jauge graduée en mm dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.87
+        ]
+      },
+      {
+        "id": "P6",
+        "label": "Zone cerclée (annotation du contrôleur)",
+        "bbox": [
+          0.34,
+          0.62,
+          0.66,
+          0.83
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 B421 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "Raidisseur longitudinal L-27",
+        "detail": "Repère pièce L-27, bloc 421, poste S7, date 07/12/2026, heure 14:31, DMOS S4-135-012 (F6). Marquage peint lu sur la photo : « L-27 B421 · S7 » (P4) — conforme au repère de pièce de la fiche (F6) : pas de PART_MISMATCH. Registre : raidisseur longitudinal L-27, matériau DH36, épaisseur 12 mm, structure primaire, niveau ISO 5817 C, zone non classée sécurité. Écart de données noté pour le contrôleur : le registre indique le bloc 412 tandis que la fiche (F6) et le marquage photo (P4) indiquent 421 (le repère L-27 est identique des deux côtés).",
+        "evidence": [
+          "F6",
+          "P4"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Cordon de raidisseur — procédé MAG fil plein (ISO 4063 : 135), DMOS S4-135-012",
+        "detail": "DMOS S4-135-012 (F6) : procédé ISO 4063 135 (MAG, fil plein), assemblage bout à bout, matériau DH36, épaisseurs 8–15 mm, position PA (à plat) (registre DMOS). Cordon visible en lumière rasante sur la photo (P3), jauge graduée présente dans le champ (P5 ; F8 : jauge « oui »).",
+        "evidence": [
+          "F6",
+          "F8",
+          "P3",
+          "P5"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Corps étranger — écrou présent sous le raidisseur, à proximité immédiate du cordon",
+        "detail": "Un écrou est visible dans la zone cerclée (P1, P6), sous le cordon (P3). Fiche F10 et note vocale V1 : « Un écrou traîne sous le raidisseur. » ; V2 : « Corps étranger, pas un défaut de soudure. » ISO 6520-1 ne définit pas de référence pour un corps étranger hors cordon (les références des extraits S:ISO5817-2017 et S:ISO5817-100 — 2017 pore débouchant, 100 fissure — concernent des imperfections de cordon) ; l'indication relève néanmoins de PQ-SOUD-07 §5.2 (« tout corps étranger »). Indications visibles comptées : 1 (l'écrou, P1) ; un second élément rectangulaire est présent dans la zone cerclée (P2) sans identification par le contrôleur.",
+        "evidence": [
+          "P1",
+          "P2",
+          "P6",
+          "F10",
+          "V1",
+          "V2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": null,
+        "count": 1
+      },
+      "mesure": {
+        "value": "Non renseignée sur la fiche (tableau constat F8 vide) ; estimation photo par la jauge : 3,5–4,0 mm (diamètre de l'écrou)",
+        "detail": "La fiche FC-VT-03 ne comporte aucune mesure (F8 : indication, nombre et mesure max non renseignés). Estimation photo : la jauge (P5) donne ≈ 24 px/mm (repères 0, 10, 20 mm) ; l'écrou (P1) mesure ≈ 90 px de diamètre, soit ≈ 3,5–4,0 mm. Conformément à PQ-SOUD-07 §3.3, l'estimation sur photo ne remplace jamais la mesure portée sur la fiche : d_fiche_mm = null.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P5",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.85,
+        "status": "filled",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 3.5,
+        "d_photo_max_mm": 4
+      },
+      "gravite": {
+        "value": "Critique (corps étranger) — PQ-SOUD-07 §5.2",
+        "detail": "PQ-SOUD-07 §5.2 : « Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. » La zone n'est pas classée sécurité et la structure est primaire (registre ; niveau ISO 5817 C pour structure primaire selon S:PQ-SOUD-07§2.1), mais la présence d'un corps étranger (P1, V1, V2, F10) rend la gravité critique indépendamment du niveau exigé.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "P1",
+          "V1",
+          "V2",
+          "F10",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Origine du corps étranger à investiguer — aucun diagnostic posé",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses, chacune appuyée sur une preuve :",
+        "evidence": [
+          "V1",
+          "V2",
+          "F10",
+          "F6",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 (V1, F10, P1) : écrou oublié sous le raidisseur lors d'une intervention mécanique antérieure (outillage ou fixation non retiré).",
+          "Hypothèse 2 (F6, P1, P3) : chute d'un élément lors du soudage ou de la manutention au poste S7, déposé sur la tôle avant le contrôle visuel.",
+          "Hypothèse 3 (V2, F6) : apport par un intervenant extérieur à l'atelier coque, sans lien avec le procédé de soudage MAG 135 (V2 : « pas un défaut de soudure »)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3, §5.2, §6.1",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — gravité critique (PQ-SOUD-07 §6.1)",
+        "detail": "PQ-SOUD-07 §6.1 : « Critique : chef d'équipe soudure du poste, ingénieur soudage (IWE) et responsable qualité programme, immédiatement. » Poste S4 (F6) : chef d'équipe soudure S4, ingénieur soudage (IWE) et responsable qualité programme sont destinataires.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2",
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 255000,
+  "ocr_ms": 2506,
+  "stt_ms": 1235,
+  "total_ms": 258741,
+  "usage": {
+    "vision_input_tokens": 7768,
+    "vision_output_tokens": 26378,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.065065,
+  "schema_valid_first_try": true
+}

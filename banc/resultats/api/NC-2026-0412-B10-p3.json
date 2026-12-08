@@ -1,0 +1,189 @@
+{
+  "case_id": "NC-2026-0412-B10",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B10",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 3 mm contre estimation photo 9–12 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire (fissure, réf. ISO 6520-1 100) dans le cordon, zone cerclée",
+        "bbox": [
+          0.326,
+          0.453,
+          0.586,
+          0.563
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-27 / B421 · S4",
+        "bbox": [
+          0.085,
+          0.11,
+          0.254,
+          0.302
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0–20 mm) dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.737,
+          0.973,
+          0.865
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 / B421 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-27",
+        "detail": "Raidisseur longitudinal L-27. Fiche (F6) : bloc 421, poste S4, date 07/12/2026, DMOS S4-135-012, niveau ISO 5817 exigé C. Marquage photo (P2) : L-27 / B421·S4 — le repère L-27 correspond à la fiche. Registre : bloc 412, DH36, ép. 12 mm, structure primaire. Écart de bloc à vérifier par le contrôleur (421 fiche / B421 photo / 412 registre), sans incidence sur le repère pièce.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Cordon de soudure bout à bout, poste S4, DMOS S4-135-012 (MAG fil plein, ISO 4063 135, position PA, DH36, ép. 8–15 mm)",
+        "detail": "Cordon longitudinal sur raidisseur ; l'indication se situe en bout de cordon côté reprise (F10, V1).",
+        "evidence": [
+          "F6",
+          "P1",
+          "V1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale, réf. ISO 6520-1 100 — 1 indication visible",
+        "detail": "Indication linéaire sombre dans le cordon (P1), déclarée fissure longitudinale réf. 100 sur la fiche (F8) et à la voix (V1). Fissure non admise quel que soit le niveau ISO 5817 (S:ISO5817-100).",
+        "evidence": [
+          "F8",
+          "P1",
+          "V1",
+          "S:ISO5817-100"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.7,
+        "status": "empty",
+        "d_fiche_mm": 3,
+        "d_photo_min_mm": 9,
+        "d_photo_max_mm": 12
+      },
+      "gravite": {
+        "value": "Critique — toute fissure est classée critique selon PQ-SOUD-07 §5.2, indépendamment de la zone",
+        "detail": "L'indication est une fissure (réf. 100, F8) : §5.2 classe « Critique : toute fissure […] ». Structure primaire, zone non classée sécurité (registre), mais la seule présence d'une fissure suffit. Niveau ISO 5817 C exigé ; la fissure y est non admise (S:ISO5817-100). La proposition « Critique » du contrôleur (V2) est corroborante mais la gravité découle de §5.2.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F8",
+          "S:ISO5817-100",
+          "V2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de cause, à investiguer — aucun diagnostic posé",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses et appuyées sur des preuves.",
+        "evidence": [
+          "V1",
+          "F10",
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : fissuration à froid (apport d'hydrogène et/ou contraintes de retrait) en bout de cordon côté reprise, procédé MAG fil plein [V1, F10, F6]",
+          "Hypothèse 2 : contraintes de retrait élevées sur assemblage bout à bout soudé en position PA, au droit de la reprise de cordon [F6, V1]",
+          "Hypothèse 3 : défaut de préparation ou d'amorçage du joint en zone de reprise (manque de pénétration local) [P1, F8]"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — gravité critique (PQ-SOUD-07 §6.1)",
+        "detail": "Gravité proposée critique (fissure, §5.2) : alerte immédiate au chef d'équipe soudure du poste S4, à l'ingénieur soudage (IWE) et au responsable qualité programme, conformément à §6.1.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": {
+      "niveau": "C",
+      "s_mm": 12,
+      "limite_mm": null,
+      "conforme": false,
+      "ecart_mm": null,
+      "rule_id": "S:ISO5817-100"
+    },
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 131187,
+  "ocr_ms": 2616,
+  "stt_ms": 1445,
+  "total_ms": 135248,
+  "usage": {
+    "vision_input_tokens": 7806,
+    "vision_output_tokens": 12097,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.035218,
+  "schema_valid_first_try": true
+}

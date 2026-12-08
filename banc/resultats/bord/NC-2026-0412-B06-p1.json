@@ -1,0 +1,162 @@
+{
+  "case_id": "NC-2026-0412-B06",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B06",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Caniveau intermittent",
+        "bbox": [
+          0.15,
+          0.55,
+          0.85,
+          0.65
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée",
+        "bbox": [
+          0.75,
+          0.75,
+          1,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Marquage peint sur la pièce (photo) et repère de la fiche (F6) concordants",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "Bout à bout, MAG fil plein, DH36, épaisseur 8-15 mm, position PA",
+        "detail": "Référence DMOS S4-135-012 (F6) et données registre",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "5011 (caniveau)",
+        "detail": "Référence ISO 6520-1 (F8) et observation visuelle (P1, V1)",
+        "evidence": [
+          "F8",
+          "P1",
+          "V1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "5011",
+        "count": 1
+      },
+      "mesure": {
+        "value": "0,9 mm (fiche) / estimation photo : 0,7-1,0 mm",
+        "detail": "Mesure fiche (F8) et estimation photo via jauge (P2). La jauge confirme l'ordre de grandeur.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 0.9,
+        "d_photo_min_mm": 0.7,
+        "d_photo_max_mm": 1
+      },
+      "gravite": {
+        "value": "mineure",
+        "detail": "Caniveau sur structure secondaire (poste S7, bloc 405) et défaut d'aspect. Niveau ISO 5817 C toléré pour les caniveaux ≤ 0,9 mm (F8, S:PQ-SOUD-07§5.2).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": "Hypothèses multiples possibles",
+        "detail": "Défaut lié à l'assemblage ou à la préparation de surface.",
+        "evidence": [
+          "P1",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.85,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Défaut de pénétration ou de fusion partielle lors du soudage (P1, V1)",
+          "Préparation de surface incomplète ou contamination avant soudage (F10)",
+          "Paramètres de soudage non adaptés pour l'épaisseur ou le matériau (S:PQ-SOUD-07§2.3)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "FC-VT-03, PQ-SOUD-07 §3.1-3.3",
+        "quote": "Le contrôleur remplit la fiche FC-VT-03 au stylo, la signe et la scanne le jour même."
+      },
+      "alerte": {
+        "value": "Aucune alerte requise",
+        "detail": "Défaut classé mineur, sans impact sur la sécurité ou la structure primaire.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§6.3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 28380,
+  "ocr_ms": 3204,
+  "stt_ms": 1463,
+  "total_ms": 33047,
+  "usage": {
+    "vision_input_tokens": 6628,
+    "vision_output_tokens": 1203,
+    "ocr_pages": 1,
+    "audio_seconds": 3
+  },
+  "cost_usd": 0.005741,
+  "schema_valid_first_try": true
+}

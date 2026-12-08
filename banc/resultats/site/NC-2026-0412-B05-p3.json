@@ -1,0 +1,144 @@
+{
+  "case_id": "NC-2026-0412-B05",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B05",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "caniveau",
+        "bbox": [
+          0.2,
+          0.5,
+          0.8,
+          0.7
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-27",
+        "detail": "Raidisseur longitudinal L-27, bloc 418, poste S6, niveau ISO 5817 exigé C",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "bout à bout",
+        "detail": "Assemblage bout à bout, procédé MAG fil plein (ISO 4063:135), position PA (à plat)",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "5011",
+        "detail": "Caniveau (5011) selon ISO 6520-1, nombre d'indications : 1",
+        "evidence": [
+          "P1",
+          "F8",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "5011",
+        "count": 1
+      },
+      "mesure": {
+        "value": "1,2",
+        "detail": "Mesure max relevée sur fiche : 1,2 mm",
+        "evidence": [
+          "F8"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "d_fiche_mm": 1.2,
+        "d_photo_min_mm": 1.1,
+        "d_photo_max_mm": 1.3
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau prescrit (C) sur structure primaire (raidisseur longitudinal), hors zone classée sécurité",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Gravité proposée : majeure. Alerte à déclencher selon PQ-SOUD-07 §6.2",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 5754,
+  "ocr_ms": 2827,
+  "stt_ms": 1412,
+  "total_ms": 9993,
+  "usage": {
+    "vision_input_tokens": 6686,
+    "vision_output_tokens": 856,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005867,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,212 @@
+{
+  "case_id": "NC-2026-0412-B12",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B12",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint « L-19 » sur la tôle",
+        "bbox": [
+          0.08,
+          0.11,
+          0.22,
+          0.21
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint « B412 · S4 »",
+        "bbox": [
+          0.085,
+          0.24,
+          0.23,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Rivet fendu — fente visible sur la tête du rivet",
+        "bbox": [
+          0.44,
+          0.325,
+          0.51,
+          0.395
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordon de soudure (DMOS S4-135-012)",
+        "bbox": [
+          0,
+          0.415,
+          1,
+          0.6
+        ]
+      },
+      {
+        "id": "P5",
+        "label": "Jauge graduée en mm dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P6",
+        "label": "Rangée de cinq rivets et ligne de repérage au-dessus du cordon",
+        "bbox": [
+          0.13,
+          0.285,
+          0.84,
+          0.435
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 / B412 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 412, poste S4, contrôle du 07/12/2026 à 14:31 (F6). Marquage peint lu sur la photo : « L-19 / B412 · S4 » (P1, P2), identique au repère de la fiche (F6) : pas d'écart de repère.",
+        "evidence": [
+          "F6",
+          "P1",
+          "P2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Cordon du DMOS S4-135-012 visible en photo (P4) ; le constat porte sur les rivets du panneau de vaigrage, hors cordon (V2, F10)",
+        "detail": "DMOS S4-135-012 (F6) : MAG fil plein (ISO 4063 : 135), assemblage bout à bout, acier DH36, épaisseurs 8/15 mm, position PA (registre DMOS). Le défaut signalé ne se situe pas sur le cordon lui-même (V2, F10).",
+        "evidence": [
+          "F6",
+          "P4",
+          "V2",
+          "F10"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure sur rivet (rivet fendu) du panneau de vaigrage",
+        "detail": "Deux rivets fendus signalés par le contrôleur (V1, F10) ; la fente est nettement visible sur le rivet repéré P3, dans la rangée de cinq rivets (P6) au-dessus du cordon. Le contrôleur précise que ce n'est pas de la soudure (V2, F10). Référence ISO 6520-1 : 100 (fissure).",
+        "evidence": [
+          "P3",
+          "P6",
+          "V1",
+          "F10",
+          "V2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 2
+      },
+      "mesure": {
+        "value": "Aucune mesure portée sur la fiche (F8) ; fente estimée entre 1,5 et 2,5 mm sur la photo par la jauge (P5)",
+        "detail": "La case « Mesure max (mm) » de la fiche est vide (F8) : d_fiche_mm non renseigné. Estimation photo par la jauge graduée (P5) : la fente du rivet (P3) mesure environ 2 mm, intervalle proposé 1,5–2,5 mm. Cette estimation ne remplace pas une mesure relevée à la jauge (S:PQ-SOUD-07§3.3).",
+        "evidence": [
+          "F8",
+          "P3",
+          "P5",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.65,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 1.5,
+        "d_photo_max_mm": 2.5
+      },
+      "gravite": {
+        "value": "Critique — toute fissure (PQ-SOUD-07 §5.2)",
+        "detail": "Le défaut est une fissure (rivet fendu, réf. ISO 6520-1 100 ; P3, V1). PQ-SOUD-07 §5.2 : « Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. » Le registre ne fournit pas de zone classée sécurité pour cette pièce, mais la catégorie « toute fissure » s'applique sans condition de zone.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "P3",
+          "V1"
+        ],
+        "confidence": 0.88,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Causes non établies — hypothèses proposées, sans diagnostic",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses et appuyées sur les preuves P3, P6, V1, F10. Aucune cause certaine n'est retenue à ce stade.",
+        "evidence": [
+          "P3",
+          "P6",
+          "V1",
+          "F10"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : fissuration par fatigue du rivet sous sollicitations de service — fente localisée sur la tête du rivet (P3).",
+          "Hypothèse 2 : défaut de pose ou de serrage du rivet lors du montage du panneau de vaigrage (V1, F10).",
+          "Hypothèse 3 : choc ou contact avec un corps étranger au droit de la rangée de rivets (P6, P3)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. Majeure : écart au niveau prescrit sur structure primaire, hors zone critique. Mineure : écart sur structure secondaire ou défaut d'aspect."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — gravité critique (PQ-SOUD-07 §6.1)",
+        "detail": "Selon PQ-SOUD-07 §6.1, une gravité critique entraîne l'alerte immédiate du chef d'équipe soudure du poste, de l'ingénieur soudage (IWE) et du responsable qualité programme. Poste S4, atelier coque (registre).",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 259690,
+  "ocr_ms": 3545,
+  "stt_ms": 1499,
+  "total_ms": 264734,
+  "usage": {
+    "vision_input_tokens": 7742,
+    "vision_output_tokens": 26051,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.06436,
+  "schema_valid_first_try": true
+}

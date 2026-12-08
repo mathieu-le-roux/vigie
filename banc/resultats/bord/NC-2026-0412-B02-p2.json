@@ -1,0 +1,155 @@
+{
+  "case_id": "NC-2026-0412-B02",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B02",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.35,
+          0.5,
+          0.65,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Marquage peint sur la pièce correspondant au repère de la fiche (F6).",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Pas de preuve suffisante",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017 (pores débouchants)",
+        "detail": "Trois pores débouchants identifiés sur la passe de finition, conformément à la fiche (F8) et la transcription vocale (V1).",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "2,6 mm (fiche) / estimation photo : 2,0-2,5 mm",
+        "detail": "Mesure maximale portée sur la fiche (F8, V2). Estimation photo par comparaison avec la jauge (20 mm pour référence).",
+        "evidence": [
+          "F8",
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2,
+        "d_photo_max_mm": 2.5
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau C prescrit pour la structure primaire (ISO 5817 : pores débouchants > 2 mm non conformes). Zone non critique (PQ-SOUD-07 §5.2).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:ISO5817-2017",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "hypothèses multiples",
+        "detail": "Défauts potentiels liés à la procédure de soudage ou à des conditions environnementales.",
+        "evidence": [
+          "V3",
+          "F8"
+        ],
+        "confidence": 0.85,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Problème de paramétrage du procédé MAG (fil plein) sur la passe de finition (V3 mentionne des conditions environnementales défavorables).",
+          "Présence de saletés ou oxydes non éliminés avant soudage (porosité typique).",
+          "Défaut de pénétration ou de fusion sur la passe précédente, entraînant des pores résiduels."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication est photographiée en lumière rasante, avec la jauge graduée dans le champ. La mesure portée sur la fiche est celle relevée à la jauge."
+      },
+      "alerte": {
+        "value": "non-conformité majeure",
+        "detail": "Trois pores débouchants > 2 mm sur structure primaire, niveau C exigé.",
+        "evidence": [
+          "F8",
+          "S:ISO5817-2017",
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "soudure:S:S4-135-012"
+    ],
+    "emptied_fields": [
+      "soudure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 25578,
+  "ocr_ms": 3251,
+  "stt_ms": 1190,
+  "total_ms": 30019,
+  "usage": {
+    "vision_input_tokens": 6646,
+    "vision_output_tokens": 1189,
+    "ocr_pages": 1,
+    "audio_seconds": 9
+  },
+  "cost_usd": 0.006092,
+  "schema_valid_first_try": true
+}

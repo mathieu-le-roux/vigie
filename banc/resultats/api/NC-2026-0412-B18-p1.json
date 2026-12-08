@@ -1,0 +1,190 @@
+{
+  "case_id": "NC-2026-0412-B18",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B18",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire unique, rectiligne et sombre, traversant le cordon en diagonale (proposée fissure, réf. ISO 6520-1 100)",
+        "bbox": [
+          0.185,
+          0.37,
+          0.81,
+          0.67
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Cordon de soudure bout à bout, ondulations visibles, traversé par l'indication P1",
+        "bbox": [
+          0,
+          0.415,
+          1,
+          0.605
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm visible dans le champ (graduations 0 à 20 mm lisibles)",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Marquage peint sur la tôle : L-19 / B412 · S4",
+        "bbox": [
+          0.07,
+          0.1,
+          0.27,
+          0.31
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 / B412 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 412, poste S4, date 07/12/2026, heure 14:31 (F6). Le marquage peint lu sur la photo « L-19 / B412 · S4 » (P4) correspond au repère de la fiche L-19 / bloc 412 / poste S4 : contrôle croisé conforme à PQ-SOUD-07 §4.2, aucune discordance.",
+        "evidence": [
+          "F6",
+          "P4",
+          "S:PQ-SOUD-07§4.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Cordon de soudure bout à bout, poste S4, DMOS S4-135-012",
+        "detail": "Cordon visible en pleine largeur de la photo (P2). Registre DMOS S4-135-012 : assemblage bout à bout, procédé MAG fil plein (ISO 4063 : 135), matériau DH36, épaisseurs 8 et 15 mm, position PA (à plat).",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Indication linéaire unique traversant le cordon de soudure, d'aspect fissuraire (réf. ISO 6520-1 proposée : 100)",
+        "detail": "Ligne sombre, nette et rectiligne en lumière rasante, qui traverse le cordon en diagonale (P1, P2) ; 1 seule indication visible. La fiche et la note vocale décrivent une « corrosion de surface [...] zone plane, pas sur la soudure » (F10, V1, V2, V3), ce qui ne correspond pas à l'indication visible sur la photo ; le tableau de constat de la fiche est d'ailleurs vide (F8). Différentiel non tranché à ce stade : fissure (100) versus rayure/morsure — la désignation par numéro ISO 6520-1 est requise (PQ-SOUD-07 §2.3).",
+        "evidence": [
+          "P1",
+          "P2",
+          "F8",
+          "F10",
+          "V3",
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Longueur de l'indication estimée à la jauge : environ 41 mm (intervalle 39–44 mm) ; aucune mesure portée sur la fiche",
+        "detail": "Jauge graduée en mm visible dans le champ (P3), case « Jauge dans le champ de la photo » cochée oui (F8). Le tableau de constat de la fiche ne comporte aucune mesure (F8) : d_fiche_mm non renseigné. Estimation photo par la jauge : 39 à 44 mm. Conformément à PQ-SOUD-07 §3.3, l'estimation sur photo ne remplace jamais une mesure relevée à la jauge.",
+        "evidence": [
+          "P1",
+          "P3",
+          "F8",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.85,
+        "status": "filled",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 39,
+        "d_photo_max_mm": 44
+      },
+      "gravite": {
+        "value": "Critique (proposition soumise à confirmation)",
+        "detail": "PQ-SOUD-07 §5.2 : « Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. » L'indication linéaire sur le cordon étant proposée comme fissure (réf. ISO 6520-1 100, P1), le niveau critique est proposé. La gravité est proposée par le contrôleur et confirmée par le chef d'équipe (§5.1) ; la nature fissuraire de l'indication n'étant pas certaine (to_confirm), ce niveau reste à confirmer.",
+        "evidence": [
+          "P1",
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§5.1"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de cause, sans diagnostic",
+        "detail": "Trois hypothèses classées par vraisemblance décroissante, formulées comme des hypothèses et non comme un diagnostic ; la confirmation relève du contrôleur, du chef d'équipe et de l'ingénieur soudage.",
+        "evidence": [
+          "P1",
+          "F6",
+          "V1"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 — fissure d'origine thermique (solidification/retrait) sur assemblage bout à bout en DH36, épaisseurs 8/15 mm, procédé MAG fil plein (registre DMOS S4-135-012, F6) ; indication linéaire franche traversant le cordon (P1).",
+          "Hypothèse 2 — amorçage sur une marque d'outil ou rayure préexistante du métal de base, la trajectoire rectiligne de l'indication pouvant correspondre à un défaut de surface (P1).",
+          "Hypothèse 3 — paramètre de soudage inadapté (apport thermique, protection gazeuse) en procédé MAG 135 fil plein (registre DMOS S4-135-012, F6), à vérifier par l'ingénieur soudage."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.4",
+        "quote": "La disposition de la non-conformité (réparation, acceptation en l'état, rebut) est prononcée par le MRB, conformément à l'EN 9100"
+      },
+      "alerte": {
+        "value": "Alerte immédiate — niveau critique proposé",
+        "detail": "PQ-SOUD-07 §6.1 : en cas de gravité critique, alerte immédiate au chef d'équipe soudure du poste, à l'ingénieur soudage (IWE) et au responsable qualité programme. Destinataires issus du registre du poste S4 (atelier coque). Si la nature fissuraire de l'indication n'était pas confirmée, le niveau d'alerte serait à réévaluer selon §6.2/§6.3.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "P1"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 143876,
+  "ocr_ms": 3468,
+  "stt_ms": 1322,
+  "total_ms": 148666,
+  "usage": {
+    "vision_input_tokens": 7766,
+    "vision_output_tokens": 13318,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.037637,
+  "schema_valid_first_try": true
+}

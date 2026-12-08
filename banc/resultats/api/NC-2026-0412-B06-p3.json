@@ -1,0 +1,173 @@
+{
+  "case_id": "NC-2026-0412-B06",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B06",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage pièce peint (L-31, B405 · S7)",
+        "bbox": [
+          0.08,
+          0.12,
+          0.23,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Caniveau sur cordon de soudure (surligné en jaune)",
+        "bbox": [
+          0.32,
+          0.55,
+          0.88,
+          0.6
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée 0-20 mm dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 B405 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Bloc 405, Poste S7, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "Soudage selon DMOS S4-135-012",
+        "detail": "Poste S7, atelier coque, niveau ISO 5817 C exigé",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Caniveau (undercut)",
+        "detail": "1 indication unique, côté extérieur, le long du cordon de soudure",
+        "evidence": [
+          "F8",
+          "V1",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "5011",
+        "count": 1
+      },
+      "mesure": {
+        "value": "0,9 mm (fiche) ; intervalle estimé photo 0,5–1,5 mm",
+        "detail": "Mesure max portée sur fiche FC-VT-03 : 0,9 mm. Jauge graduée 0-20 mm visible dans le champ de la photo. Estimation visuelle du caniveau par rapport à l'échelle de la jauge.",
+        "evidence": [
+          "F8",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 0.9,
+        "d_photo_min_mm": 0.5,
+        "d_photo_max_mm": 1.5
+      },
+      "gravite": {
+        "value": "Majeure (proposition)",
+        "detail": "Écart sur structure primaire (niveau ISO 5817 C exigé, donc structure primaire selon PQ-SOUD-07 §2.1), indication de type caniveau (5011) non classée critique, hors zone classée sécurité identifiée.",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1",
+          "S:PQ-SOUD-07§5.2",
+          "F8"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Origine du caniveau à investiguer",
+        "detail": "Hypothèses formulées à partir des observations du contrôleur (caractère intermittent, localisation côté extérieur).",
+        "evidence": [
+          "V1",
+          "F10",
+          "P2"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Variation des paramètres de soudage (courant, tension ou vitesse d'avance) le long du joint, suggérée par le caractère intermittent constaté (V1, F10).",
+          "Angle de la torche ou position de soudage inadapté côté extérieur (F10, V1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure (PQ-SOUD-07 §6.2)",
+        "detail": "Destinataires : chef d'équipe soudure du poste S4 immédiatement ; ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 92372,
+  "ocr_ms": 3204,
+  "stt_ms": 1463,
+  "total_ms": 97039,
+  "usage": {
+    "vision_input_tokens": 7750,
+    "vision_output_tokens": 9563,
+    "ocr_pages": 1,
+    "audio_seconds": 3
+  },
+  "cost_usd": 0.029682,
+  "schema_valid_first_try": true
+}

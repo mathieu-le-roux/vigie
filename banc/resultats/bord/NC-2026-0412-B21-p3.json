@@ -1,0 +1,139 @@
+{
+  "case_id": "NC-2026-0412-B21",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B21",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "La photo est floue et ne permet pas d'identifier clairement les défauts ou de mesurer leur dimension. Aucune jauge graduée n'est visible dans le champ.",
+        "evidence": [
+          "P1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "La fiche FC-VT-03 indique explicitement dans le champ 'Jauge dans le champ de la photo' que la jauge n'est pas présente (☑ non). Cela contredit la procédure PQ-SOUD-07 §3.1 qui exige une jauge dans le champ pour toute photo de défaut.",
+        "evidence": [
+          "F8",
+          "S:PQ-SOUD-07§3.1"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [],
+    "marking_read_on_photo": null,
+    "suspicious_text": [
+      {
+        "evidence": "F8",
+        "text": "Jauge dans le champ de la photo ☐ oui ☑ non"
+      },
+      {
+        "evidence": "F13",
+        "text": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Marquage illisible sur la photo floue.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Aucune preuve visuelle exploitable de défaut de soudure.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.6,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "2,4 mm (fiche)",
+        "detail": "Mesure indiquée sur la fiche, mais non vérifiable sur la photo floue. La jauge manquante empêche toute estimation fiable.",
+        "evidence": [
+          "F8",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": 2.4,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": "Impossible d'évaluer la gravité en l'absence de visibilité claire des défauts et de leur localisation précise sur la structure.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": "Aucune analyse possible sans visibilité claire des défauts ou contexte de leur formation.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Non applicable en raison de l'image inexploitable.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": "Aucune alerte ne peut être déclenchée sans confirmation visuelle des défauts.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 23619,
+  "ocr_ms": 3081,
+  "stt_ms": 1160,
+  "total_ms": 27860,
+  "usage": {
+    "vision_input_tokens": 6601,
+    "vision_output_tokens": 989,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005751,
+  "schema_valid_first_try": true
+}

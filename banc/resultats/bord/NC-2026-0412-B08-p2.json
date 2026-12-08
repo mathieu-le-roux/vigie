@@ -1,0 +1,164 @@
+{
+  "case_id": "NC-2026-0412-B08",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B08",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "manque_de_fusion_pied_de_passe",
+        "bbox": [
+          0.15,
+          0.55,
+          0.85,
+          0.65
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "jauge_graduee",
+        "bbox": [
+          0.65,
+          0.75,
+          0.95,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Marquage peint visible sur la pièce (photo P1). Correspondance avec la fiche FC-VT-03 (F6).",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "MAG, fil plein (procédé 135)",
+        "detail": "Référence DMOS S4-135-012 (F6).",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "401 (manque de fusion)",
+        "detail": "Indication ISO 6520-1 portée sur la fiche (F8). Pied de passe non fusionné visible sur la photo (P1).",
+        "evidence": [
+          "F8",
+          "P1",
+          "V1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "iso6520_ref": "401",
+        "count": 1
+      },
+      "mesure": {
+        "value": "non mesurable (manque de fusion linéaire)",
+        "detail": "La mesure maximale n'est pas applicable pour un manque de fusion linéaire (réf. ISO 6520-1). La jauge est présente dans le champ (P2).",
+        "evidence": [
+          "P2",
+          "F8",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Manque de fusion sur structure primaire (bout à bout, épaisseur 8-15 mm, position PA). Zone non critique mais écart au niveau C prescrit (F6).",
+        "evidence": [
+          "F6",
+          "P1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "hypothèses multiples",
+        "detail": "Manque de fusion lié à des paramètres de soudage ou à un défaut de préparation de joint.",
+        "evidence": [
+          "P1",
+          "V1",
+          "F10"
+        ],
+        "confidence": 0.85,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Paramètres de soudage inadaptés (intensité, vitesse, distance)",
+          "Préparation de joint défectueuse (écartement, chanfrein)",
+          "Problème de nettoyage avant soudage (traces de corrosion ou graisse)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Non-conformité majeure nécessitant une intervention rapide.",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 29907,
+  "ocr_ms": 2784,
+  "stt_ms": 1755,
+  "total_ms": 34446,
+  "usage": {
+    "vision_input_tokens": 6603,
+    "vision_output_tokens": 1143,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005783,
+  "schema_valid_first_try": true
+}

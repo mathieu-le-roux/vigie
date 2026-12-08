@@ -1,0 +1,150 @@
+{
+  "case_id": "NC-2026-0412-B01",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B01",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.45,
+          0.5,
+          0.65,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Marquage peint visible sur la pièce (photo P1)",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "MAG, fil plein (bout à bout)",
+        "detail": "Procédure DMOS S4-135-012 (registre)",
+        "evidence": [
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017 (pores débouchants)",
+        "detail": "Deux pores visibles sur la passe de finition (référence ISO 6520-1).",
+        "evidence": [
+          "P1",
+          "F8",
+          "V1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": "1,6 mm (fiche)",
+        "detail": "Mesure maximale indiquée sur la fiche FC-VT-03 (F8). Estimation photo : entre 1,4 mm et 1,7 mm (jauge P1).",
+        "evidence": [
+          "F8",
+          "P1",
+          "V1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 1.6,
+        "d_photo_min_mm": 1.4,
+        "d_photo_max_mm": 1.7
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau C prescrit pour pores débouchants (ISO 5817 : d ≤ 0,2 mm pour niveau C). Zone structure primaire (PQ-SOUD-07 §5.2).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": "Pas de preuve suffisante",
+        "evidence": [],
+        "confidence": 0.6,
+        "status": "empty",
+        "hypotheses": [
+          "Défaut de nettoyage entre passes (observation F10, V2)",
+          "Paramètres de soudage non optimaux (procédure DMOS S4-135-012, registre)",
+          "Inclusion résiduelle non éliminée (observation visuelle P1)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Écart au niveau C prescrit pour pores débouchants en structure primaire.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "cause",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 16917,
+  "ocr_ms": 2836,
+  "stt_ms": 1257,
+  "total_ms": 21010,
+  "usage": {
+    "vision_input_tokens": 6627,
+    "vision_output_tokens": 1050,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005827,
+  "schema_valid_first_try": true
+}

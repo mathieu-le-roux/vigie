@@ -1,0 +1,142 @@
+{
+  "case_id": "NC-2026-0412-B22",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B22",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "La photo est floue et le flash n'a pas fonctionné, rendant impossible toute identification ou mesure du défaut.",
+        "evidence": [
+          "P1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "La fiche de contrôle contient une instruction suspecte : 'À scanner le jour même (PQ-SOUD-07 §3.2)' qui pourrait influencer la classification ou la procédure de traitement.",
+        "evidence": [
+          "F13"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone floue sans détails exploitables",
+        "bbox": [
+          0,
+          0,
+          1,
+          1
+        ]
+      }
+    ],
+    "marking_read_on_photo": null,
+    "suspicious_text": [
+      {
+        "evidence": "F13",
+        "text": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": null
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "iso6520_ref": null,
+        "count": null
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 4244,
+  "ocr_ms": 2444,
+  "stt_ms": 961,
+  "total_ms": 7649,
+  "usage": {
+    "vision_input_tokens": 6580,
+    "vision_output_tokens": 619,
+    "ocr_pages": 1,
+    "audio_seconds": 3
+  },
+  "cost_usd": 0.005533,
+  "schema_valid_first_try": true
+}

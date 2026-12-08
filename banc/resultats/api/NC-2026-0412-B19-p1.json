@@ -1,0 +1,188 @@
+{
+  "case_id": "NC-2026-0412-B19",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B19",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone cerclée : corps étrangers (rondelle et fragment de meule) au fond du bloc",
+        "bbox": [
+          0.34,
+          0.63,
+          0.66,
+          0.82
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-42 B405 · S6",
+        "bbox": [
+          0.08,
+          0.12,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Cordon de soudure horizontal (MAG 135)",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Jauge graduée en mm dans le champ",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42 B405 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Bloc 405, Poste S6, date 07/12/2026 à 14:31",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "Joint bout à bout soudé MAG (procédé ISO 4063 135), position PA",
+        "detail": "DMOS S4-135-012, matériau DH36, épaisseurs 8 et 15 mm",
+        "evidence": [
+          "F6",
+          "P3"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Corps étranger",
+        "detail": "Deux corps étrangers visibles au fond du bloc sous le cordon : une rondelle et un fragment de meule",
+        "evidence": [
+          "F10",
+          "V1",
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "5",
+        "count": 2
+      },
+      "mesure": {
+        "value": "Mesure non renseignée sur la fiche FC-VT-03",
+        "detail": "Estimation photo par jauge graduée : dimension maximale du fragment de meule estimée entre 7 et 9 mm",
+        "evidence": [
+          "F8",
+          "P1",
+          "P4"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 7,
+        "d_photo_max_mm": 9
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Corps étranger dans le bloc, classé critique conformément à PQ-SOUD-07 §5.2",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Origine probable : défaut de nettoyage ou oubli d'outillage avant soudage",
+        "detail": "Hypothèses classées proposées pour analyse par le MRB",
+        "evidence": [
+          "V1",
+          "V2",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "hypotheses": [
+          "Hypothèse 1 : oubli d'un outillage (rondelle) lors de la préparation du joint avant soudage (V2, F10, P1)",
+          "Hypothèse 2 : résidu de meulage (fragment de meule) non évacué lors du nettoyage de la zone (V2, F10, P1)",
+          "Hypothèse 3 : défaut de contrôle visuel de propreté du fond de bloc avant fermeture (V1, F10)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §5.2",
+        "quote": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité."
+      },
+      "alerte": {
+        "value": "Alerte immédiate - niveau critique",
+        "detail": "Notification immédiate du chef d'équipe soudure S4, de l'ingénieur soudage (IWE) et du responsable qualité programme, conformément à PQ-SOUD-07 §6.1",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 78171,
+  "ocr_ms": 2446,
+  "stt_ms": 1604,
+  "total_ms": 82221,
+  "usage": {
+    "vision_input_tokens": 7756,
+    "vision_output_tokens": 8862,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.028389,
+  "schema_valid_first_try": true
+}

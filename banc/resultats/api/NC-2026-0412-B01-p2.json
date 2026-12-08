@@ -1,0 +1,177 @@
+{
+  "case_id": "NC-2026-0412-B01",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B01",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage pièce peint (L-31, B418 · S4)",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Zone des pores débouchants (cercle jaune sur la passe)",
+        "bbox": [
+          0.32,
+          0.42,
+          0.58,
+          0.58
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm dans le champ",
+        "bbox": [
+          0.56,
+          0.76,
+          0.96,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 / B418 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Bloc 418, Poste S4, Date 07/12/2026, Heure 14:31. Marquage peint sur la tôle (P1) conforme au repère de la fiche (F6).",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "Joint bout à bout, passe de finition",
+        "detail": "DMOS S4-135-012 (procédé MAG fil plein ISO 4063 135, matériau DH36, épaisseurs 8/15 mm, position PA), poste S4 atelier coque.",
+        "evidence": [
+          "F6",
+          "V1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pores débouchants",
+        "detail": "Deux pores visibles sur la passe de finition (P2), désignés par la référence ISO 6520-1 2017.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": "1,6 mm (fiche) ; estimation photo 1,2–1,8 mm",
+        "detail": "Mesure max portée sur FC-VT-03 : 1,6 mm (F8, F10, V1). Estimation par la jauge graduée visible en photo (P3) : entre 1,2 et 1,8 mm.",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 1.6,
+        "d_photo_min_mm": 1.2,
+        "d_photo_max_mm": 1.8
+      },
+      "gravite": {
+        "value": "Majeure (proposition)",
+        "detail": "Structure primaire (niveau ISO 5817 C exigé sur la fiche, cf. PQ-SOUD-07 §2.1), indication de type pore (2017) non classée en zone sécurité. Selon PQ-SOUD-07 §5.2, un écart au niveau prescrit sur structure primaire relève de la gravité majeure.",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (à valider par l'ingénieur soudage)",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses et non comme un diagnostic.",
+        "evidence": [
+          "V1",
+          "F10",
+          "P2",
+          "F6"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : défaut de protection gazeuse localisée (courant d'air ou débit insuffisant) lors de la passe de finition.",
+          "Hypothèse 2 : contamination de la zone soudée (huile, humidité) avant réalisation de la passe de finition.",
+          "Hypothèse 3 : réglage du poste de soudage (tension ou vitesse) favorisant la formation de pores en procédé MAG."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Les imperfections sont désignées par leur numéro de référence ISO 6520-1."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure",
+        "detail": "Selon PQ-SOUD-07 §6.2 (gravité majeure proposée) : notification immédiate au chef d'équipe soudure du poste S4, et à l'ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "F6"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 78305,
+  "ocr_ms": 2836,
+  "stt_ms": 1257,
+  "total_ms": 82398,
+  "usage": {
+    "vision_input_tokens": 7756,
+    "vision_output_tokens": 9709,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.03011,
+  "schema_valid_first_try": true
+}

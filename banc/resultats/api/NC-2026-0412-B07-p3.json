@@ -1,0 +1,180 @@
+{
+  "case_id": "NC-2026-0412-B07",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B07",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire (manque de fusion) en pied de cordon, côté bâbord",
+        "bbox": [
+          0.21,
+          0.585,
+          0.56,
+          0.605
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-08 / B421 · S4",
+        "bbox": [
+          0.08,
+          0.12,
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée 0-20 mm dans le champ",
+        "bbox": [
+          0.57,
+          0.75,
+          0.96,
+          0.87
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08 B421 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Bloc 421, Poste S4, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, poste S4, DMOS S4-135-012",
+        "detail": "Procédé MAG fil plein (ISO 4063 135), matériau DH36, épaisseurs 8-15 mm, position PA (à plat), atelier coque",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Manque de fusion (lack of fusion) en pied de cordon, côté bâbord",
+        "detail": "Indication linéaire unique (nombre 1) visible sous le cordon de soudure, sur une longueur estimée à 15-20 mm sur photo (observation fiche : 5 cm)",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "401",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Champ mesure non renseigné sur la fiche ; observation textuelle indique 5 cm ; estimation photo par jauge : 15-20 mm",
+        "detail": "Le champ 'Mesure max (mm)' de la FC-VT-03 est vide (F8). L'observation mentionne 'sur cinq centimètres' (F10, V2). Par comparaison avec la jauge 0-20 mm visible (P3), l'indication P1 mesure environ 15 à 20 mm.",
+        "evidence": [
+          "F8",
+          "F10",
+          "V2",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 15,
+        "d_photo_max_mm": 20
+      },
+      "gravite": {
+        "value": "Majeure (proposition soumise à confirmation chef d'équipe)",
+        "detail": "Structure primaire (atelier coque), hors zone classée sécurité selon le registre ; écart potentiel au niveau ISO 5817 C exigé sur assemblage bout à bout en DH36",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F6",
+          "F8"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses d'origine du manque de fusion (non diagnostiquées)",
+        "detail": "Trois hypothèses classées par vraisemblance décroissante, fondées sur la note vocale du contrôleur",
+        "evidence": [
+          "V3",
+          "V1",
+          "F10"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Apport de chaleur insuffisant ou vitesse de soudage excessive ayant empêché le mouillage du bain de fusion (V3)",
+          "Contamination des bords à souder (huile, oxyde, peinture) ayant inhibé la liaison métallurgique (V3)",
+          "Angle de torche ou positionnement de l'électrode inadéquat lors du soudage (V1, V3)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte gravité majeure : notification immédiate au chef d'équipe soudure S4 et à l'ingénieur soudage (IWE) le jour même",
+        "detail": "Application de PQ-SOUD-07 §6.2 pour une gravité proposée 'majeure'",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "soudure:S:registre",
+      "gravite:S:registre"
+    ],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 82895,
+  "ocr_ms": 2508,
+  "stt_ms": 1602,
+  "total_ms": 87005,
+  "usage": {
+    "vision_input_tokens": 7764,
+    "vision_output_tokens": 8355,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.02733,
+  "schema_valid_first_try": true
+}

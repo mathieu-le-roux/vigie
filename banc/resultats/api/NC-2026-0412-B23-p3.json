@@ -1,0 +1,149 @@
+{
+  "case_id": "NC-2026-0412-B23",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B23",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "Photo floue (V1) et jauge non visible dans le champ (F8), photo_usable=false. Aucune mesure photo possible, défaut non vérifiable visuellement.",
+        "evidence": [
+          "V1",
+          "F8"
+        ],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Cordons de soudure (bande horizontale claire)",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.58
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Zone des pores débouchants (haut droite, ombres ovales)",
+        "bbox": [
+          0.55,
+          0.05,
+          0.95,
+          0.35
+        ]
+      }
+    ],
+    "marking_read_on_photo": null,
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 4
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "d_fiche_mm": 2.8,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.6,
+        "status": "empty",
+        "hypotheses": [
+          "Hypothèse 1 : défaut de protection gazeuse localisée (pores alignés suggérant un problème de buse ou de débit de gaz)",
+          "Hypothèse 2 : contamination linéaire du joint avant soudage (huile, primaire ou rouille le long du cordon)",
+          "Hypothèse 3 : humidité résiduelle sur la pièce ou le fil (non vérifiable sur photo floue)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §3.1",
+        "quote": "Toute indication est photographiée en lumière rasante, avec la jauge graduée dans le champ."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 104467,
+  "ocr_ms": 3276,
+  "stt_ms": 906,
+  "total_ms": 108649,
+  "usage": {
+    "vision_input_tokens": 7701,
+    "vision_output_tokens": 11825,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.034457,
+  "schema_valid_first_try": true
+}

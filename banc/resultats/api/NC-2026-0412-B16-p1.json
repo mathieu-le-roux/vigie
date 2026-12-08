@@ -1,0 +1,176 @@
+{
+  "case_id": "NC-2026-0412-B16",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B16",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire continue (trait jaune) suivant l'axe du cordon de soudure, zone cerclée en blanc",
+        "bbox": [
+          0.31,
+          0.385,
+          0.69,
+          0.61
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : « L-27 » et « B405 · S6 »",
+        "bbox": [
+          0.08,
+          0.11,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0–20 mm) visible dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 / B405 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-27 — Raidisseur longitudinal (acier DH36, épaisseur 12 mm)",
+        "detail": "Fiche F6 : repère pièce L-27, bloc 405, poste S6, DMOS S4-135-012, date 07/12/2026, heure 14:31. Le marquage peint lu sur la photo (P2 : « L-27 / B405 · S6 ») correspond au repère de la fiche (L-27) : pas d'écart de repère. À noter : le registre indique le bloc 412 pour la pièce L-27, alors que la fiche et le marquage photo indiquent le bloc 405 — écart de bloc signalé pour vérification par le contrôleur.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, procédé MAG fil plein (ISO 4063 : 135), position PA (à plat), épaisseurs 8–15 mm, matériau DH36",
+        "detail": "DMOS S4-135-012 porté sur la fiche (F6) ; registre DMOS : procédé 135 (MAG, fil plein), assemblage bout à bout, position PA, épaisseurs 8 et 15 mm, matériau DH36.",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale sur le cordon de soudure (indication linéaire continue mise en évidence au marqueur)",
+        "detail": "Une seule indication linéaire continue suivant l'axe du cordon, cerclée sur la photo (P1), de longueur estimée 20–26 mm à l'échelle de la jauge (P3). Le tableau de constat de la fiche (F8) n'est pas renseigné (indication, nombre et mesure non remplis). Les observations de la fiche et de la note vocale (F10, V1, V2) mentionnent un délaminage du « composite du capot », ce qui n'est pas visible sur cette photo du cordon acier ; l'indication visible et classable est la ligne continue sur le cordon.",
+        "evidence": [
+          "P1",
+          "F8",
+          "F10",
+          "V1",
+          "V2"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Longueur de l'indication linéaire : aucune valeur portée sur la fiche (tableau F8 vide) ; estimation photo par la jauge : 20–26 mm",
+        "detail": "Jauge graduée 0–20 mm visible dans le champ (P3). L'indication (P1) s'étend sur environ 24 mm à l'échelle de la jauge, soit un intervalle estimé de 20 à 26 mm. Conformément à PQ-SOUD-07 §3.3, l'estimation sur photo ne remplace jamais une mesure relevée à la jauge ; la valeur de la fiche (d_fiche_mm) reste nulle car non renseignée.",
+        "evidence": [
+          "P1",
+          "P3",
+          "F8",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 20,
+        "d_photo_max_mm": 26
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "PQ-SOUD-07 §5.2 : « toute fissure » est classée critique, indépendamment de la zone. La pièce est un raidisseur longitudinal (structure primaire selon le registre), hors zone classée sécurité. À noter que les observations de délaminage rapportées en F10/V1/V2 relèveraient également de la classe critique selon le même §5.2 : la gravité proposée est donc robuste quelle que soit la nature exacte de l'indication.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "P1",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de cause (propositions, non diagnostic)",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses et non comme un diagnostic ; la cause réelle relève de l'analyse du MRB / de l'ingénieur soudage.",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : fissuration à froid (hydrogène) sur acier DH36 en forte épaisseur, favorisée par le procédé MAG fil plein sur 8–15 mm (F6) — indication linéaire continue (P1).",
+          "Hypothèse 2 : contraintes de retrait élevées sur assemblage bout à bout soudé en position PA (F6) — indication suivant l'axe du cordon (P1).",
+          "Hypothèse 3 : paramètres de soudage (apport thermique, préchauffage) inadaptés au poste S6, DMOS S4-135-012 (F6) — défaut centré sur le cordon (P1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — gravité critique",
+        "detail": "PQ-SOUD-07 §6.1 : en cas de gravité critique, alerte immédiate du chef d'équipe soudure du poste, de l'ingénieur soudage (IWE) et du responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.45,
+    "usable": true
+  },
+  "vision_ms": 115410,
+  "ocr_ms": 3672,
+  "stt_ms": 1214,
+  "total_ms": 120296,
+  "usage": {
+    "vision_input_tokens": 7777,
+    "vision_output_tokens": 11154,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.033159,
+  "schema_valid_first_try": true
+}

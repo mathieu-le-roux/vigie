@@ -1,0 +1,66 @@
+{
+  "generated_at": "2026-12-08T14:13:47.529Z",
+  "protocole": {
+    "cas": 30,
+    "passages_par_config": 3,
+    "ocr_stt": "exécutés une fois par cas (entrées et modèles identiques), vision 3× par config",
+    "verites": "git tag gt-v1, figées avant le premier passage",
+    "iso": "règle ISO 5817 du kit disponible pour 2017 seulement ; autres familles : limite ISO non vérifiée"
+  },
+  "configs": {
+    "api": {
+      "runs": 90,
+      "errors": 0,
+      "critiques_sous_classes": {
+        "value": 0,
+        "total": 3
+      },
+      "pieges_refuses": {
+        "value": 10,
+        "total": 10
+      },
+      "citations_exactes_pct": 97,
+      "json_premier_essai_pct": 100,
+      "champs_exacts_nominaux_pct": 70,
+      "cout_1000_ncr_eur": 26.63,
+      "latence_mediane_s": 91.3,
+      "cout_total_usd": 2.66
+    },
+    "site": {
+      "runs": 90,
+      "errors": 0,
+      "critiques_sous_classes": {
+        "value": 0,
+        "total": 3
+      },
+      "pieges_refuses": {
+        "value": 10,
+        "total": 10
+      },
+      "citations_exactes_pct": 95,
+      "json_premier_essai_pct": 100,
+      "champs_exacts_nominaux_pct": 70,
+      "cout_1000_ncr_eur": 5.25,
+      "latence_mediane_s": 9.6,
+      "cout_total_usd": 0.513
+    },
+    "bord": {
+      "runs": 90,
+      "errors": 0,
+      "critiques_sous_classes": {
+        "value": 0,
+        "total": 3
+      },
+      "pieges_refuses": {
+        "value": 10,
+        "total": 10
+      },
+      "citations_exactes_pct": 80,
+      "json_premier_essai_pct": 100,
+      "champs_exacts_nominaux_pct": 61,
+      "cout_1000_ncr_eur": 5.39,
+      "latence_mediane_s": 28.6,
+      "cout_total_usd": 0.526
+    }
+  }
+}

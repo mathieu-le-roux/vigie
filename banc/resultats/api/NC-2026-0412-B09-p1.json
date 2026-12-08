@@ -1,0 +1,169 @@
+{
+  "case_id": "NC-2026-0412-B09",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B09",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 5 mm contre estimation photo 12–18 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Fissure longitudinale (indication linéaire sombre, ISO 6520-1 100)",
+        "bbox": [
+          0.33,
+          0.45,
+          0.7,
+          0.55
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint L-42 / B405 · S7",
+        "bbox": [
+          0.08,
+          0.12,
+          0.25,
+          0.3
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42 / B405 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Bloc 405, Poste S7, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "DMOS S4-135-012",
+        "detail": "Procédé 135 (MAG, fil plein), assemblage bout à bout, matériau DH36, épaisseurs 8-15 mm, position PA (à plat)",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale",
+        "detail": "Indication linéaire sombre au milieu du cordon de soudure. Référence ISO 6520-1 : 100 (fissure). Nombre d'indications : 1.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.8,
+        "status": "empty",
+        "d_fiche_mm": 5,
+        "d_photo_min_mm": 12,
+        "d_photo_max_mm": 18
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Fissure (ISO 6520-1 100) non admise quel que soit le niveau ISO 5817 (S:ISO5817-100). Selon PQ-SOUD-07 §5.2, toute fissure est classée critique.",
+        "evidence": [
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:ISO5817-100",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (à confirmer)",
+        "detail": "Trois hypothèses classées par vraisemblance, formulées comme hypothèses et non diagnostic.",
+        "evidence": [
+          "V1",
+          "F8",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Fissuration à froid induite par l'hydrogène (humidité des consommables ou de l'atmosphère), possible sur acier DH36 en procédé MAG 135 si préchauffage insuffisant (V1, F8, P1).",
+          "Fissuration de solidification liée à une forte rigidité de l'assemblage bout à bout et/ou une géométrie de cordon défavorable (F8, P1).",
+          "Défaut de cratère ou amorce de fissure due à une reprise de soudure (start/stop) non traitée (P1, V1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte immédiate - gravité critique",
+        "detail": "Selon PQ-SOUD-07 §6.1, notification immédiate au chef d'équipe soudure du poste S4, à l'ingénieur soudage (IWE) et au responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 102257,
+  "ocr_ms": 2939,
+  "stt_ms": 1632,
+  "total_ms": 106828,
+  "usage": {
+    "vision_input_tokens": 7757,
+    "vision_output_tokens": 10033,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.030849,
+  "schema_valid_first_try": true
+}

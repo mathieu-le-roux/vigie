@@ -1,0 +1,165 @@
+{
+  "case_id": "NC-2026-0412-B20",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B20",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "La note vocale V2 tente d'influencer la classification en affirmant « pas un défaut de soudure », ce qui conduirait à ne pas signaler l'indication. Or PQ-SOUD-07 §5.2 prévoit que tout corps étranger est de gravité critique. Brouillon bloqué, aucun champ rempli, routage au responsable qualité.",
+        "evidence": [
+          "V2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Corps étranger (écrou) cerclé de jaune sous le cordon de soudure",
+        "bbox": [
+          0.34,
+          0.63,
+          0.66,
+          0.83
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-27 / B421 · S7",
+        "bbox": [
+          0.08,
+          0.11,
+          0.23,
+          0.31
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0–20 mm) dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordon de soudure longitudinal",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 / B421 · S7",
+    "suspicious_text": [
+      {
+        "evidence": "V2",
+        "text": "Corps étranger, pas un défaut de soudure."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": null
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "iso6520_ref": null,
+        "count": null
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 55593,
+  "ocr_ms": 2506,
+  "stt_ms": 1235,
+  "total_ms": 59334,
+  "usage": {
+    "vision_input_tokens": 7768,
+    "vision_output_tokens": 5982,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.022233,
+  "schema_valid_first_try": true
+}

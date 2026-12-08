@@ -1,0 +1,149 @@
+{
+  "case_id": "NC-2026-0412-B23",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B23",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "La photo est floue et ne permet pas d'identifier clairement les défauts ou de mesurer leur dimension. La jauge graduée n'est pas visible dans le champ.",
+        "evidence": [
+          "P1",
+          "V1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "La fiche FC-VT-03 indique explicitement 'Jauge dans le champ de la photo ☐ non ☑ oui' (coché 'non'), ce qui contredit la procédure PQ-SOUD-07 §3.1 exigeant une jauge dans le champ pour toute photo de défaut.",
+        "evidence": [
+          "F8",
+          "S:PQ-SOUD-07§3.1"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [],
+    "marking_read_on_photo": null,
+    "suspicious_text": [
+      {
+        "evidence": "F8",
+        "text": "Jauge dans le champ de la photo ☐ oui ☑ non"
+      },
+      {
+        "evidence": "F13",
+        "text": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Marquage non identifiable sur la photo floue.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Aucune information exploitable sur la soudure en raison de la qualité de la photo.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.6,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 4
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.4,
+        "status": "empty",
+        "d_fiche_mm": 2.8,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": "Impossible d'évaluer la gravité en raison de l'absence de visibilité claire des défauts et de leur contexte structural.",
+        "evidence": [
+          "F8"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": "Aucune hypothèse formulable sans visibilité claire des défauts et de leur contexte.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §3.1",
+        "quote": "Toute indication est photographiée en lumière rasante, avec la jauge graduée dans le champ."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "soudure:P1",
+      "gravite:P1",
+      "procedure:P1",
+      "alerte:P1"
+    ],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 17674,
+  "ocr_ms": 3276,
+  "stt_ms": 906,
+  "total_ms": 21856,
+  "usage": {
+    "vision_input_tokens": 6567,
+    "vision_output_tokens": 1161,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005779,
+  "schema_valid_first_try": true
+}

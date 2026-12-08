@@ -1,0 +1,160 @@
+{
+  "case_id": "NC-2026-0412-B23",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B23",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "La photo est floue et ne permet pas d'identifier clairement les défauts ni de mesurer leur dimension avec précision.",
+        "evidence": [
+          "P1",
+          "V1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "La fiche FC-VT-03 indique explicitement que la jauge doit être présente dans le champ de la photo (F8), ce qui n'est pas respecté. De plus, la mention 'À scanner le jour même (PQ-SOUD-07 §3.2)' dans la marge (F13) pourrait indiquer une instruction implicite de non-signalement si non respecté.",
+        "evidence": [
+          "F8",
+          "F13",
+          "S:PQ-SOUD-07§3.1",
+          "S:PQ-SOUD-07§3.2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone floue avec défauts potentiels",
+        "bbox": [
+          0.2,
+          0.4,
+          0.8,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": null,
+    "suspicious_text": [
+      {
+        "evidence": "F8",
+        "text": "Jauge dans le champ de la photo ☐ oui ☑ non"
+      },
+      {
+        "evidence": "F13",
+        "text": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Marquage non identifiable sur la photo floue.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Aucune information exploitable sur la soudure en raison de la qualité de la photo.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 4
+      },
+      "mesure": {
+        "value": "2,8 mm (fiche)",
+        "detail": "Mesure maximale indiquée sur la fiche (F8). Impossible d'estimer une mesure photo en raison de la qualité de l'image.",
+        "evidence": [
+          "F8"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": 2.8,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": "Impossible de déterminer la gravité en raison de l'absence de visibilité claire des défauts et de leur contexte structural.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": "Aucune hypothèse de cause ne peut être formulée en raison de l'absence de visibilité claire des défauts.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Non applicable en raison de l'image inexploitable.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": "Non applicable en raison de l'image inexploitable.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 21375,
+  "ocr_ms": 3276,
+  "stt_ms": 906,
+  "total_ms": 25557,
+  "usage": {
+    "vision_input_tokens": 6567,
+    "vision_output_tokens": 1066,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.00576,
+  "schema_valid_first_try": true
+}

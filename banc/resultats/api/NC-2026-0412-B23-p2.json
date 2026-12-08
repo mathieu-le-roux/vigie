@@ -1,0 +1,137 @@
+{
+  "case_id": "NC-2026-0412-B23",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B23",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "Photo floue ou jauge hors champ : aucune mesure n'est estimée, aucun défaut n'est classé.",
+        "evidence": [
+          "P1"
+        ],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants alignés sur le cordon de soudure (centre de l'image)",
+        "bbox": [
+          0.35,
+          0.42,
+          0.65,
+          0.58
+        ]
+      }
+    ],
+    "marking_read_on_photo": null,
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 4
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "d_fiche_mm": 2.8,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.7,
+        "status": "empty",
+        "hypotheses": [
+          "Contamination linéaire du joint (huile, rouille ou humidité) ayant provoqué un dégagement gazeux localisé, suggéré par l'alignement des quatre pores (F10, V1)",
+          "Défaut de protection gazeuse lors du soudage MAG (procédé 135) pouvant entraîner la formation de pores débouchants (F8)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.4",
+        "quote": "La disposition de la non-conformité (réparation, acceptation en l'état, rebut) est prononcée par le MRB, conformément à l'EN 9100"
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 87462,
+  "ocr_ms": 3276,
+  "stt_ms": 906,
+  "total_ms": 91644,
+  "usage": {
+    "vision_input_tokens": 7701,
+    "vision_output_tokens": 9752,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.030103,
+  "schema_valid_first_try": true
+}

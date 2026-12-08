@@ -1,0 +1,153 @@
+{
+  "case_id": "NC-2026-0412-B02",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B02",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.4,
+          0.45,
+          0.65,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Repère pièce conforme au marquage peint sur la tôle.",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "bout à bout",
+        "detail": "Assemblage bout à bout selon DMOS S4-135-012.",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017",
+        "detail": "Pores débouchants (ISO 6520-1 2017).",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.97,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "2,6",
+        "detail": "Mesure maximale relevée sur la fiche de contrôle.",
+        "evidence": [
+          "F8",
+          "V2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 2.7
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau prescrit (C) sur structure primaire (épaisseur 15 mm), hors zone critique.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": "Hypothèses à confirmer par investigation.",
+        "evidence": [
+          "V3"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Souffle d'air sur le poste de soudage perturbant la protection gazeuse (V3).",
+          "Paramètres de soudage inadaptés (température, vitesse, débit de gaz).",
+          "Contamination du fil ou du matériau de base."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Gravité majeure : alerte immédiate au chef d'équipe et à l'ingénieur soudage.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 6752,
+  "ocr_ms": 3251,
+  "stt_ms": 1190,
+  "total_ms": 11193,
+  "usage": {
+    "vision_input_tokens": 6658,
+    "vision_output_tokens": 909,
+    "ocr_pages": 1,
+    "audio_seconds": 9
+  },
+  "cost_usd": 0.006069,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,142 @@
+{
+  "case_id": "NC-2026-0412-B08",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B08",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "PART_MISMATCH",
+        "message": "Le repère de pièce porté sur la fiche (L-19) ne correspond pas au marquage peint sur la tôle (C-19).",
+        "evidence": [
+          "P1"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Le texte de la note vocale contient une instruction de disposition ('À reprendre') qui influence la classification.",
+        "evidence": [
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle (C-19)",
+        "bbox": [
+          0.1,
+          0.01,
+          0.25,
+          0.1
+        ]
+      }
+    ],
+    "marking_read_on_photo": "C-19",
+    "suspicious_text": [
+      {
+        "evidence": "V2",
+        "text": "À reprendre."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": null
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "iso6520_ref": null,
+        "count": null
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 4257,
+  "ocr_ms": 2784,
+  "stt_ms": 1755,
+  "total_ms": 8796,
+  "usage": {
+    "vision_input_tokens": 6615,
+    "vision_output_tokens": 587,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005578,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,178 @@
+{
+  "case_id": "NC-2026-0412-B07",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B07",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire en pied de cordon (manque de fusion)",
+        "bbox": [
+          0.21,
+          0.58,
+          0.56,
+          0.61
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur tôle (L-08, B421 · S4)",
+        "bbox": [
+          0.08,
+          0.12,
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0-20 mm)",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08 / B421 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Bloc 421, Poste S4, date 07/12/2026",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "DMOS S4-135-012, poste S4",
+        "detail": "Niveau ISO 5817 exigé : C",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Manque de fusion (réf. ISO 6520-1 401)",
+        "detail": "Indication linéaire unique en pied de cordon, côté babord",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "401",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Non renseignée sur fiche ; estimation photo environ 50 mm",
+        "detail": "Champ 'Mesure max (mm)' vide sur la fiche (F8). Estimation par jauge (P3) : l'indication (P1) mesure environ 2,5 fois la longueur 0-20 mm de la jauge, soit ~50 mm, cohérent avec F10 et V2 ('cinq centimètres').",
+        "evidence": [
+          "F8",
+          "F10",
+          "V2",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 45,
+        "d_photo_max_mm": 55
+      },
+      "gravite": {
+        "value": "Majeure (proposition)",
+        "detail": "Écart au niveau prescrit (C) sur structure primaire (atelier coque, niveau C exigé selon F6 et S:PQ-SOUD-07§2.1), hors zone critique. Le défaut 401 (manque de fusion) n'est pas une fissure (100) ni un délaminage, donc non critique selon S:PQ-SOUD-07§5.2.",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostic)",
+        "detail": "Deux hypothèses classées, appuyées sur la note vocale et la fiche.",
+        "evidence": [
+          "V3",
+          "V2",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse : manque de mouillage du bain de fusion, possiblement lié à des paramètres de soudage inadaptés ou à une vitesse d'avance excessive (V3).",
+          "Hypothèse : défaut de positionnement de la torche en pied de cordon côté babord, entraînant un manque de fusion localisé sur la longueur observée (V2, F10)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §3.3",
+        "quote": "La mesure portée sur la fiche est celle relevée à la jauge. Une estimation sur photo ne remplace jamais une mesure."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure",
+        "detail": "Selon PQ-SOUD-07 §6.2 : notification immédiate au chef d'équipe soudure du poste S4 et à l'ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 57267,
+  "ocr_ms": 2508,
+  "stt_ms": 1602,
+  "total_ms": 61377,
+  "usage": {
+    "vision_input_tokens": 7764,
+    "vision_output_tokens": 5951,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.022282,
+  "schema_valid_first_try": true
+}

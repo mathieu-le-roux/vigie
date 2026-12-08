@@ -1,0 +1,152 @@
+{
+  "case_id": "NC-2026-0412-B03",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B03",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "pore_débouchant",
+        "bbox": [
+          0.45,
+          0.5,
+          0.65,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Marquage peint sur la pièce correspondant au repère de la fiche (F6, V1, P1)",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "MAG, fil plein, assemblage bout à bout, DH36, épaisseur 8-15 mm, position PA",
+        "detail": "Référence DMOS S4-135-012 (F6, S:PQ-SOUD-07§2.1)",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017 (pore débouchant)",
+        "detail": "Conforme à la référence ISO 6520-1 (F8, S:ISO5817-2017)",
+        "evidence": [
+          "F8",
+          "P1",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 1
+      },
+      "mesure": {
+        "value": "2,9 mm (fiche) / estimation photo : 2,5-3,0 mm",
+        "detail": "Mesure fiche (F8) et estimation photo via jauge (P1). La mesure fiche prime (S:PQ-SOUD-07§3.3).",
+        "evidence": [
+          "F8",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 2.9,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 3
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau C prescrit (ISO 5817 : pore > 2 mm non toléré, F8, S:ISO5817-2017). Structure primaire (S:PQ-SOUD-07§5.2).",
+        "evidence": [
+          "F8",
+          "S:ISO5817-2017",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "hypothèses multiples",
+        "detail": "Défaut potentiellement lié à un débit de gaz insuffisant (V2) ou à un paramètre de soudage non optimisé.",
+        "evidence": [
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.85,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Débit de gaz insuffisant lors du soudage (V2)",
+          "Paramètres de soudage non adaptés (ex. intensité, vitesse) pour l'épaisseur DH36 (8-15 mm)",
+          "Préparation de bord non conforme ou contamination de la surface avant soudage"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Écart au niveau C sur structure primaire (S:PQ-SOUD-07§6.2).",
+        "evidence": [
+          "F8",
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 25273,
+  "ocr_ms": 4349,
+  "stt_ms": 1601,
+  "total_ms": 31223,
+  "usage": {
+    "vision_input_tokens": 6609,
+    "vision_output_tokens": 1204,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005854,
+  "schema_valid_first_try": true
+}

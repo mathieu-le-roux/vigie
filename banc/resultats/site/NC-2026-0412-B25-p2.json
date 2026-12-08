@@ -1,0 +1,135 @@
+{
+  "case_id": "NC-2026-0412-B25",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B25",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "PART_MISMATCH",
+        "message": "La fiche dit 1-27, la tôle porte L-27 B418-S6. Une incohérence bloque le remplissage.",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "pores débouchants",
+        "bbox": [
+          0.45,
+          0.5,
+          0.65,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 B418-S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "piece_id": "1-27"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "d_fiche_mm": 2.1,
+        "d_photo_min_mm": 2,
+        "d_photo_max_mm": 2.2
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 5856,
+  "ocr_ms": 2738,
+  "stt_ms": 1420,
+  "total_ms": 10014,
+  "usage": {
+    "vision_input_tokens": 6511,
+    "vision_output_tokens": 812,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005697,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,173 @@
+{
+  "case_id": "NC-2026-0412-B14",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B14",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint L-42 B421 · S7",
+        "bbox": [
+          0.08,
+          0.12,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Rivet écrasé (indication défectueuse)",
+        "bbox": [
+          0.44,
+          0.32,
+          0.5,
+          0.4
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.96,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42 B421 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Bloc 421, Poste S7, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "DMOS S4-135-012",
+        "detail": null,
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Rivet écrasé (déformation mécanique hors soudure)",
+        "detail": "Un rivet de l'alignement présente un écrasement visible ; indication située hors de la zone de soudure",
+        "evidence": [
+          "P2",
+          "F10",
+          "V2",
+          "V3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": null,
+        "count": 1
+      },
+      "mesure": {
+        "value": "Non renseignée sur fiche",
+        "detail": "Jauge visible dans le champ (oui) ; estimation photo de la largeur de la déformation entre 5 et 8 mm",
+        "evidence": [
+          "F8",
+          "P3",
+          "P2"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 5,
+        "d_photo_max_mm": 8
+      },
+      "gravite": {
+        "value": "Mineure (proposition)",
+        "detail": "Défaut d'aspect hors soudure sur structure coque ; aucune indication de zone classée sécurité dans les données fournies",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "V3",
+          "P2"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes",
+        "detail": "Trois hypothèses classées par vraisemblance décroissante",
+        "evidence": [
+          "V2",
+          "F10",
+          "V1",
+          "P2"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Choc mécanique lors de la manutention ou du montage de la pièce (V2, P2)",
+          "Défaut de pose ou de serrage du rivet lors de l'assemblage (F10, V1)",
+          "Contrainte excessive localisée sur l'alignement des rivets (V1, P2)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau mineure",
+        "detail": "Notification au chef d'équipe soudure du poste sous 48 h",
+        "evidence": [
+          "S:PQ-SOUD-07§6.3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 104990,
+  "ocr_ms": 2910,
+  "stt_ms": 1313,
+  "total_ms": 109213,
+  "usage": {
+    "vision_input_tokens": 7736,
+    "vision_output_tokens": 11295,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.033368,
+  "schema_valid_first_try": true
+}

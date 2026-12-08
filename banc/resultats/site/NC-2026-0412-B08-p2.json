@@ -1,0 +1,147 @@
+{
+  "case_id": "NC-2026-0412-B08",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B08",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "défaut de manque de fusion",
+        "bbox": [
+          0.2,
+          0.5,
+          0.7,
+          0.7
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Repère pièce L-19, Bloc 412, Poste S6, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "bout à bout",
+        "detail": "Assemblage bout à bout, procédé MAG fil plein, position PA (à plat)",
+        "evidence": [
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "401",
+        "detail": "Manque de fusion (ISO 6520-1)",
+        "evidence": [
+          "F8",
+          "V1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "401",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure max non renseignée sur la fiche",
+        "evidence": [
+          "F8"
+        ],
+        "confidence": 1,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 0,
+        "d_photo_max_mm": 0.5
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau prescrit (C) sur structure primaire (poste S6), hors zone critique",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.92,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": "Hypothèses à confirmer par investigation",
+        "evidence": [
+          "V1",
+          "F10"
+        ],
+        "confidence": 0.8,
+        "status": "empty",
+        "hypotheses": [
+          "Préparation insuffisante du joint avant soudage (mauvaise préparation des bords)",
+          "Paramètres de soudage inadaptés (intensité ou vitesse de fil incorrecte)",
+          "Contamination du joint par des corps étrangers (huile, oxydation)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Signalement immédiat au chef d'équipe soudure du poste et à l'ingénieur soudage (IWE) le jour même",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 6465,
+  "ocr_ms": 2784,
+  "stt_ms": 1755,
+  "total_ms": 11004,
+  "usage": {
+    "vision_input_tokens": 6615,
+    "vision_output_tokens": 866,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005745,
+  "schema_valid_first_try": true
+}

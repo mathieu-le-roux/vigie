@@ -1,0 +1,152 @@
+{
+  "case_id": "NC-2026-0412-B01",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B01",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.45,
+          0.5,
+          0.65,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Marquage peint visible sur la pièce (photo P1)",
+        "evidence": [
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "MAG, fil plein, assemblage bout à bout, DH36, épaisseur 8-15 mm, position PA",
+        "detail": "Référence DMOS S4-135-012 (F6, S:PQ-SOUD-07§2.1)",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017 (pores débouchants)",
+        "detail": "Deux pores identifiés sur la passe de finition (F8, V1, P1)",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": "1,6 mm (fiche) / estimation photo : 1,4-1,8 mm",
+        "detail": "Mesure fiche : 1,6 mm (F8). Estimation photo via jauge : entre 1,4 mm et 1,8 mm (P1).",
+        "evidence": [
+          "F8",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "d_fiche_mm": 1.6,
+        "d_photo_min_mm": 1.4,
+        "d_photo_max_mm": 1.8
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau C prescrit pour pores débouchants (ISO 5817 : d ≤ 0,2 s, max 2 mm). Structure primaire (S:PQ-SOUD-07§5.2).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "hypothèses de causes potentielles",
+        "detail": "Défauts liés à la passe de finition ou à des impuretés résiduelles dans le bain de fusion.",
+        "evidence": [
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.85,
+        "status": "filled",
+        "hypotheses": [
+          "Inclusion de particules non fondues lors de la passe de finition (observation des pores sur la surface finie, V1, P1)",
+          "Paramètres de soudage non optimaux pour la finition (référence DMOS S4-135-012, F6)",
+          "Préparation de surface insuffisante avant soudage (observation des pores, F10)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "FC-VT-03, PQ-SOUD-07 §3.1",
+        "quote": "Le contrôle visuel est réalisé par un contrôleur qualifié VT niveau 2 selon l'ISO 9712."
+      },
+      "alerte": {
+        "value": "non-conformité majeure",
+        "detail": "Écart au niveau de qualité prescrit pour pores débouchants sur structure primaire.",
+        "evidence": [
+          "F8",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 18682,
+  "ocr_ms": 2836,
+  "stt_ms": 1257,
+  "total_ms": 22775,
+  "usage": {
+    "vision_input_tokens": 6627,
+    "vision_output_tokens": 1168,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005851,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,150 @@
+{
+  "case_id": "NC-2026-0412-B07",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B07",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "manque de fusion en pied de soudure",
+        "bbox": [
+          0.1,
+          0.5,
+          0.7,
+          0.7
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Repère pièce conforme au marquage peint sur la tôle",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "MAG, fil plein",
+        "detail": "Assemblage bout à bout, position PA (à plat), épaisseurs 8-15 mm",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "401",
+        "detail": "Manque de fusion (ISO 6520-1)",
+        "evidence": [
+          "F8",
+          "V1",
+          "V2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "401",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure non renseignée sur la fiche de contrôle",
+        "evidence": [
+          "F8"
+        ],
+        "confidence": 1,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau prescrit (C) sur structure primaire (poste S4), hors zone critique",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§2.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.92,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": "Hypothèses à confirmer par investigation",
+        "evidence": [
+          "V3"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Bain de fusion n'a pas mouillé correctement le joint (observation du contrôleur)",
+          "Paramètres de soudage non adaptés (DMOS S4-135-012)",
+          "Préparation du joint ou propreté du matériau non conforme"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Signalement immédiat au chef d'équipe soudure du poste et à l'ingénieur soudage (IWE)",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.92,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 5816,
+  "ocr_ms": 2508,
+  "stt_ms": 1602,
+  "total_ms": 9926,
+  "usage": {
+    "vision_input_tokens": 6645,
+    "vision_output_tokens": 853,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005859,
+  "schema_valid_first_try": true
+}

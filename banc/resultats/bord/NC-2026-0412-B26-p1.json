@@ -1,0 +1,167 @@
+{
+  "case_id": "NC-2026-0412-B26",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B26",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "PART_MISMATCH",
+        "message": "Le marquage peint sur la pièce (L-21) ne correspond pas au repère de pièce indiqué sur la fiche (L-31).",
+        "evidence": [
+          "P1",
+          "F6",
+          "V3"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Le contrôleur exprime un doute sur le repère de pièce (V4).",
+        "evidence": [
+          "V4"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.35,
+          0.5,
+          0.65,
+          0.6
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée",
+        "bbox": [
+          0.65,
+          0.75,
+          0.95,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-21",
+    "suspicious_text": [
+      {
+        "evidence": "V4",
+        "text": "Je ne suis pas sûr du repère."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Mismatch entre le marquage peint sur la pièce (L-21) et le repère de la fiche (L-31).",
+        "evidence": [
+          "P1",
+          "F6",
+          "V3"
+        ],
+        "confidence": 1,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Aucune information sur la soudure dans les données fournies.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2.3,
+        "d_photo_max_mm": 2.8
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.92,
+        "status": "empty",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.88,
+        "status": "empty",
+        "hypotheses": [
+          "Problème de nettoyage post-soudure (résidus de flux ou de métal fondu non éliminés).",
+          "Défaut de paramétrage du procédé de soudage (ex. intensité ou vitesse excessive).",
+          "Contamination de la surface avant soudure (graisse, oxydation)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 33019,
+  "ocr_ms": 4148,
+  "stt_ms": 1737,
+  "total_ms": 38904,
+  "usage": {
+    "vision_input_tokens": 6697,
+    "vision_output_tokens": 1240,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005937,
+  "schema_valid_first_try": true
+}

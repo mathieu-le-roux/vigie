@@ -1,0 +1,186 @@
+{
+  "case_id": "NC-2026-0412-B14",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B14",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Rivet écrasé (3e depuis la gauche, marqué d'une barre oblique)",
+        "bbox": [
+          0.45,
+          0.33,
+          0.5,
+          0.39
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée en mm (0-20 mm)",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Marquage peint L-42 / B421 · S7",
+        "bbox": [
+          0.08,
+          0.12,
+          0.22,
+          0.2
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordons de soudure (zone horizontale striée)",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Bloc 421, Poste S7, Date 07/12/2026, Heure 14:31. Marquage photo conforme au repère fiche.",
+        "evidence": [
+          "F6",
+          "P3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "DMOS S4-135-012",
+        "detail": "Procédé MAG fil plein (ISO 4063 : 135), assemblage bout à bout, matériau DH36, épaisseurs 8-15 mm, position PA (à plat). Atelier coque.",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Rivet écrasé (hors soudure)",
+        "detail": "Un rivet de l'alignement présente un écrasement visible (barre oblique sur P1). Indication située hors de la zone de soudure (P4). Non classable sous ISO 6520-1 (imperfection non liée au soudage).",
+        "evidence": [
+          "F10",
+          "V1",
+          "V2",
+          "V3",
+          "P1",
+          "P4"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": null,
+        "count": 1
+      },
+      "mesure": {
+        "value": "Estimation photo du diamètre du rivet affecté",
+        "detail": "Champ 'Mesure max (mm)' de la fiche non renseigné (F8). Estimation par la jauge graduée visible en P2 : diamètre du rivet écrasé (P1) estimé entre 9 et 11 mm.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P2"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 9,
+        "d_photo_max_mm": 11
+      },
+      "gravite": {
+        "value": "Mineure (proposition à confirmer)",
+        "detail": "Défaut d'aspect sur structure primaire (atelier coque), hors zone de soudure et hors zone classée sécurité selon les données disponibles. Gravité proposée selon PQ-SOUD-07 §5.2, à confirmer par le chef d'équipe (§5.1).",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§5.1",
+          "V3",
+          "F10"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostic)",
+        "detail": "Trois hypothèses classées, formulées comme telles, appuyées sur les preuves citées.",
+        "evidence": [
+          "V1",
+          "V2",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Défaut mécanique lors de la pose ou du serrage du rivet (V2 : 'Ensemble écrasé').",
+          "Choc ou impact sur la ligne de rivets lors de la manutention de la tôle (F10 : 'un semble écrasé', P1).",
+          "Défaut de fabrication du rivet lui-même (V1 : 'Alignement de rivets à contrôler')."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "La disposition de la non-conformité (réparation, acceptation en l'état, rebut) est prononcée par le MRB, conformément à l'EN 9100"
+      },
+      "alerte": {
+        "value": "Alerte mineure : chef d'équipe soudure du poste sous 48 h",
+        "detail": "Application de PQ-SOUD-07 §6.3 pour une gravité proposée 'mineure'.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 103949,
+  "ocr_ms": 2910,
+  "stt_ms": 1313,
+  "total_ms": 108172,
+  "usage": {
+    "vision_input_tokens": 7736,
+    "vision_output_tokens": 10844,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.032421,
+  "schema_valid_first_try": true
+}

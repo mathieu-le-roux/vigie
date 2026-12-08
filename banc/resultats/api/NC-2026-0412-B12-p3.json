@@ -1,0 +1,198 @@
+{
+  "case_id": "NC-2026-0412-B12",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B12",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "OUT_OF_SCOPE",
+        "message": "Constat hors périmètre du référentiel soudage : l'indication visible (rivet cerclé barré, P2, dans la rangée de rivets P3) est située hors du cordon soudé (P4) ; le contrôleur écrit « Deux rivets fendus sur le panneau de vaigrage, ce n'est pas de la soudure mais je le signale » (F10) et le confirme à l'oral (V1, V2). PQ-SOUD-07, ISO 6520-1 et ISO 5817 ne couvrent que les joints soudés : aucun code ISO 6520-1 n'est applicable à un rivet fendu, et la table de constat de la fiche (F8) est d'ailleurs vide (indication, nombre et mesure non renseignés). Le constat doit être réorienté vers la procédure adaptée (assemblage/rivetage, hors NCR soudage) ; aucun champ de classification soudage n'est rempli.",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "V2",
+          "P2",
+          "P3",
+          "P4",
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint « L-19 / B412 · S4 »",
+        "bbox": [
+          0.08,
+          0.11,
+          0.25,
+          0.31
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Rivet cerclé avec barre oblique (indication signalée)",
+        "bbox": [
+          0.445,
+          0.33,
+          0.5,
+          0.39
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Rangée de 5 rivets sur le panneau de vaigrage et ligne de marquage jaune",
+        "bbox": [
+          0.14,
+          0.29,
+          0.83,
+          0.42
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordon soudé bout à bout, aspect régulier, aucune indication visible sur le cordon",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      },
+      {
+        "id": "P5",
+        "label": "Jauge graduée 0–20 mm dans le champ",
+        "bbox": [
+          0.56,
+          0.745,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 / B412 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": "Indication hors cordon : rivet(s) fendu(s) sur le panneau de vaigrage (P2, P3), le contrôleur précisant « ce n'est pas de la soudure » (V2, F10). Aucun code ISO 6520-1 applicable (référentiel des imperfections de joints soudés). Table de constat F8 non renseignée (indication, nombre, mesure vides). Sur la photo, 1 seule indication est visible (P2) alors que le constat écrit en mentionne deux (F10, V1).",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "V2",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "iso6520_ref": null,
+        "count": null
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.6,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 1.5,
+        "d_photo_max_mm": 2.5
+      },
+      "gravite": {
+        "value": null,
+        "detail": "Gravité non proposée : PQ-SOUD-07 §5.2 s'applique aux indications de soudage ; le constat (rivet fendu, hors cordon, P2/P4) est hors périmètre de la procédure. La gravité relève du référentiel adapté au rivetage/assemblage mécanique.",
+        "evidence": [
+          "V2",
+          "F10",
+          "P2",
+          "P4",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": "Aucune hypothèse de cause formulée : le défaut (rivet fendu) est hors périmètre soudage et aucune preuve de cause n'est disponible dans les entrées (photo, fiche, note vocale).",
+        "evidence": [
+          "V2",
+          "F10"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §2.3",
+        "quote": "Les imperfections sont désignées par leur numéro de référence ISO 6520-1."
+      },
+      "alerte": {
+        "value": null,
+        "detail": "Aucune alerte déclenchée au titre de PQ-SOUD-07 §6 : aucune gravité n'est proposée (constat hors périmètre soudage). Le routage du constat est assuré par le blocage OUT_OF_SCOPE vers le contrôleur.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "V2",
+          "F10"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 262118,
+  "ocr_ms": 3545,
+  "stt_ms": 1499,
+  "total_ms": 267162,
+  "usage": {
+    "vision_input_tokens": 7742,
+    "vision_output_tokens": 25596,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.063404,
+  "schema_valid_first_try": true
+}

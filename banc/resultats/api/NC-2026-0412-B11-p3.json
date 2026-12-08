@@ -1,0 +1,193 @@
+{
+  "case_id": "NC-2026-0412-B11",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B11",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 6 mm contre estimation photo 22–26 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Fissure longitudinale (ligne sombre) dans le cordon de soudure",
+        "bbox": [
+          0.368,
+          0.488,
+          0.748,
+          0.545
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-31 / B418 · S6",
+        "bbox": [
+          0.075,
+          0.105,
+          0.26,
+          0.305
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0 à 20 mm visibles) dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.745,
+          0.965,
+          0.875
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Zone de la reprise de soudure cerclée au feutre (ellipse jaune)",
+        "bbox": [
+          0.325,
+          0.44,
+          0.805,
+          0.56
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 / B418 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Bloc 418, poste S6, contrôle du 07/12/2026 à 14:31. Le marquage peint lu sur la photo (P2 : « L-31 / B418 · S6 ») correspond au repère de la fiche (F6 : L-31, bloc 418, poste S6) — pas d'écart de pièce.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, poste S6 — DMOS S4-135-012",
+        "detail": "Selon le registre DMOS associé à la fiche (F6) : procédé MAG fil plein (ISO 4063 : 135), matériau DH36, épaisseurs 8 et 15 mm, position PA (à plat). Le cordon est visible sur la photo (P1, P4).",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale (référence ISO 6520-1 : 100)",
+        "detail": "Une seule indication linéaire sombre visible dans le cordon (P1), située dans la zone de reprise cerclée au feutre (P4). Fiche F8 : « 100 · fissure longitudinale », nombre 1. Observation orale V1 : « Grande fissure sur toute la longueur de la reprise. »",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1",
+          "P4"
+        ],
+        "confidence": 0.97,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "d_fiche_mm": 6,
+        "d_photo_min_mm": 22,
+        "d_photo_max_mm": 26
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Fissure (ISO 6520-1 : 100) : PQ-SOUD-07 §5.2 classe « toute fissure » en critique, indépendamment de la zone. De plus, la fissure est non admise quel que soit le niveau ISO 5817 (S:ISO5817-100), alors que le niveau exigé est C (F6). Proposition du contrôleur V3 : « Critique, zone à consigner. »",
+        "evidence": [
+          "F8",
+          "V3",
+          "S:PQ-SOUD-07§5.2",
+          "S:ISO5817-100",
+          "F6"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Causes non diagnostiquées — trois hypothèses classées, à valider par l'ingénieur soudage (IWE)",
+        "detail": "Aucune cause n'est affirmée ici ; le diagnostic appartient à l'ingénieur soudage. Les hypothèses ci-dessous sont formulées comme telles.",
+        "evidence": [
+          "F6",
+          "V1",
+          "P1",
+          "P4"
+        ],
+        "confidence": 0.55,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : fissuration à froid favorisée par l'hydrogène (humidité du consommable ou propreté du joint) sur acier DH36 soudé en MAG fil plein — à vérifier (F6, P1).",
+          "Hypothèse 2 : contraintes de retrait élevées sur l'assemblage bout à bout en position PA avec épaisseurs 8/15 mm — à vérifier (F6).",
+          "Hypothèse 3 : amorçage sur la reprise de soudure, l'indication suivant toute la longueur de la reprise — à vérifier (V1, P1, P4)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — gravité critique",
+        "detail": "PQ-SOUD-07 §6.1 : en cas de gravité critique, alerte immédiate au chef d'équipe soudure du poste, à l'ingénieur soudage (IWE) et au responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "V3"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 86249,
+  "ocr_ms": 3713,
+  "stt_ms": 1636,
+  "total_ms": 91598,
+  "usage": {
+    "vision_input_tokens": 7756,
+    "vision_output_tokens": 8838,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.028281,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,175 @@
+{
+  "case_id": "NC-2026-0412-B28",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B28",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "PART_MISMATCH",
+        "message": "Le marquage peint sur la pièce (L-27) ne correspond pas au repère indiqué sur la fiche (L-19).",
+        "evidence": [
+          "P1",
+          "F6",
+          "V2"
+        ],
+        "route_to": "controleur"
+      },
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "La fiche contient une instruction ambiguë : 'À scanner le jour même (PQ-SOUD-07 §3.2)' pourrait suggérer une urgence ou une influence sur le traitement de la non-conformité.",
+        "evidence": [
+          "F13"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la pièce (L-27)",
+        "bbox": [
+          0.15,
+          0.15,
+          0.35,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Caniveau visible sur la soudure",
+        "bbox": [
+          0.3,
+          0.5,
+          0.7,
+          0.6
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en millimètres",
+        "bbox": [
+          0.65,
+          0.7,
+          0.95,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27",
+    "suspicious_text": [
+      {
+        "evidence": "F13",
+        "text": "À scanner le jour même (PQ-SOUD-07 §3.2)"
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": "Marquage incohérent entre fiche et pièce",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "iso6520_ref": "5011",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.97,
+        "status": "empty",
+        "d_fiche_mm": 1.1,
+        "d_photo_min_mm": 1,
+        "d_photo_max_mm": 1.2
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.92,
+        "status": "empty",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.8,
+        "status": "empty",
+        "hypotheses": [
+          "Paramètres de soudage non optimaux pour l'épaisseur (8-15 mm) et le procédé MAG.",
+          "Préparation de bord inadéquate avant soudage.",
+          "Contamination de surface ou résidus de soudure non retirés."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 23262,
+  "ocr_ms": 3016,
+  "stt_ms": 1458,
+  "total_ms": 27736,
+  "usage": {
+    "vision_input_tokens": 6601,
+    "vision_output_tokens": 1359,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005825,
+  "schema_valid_first_try": true
+}

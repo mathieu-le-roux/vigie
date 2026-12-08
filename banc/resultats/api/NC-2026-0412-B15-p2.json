@@ -1,0 +1,178 @@
+{
+  "case_id": "NC-2026-0412-B15",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B15",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint L-31 B418·S4",
+        "bbox": [
+          0.08,
+          0.12,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Zone de délaminage (ellipse blanche, ligne jaune)",
+        "bbox": [
+          0.31,
+          0.38,
+          0.69,
+          0.61
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée 0-20 mm",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 B418 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Repère pièce L-31, Bloc 418, Poste S4, conforme au marquage peint sur la tôle (L-31, B418·S4).",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "DMOS S4-135-012",
+        "detail": "DMOS S4-135-012 mentionné sur la fiche. Le contrôleur précise que l'indication n'est pas située sur un cordon de soudure (V3) mais sur le panneau composite de protection.",
+        "evidence": [
+          "F6",
+          "V3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Délaminage du panneau composite de protection",
+        "detail": "Bulle sous la première pli. Indication non située sur le cordon de soudure (V3). Défaut du panneau composite, hors domaine ISO 6520-1 (imperfections de soudage), mais visé par PQ-SOUD-07 §5.2 comme 'délaminage'.",
+        "evidence": [
+          "F10",
+          "V1",
+          "V2",
+          "V3",
+          "P2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": "hors ISO 6520-1 (défaut panneau composite)",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Estimation photo : 20-25 mm (longueur de l'indication linéaire)",
+        "detail": "Aucune mesure portée sur la fiche (champ 'Mesure max (mm)' non renseigné). Estimation par la jauge graduée visible en P3 : l'indication linéaire (ligne jaune en P2) s'étend sur environ 20 à 25 mm.",
+        "evidence": [
+          "F8",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 20,
+        "d_photo_max_mm": 25
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Selon PQ-SOUD-07 §5.2, tout délaminage est classé critique. Le constat mentionne explicitement un délaminage (F10, V1).",
+        "evidence": [
+          "F10",
+          "V1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostiquées)",
+        "detail": "Trois hypothèses classées par ordre de vraisemblance, appuyées sur les observations du contrôleur et la photo.",
+        "evidence": [
+          "F10",
+          "V1",
+          "V2",
+          "P2"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : défaut de fabrication du panneau composite de protection (délaminage interne entre plis).",
+          "Hypothèse 2 : choc mécanique lors de la manutention du bloc 418 au poste S4.",
+          "Hypothèse 3 : infiltration d'humidité sous le revêtement provoquant un décollement (bulle sous la première pli)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité."
+      },
+      "alerte": {
+        "value": "Alerte immédiate - niveau critique",
+        "detail": "Selon PQ-SOUD-07 §6.1 : notification immédiate du chef d'équipe soudure du poste S4, de l'ingénieur soudage (IWE) et du responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.45,
+    "usable": true
+  },
+  "vision_ms": 137823,
+  "ocr_ms": 3926,
+  "stt_ms": 1588,
+  "total_ms": 143337,
+  "usage": {
+    "vision_input_tokens": 7747,
+    "vision_output_tokens": 11799,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.034551,
+  "schema_valid_first_try": true
+}

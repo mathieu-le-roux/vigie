@@ -1,0 +1,145 @@
+{
+  "case_id": "NC-2026-0412-B22",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B22",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "Photo floue (flash défaillant) et jauge graduée non visible dans le champ : aucune estimation de mesure possible sur photo, défaut non vérifiable visuellement. Le contrôleur doit reprendre la photo conformément à PQ-SOUD-07 §3.1.",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1"
+        ],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone centrale de la soudure (indication possible, non nette)",
+        "bbox": [
+          0.35,
+          0.45,
+          0.52,
+          0.58
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Zone supérieure droite (ombres/indications floues)",
+        "bbox": [
+          0.6,
+          0.05,
+          0.9,
+          0.4
+        ]
+      }
+    ],
+    "marking_read_on_photo": null,
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "d_fiche_mm": 2.2,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": "Informations insuffisantes dans les entrées pour appliquer PQ-SOUD-07 §5.2 : zone (sécurité ?) et classe de structure (primaire/secondaire) non précisées.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": "Aucune hypothèse de cause du défaut étayée par les preuves fournies (la note vocale ne concerne que la qualité de la photo).",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §3.1, §3.3",
+        "quote": "Toute indication est photographiée en lumière rasante, avec la jauge graduée dans le champ."
+      },
+      "alerte": {
+        "value": null,
+        "detail": "Gravité non déterminée : aucune alerte déclenchée selon PQ-SOUD-07 §6.",
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 67092,
+  "ocr_ms": 2444,
+  "stt_ms": 961,
+  "total_ms": 70497,
+  "usage": {
+    "vision_input_tokens": 7705,
+    "vision_output_tokens": 6746,
+    "ocr_pages": 1,
+    "audio_seconds": 3
+  },
+  "cost_usd": 0.023735,
+  "schema_valid_first_try": true
+}

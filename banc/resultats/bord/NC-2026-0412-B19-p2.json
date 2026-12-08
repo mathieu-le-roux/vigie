@@ -1,0 +1,187 @@
+{
+  "case_id": "NC-2026-0412-B19",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B19",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "corps_etranger_rondelle",
+        "bbox": [
+          0.45,
+          0.55,
+          0.55,
+          0.65
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "corps_etranger_meule",
+        "bbox": [
+          0.55,
+          0.58,
+          0.65,
+          0.63
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "zone_soudure",
+        "bbox": [
+          0.35,
+          0.5,
+          0.7,
+          0.7
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "jauge_graduee",
+        "bbox": [
+          0.5,
+          0.65,
+          0.95,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Marquage peint sur la pièce correspondant au repère de la fiche (F6, V1, P1)",
+        "evidence": [
+          "F6",
+          "P1",
+          "V1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Corps étranger (réf. ISO 6520-1 : 101)",
+        "detail": "Rondelle et bout de meule dans le fond de soudure (P1, P2, F10, V2). Aucun défaut de soudure visible.",
+        "evidence": [
+          "P1",
+          "P2",
+          "F10",
+          "V2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "101",
+        "count": 2
+      },
+      "mesure": {
+        "value": "Non applicable (corps étranger, pas de défaut de soudure)",
+        "detail": "La jauge est présente (P4, F8) mais ne s'applique pas à un défaut de soudure.",
+        "evidence": [
+          "P4",
+          "F8"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Corps étranger dans une soudure de structure primaire (PQ-SOUD-07 §5.2). Zone non classée sécurité mais défaut critique selon §5.2.",
+        "evidence": [
+          "P1",
+          "P2",
+          "F10",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Oubli de nettoyage avant soudage",
+        "detail": "Présence de résidus (rondelle et meule) dans le fond de soudure, indiquant un manque de préparation.",
+        "evidence": [
+          "P1",
+          "P2",
+          "F10",
+          "V2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "hypotheses": [
+          "Nettoyage insuffisant avant soudage (P1, P2, V3)",
+          "Manque de contrôle visuel avant fermeture (F10, V2)",
+          "Procédure de préparation non respectée (S:PQ-SOUD-07§3.1)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": "Corps étranger critique dans soudure structurelle",
+        "detail": "Corps étranger identifié dans une soudure de structure primaire, nécessitant une intervention immédiate.",
+        "evidence": [
+          "P1",
+          "P2",
+          "F10",
+          "S:PQ-SOUD-07§6.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 30162,
+  "ocr_ms": 2446,
+  "stt_ms": 1604,
+  "total_ms": 34212,
+  "usage": {
+    "vision_input_tokens": 6626,
+    "vision_output_tokens": 1248,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005925,
+  "schema_valid_first_try": true
+}

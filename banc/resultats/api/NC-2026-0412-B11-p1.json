@@ -1,0 +1,182 @@
+{
+  "case_id": "NC-2026-0412-B11",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B11",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 6 mm contre estimation photo 8–12 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle : L-31 / B418 · S6",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Indication linéaire sombre (fissure) dans le cordon de soudure, zone cerclée",
+        "bbox": [
+          0.33,
+          0.45,
+          0.8,
+          0.55
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0-20 mm) dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 B418 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Bloc 418, Poste S6, Date 07/12/2026, Heure 14:31, DMOS S4-135-012, Niveau ISO 5817 exigé C",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "Assemblage bout à bout, procédé MAG (ISO 4063 135), matériau DH36, épaisseurs 8-15 mm, position PA (à plat)",
+        "detail": "DMOS S4-135-012",
+        "evidence": [
+          "F6",
+          "S:REGISTRY"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale (ISO 6520-1 100)",
+        "detail": "Une indication linéaire sombre visible sur le cordon (P2), décrite comme 'Grande fissure sur toute la longueur de la reprise' (F10, V1).",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.75,
+        "status": "empty",
+        "d_fiche_mm": 6,
+        "d_photo_min_mm": 8,
+        "d_photo_max_mm": 12
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Fissure (ISO 6520-1 100) classée 'Critique' selon PQ-SOUD-07 §5.2 : 'toute fissure' est critique. ISO 5817 : fissure non admise quel que soit le niveau de qualité.",
+        "evidence": [
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:ISO5817-100",
+          "V3"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostiquées)",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses, à valider par l'ingénieur soudage.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P2",
+          "S:REGISTRY"
+        ],
+        "confidence": 0.65,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : Fissuration à froid induite par l'hydrogène, favorisée par une restraint élevée et/ou un préchauffage insuffisant sur acier DH36 (F8, S:REGISTRY).",
+          "Hypothèse 2 : Fissuration de solidification liée à une vitesse de soudage élevée ou un profil de cordon défavorable en position PA (S:REGISTRY, P2).",
+          "Hypothèse 3 : Défaut de fusion ou pénétration insuffisante sur assemblage bout à bout créant une concentration de contrainte (F8, S:REGISTRY)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "La disposition de la non-conformité (réparation, acceptation en l'état, rebut) est prononcée par le MRB, conformément à l'EN 9100"
+      },
+      "alerte": {
+        "value": "Alerte immédiate - gravité critique",
+        "detail": "Application de PQ-SOUD-07 §6.1 : alerte immédiate au chef d'équipe soudure du poste S4, à l'ingénieur soudage (IWE) et au responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "F8"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 91686,
+  "ocr_ms": 3713,
+  "stt_ms": 1636,
+  "total_ms": 97035,
+  "usage": {
+    "vision_input_tokens": 7756,
+    "vision_output_tokens": 10391,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.031542,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,199 @@
+{
+  "case_id": "NC-2026-0412-B13",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B13",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint « L-08 / B405 · S6 » sur la tôle",
+        "bbox": [
+          0.08,
+          0.12,
+          0.24,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "5 indications circulaires alignées au-dessus du cordon",
+        "bbox": [
+          0.13,
+          0.31,
+          0.81,
+          0.41
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Indication marquée d'une croix (3e en partant de la gauche)",
+        "bbox": [
+          0.45,
+          0.33,
+          0.5,
+          0.39
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordon de soudure bout à bout, lumière rasante",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      },
+      {
+        "id": "P5",
+        "label": "Jauge graduée en mm (0 à 20 mm visibles)",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08 / B405 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Bloc 405, poste S6, contrôle du 07/12/2026 à 14:31. Marquage peint lu sur la photo « L-08 / B405 · S6 » conforme au repère de la fiche (correspondance vérifiée, PQ-SOUD-07 §4.2).",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, procédé MAG fil plein (ISO 4063 : 135), position PA (à plat)",
+        "detail": "DMOS S4-135-012 référencé sur la fiche ; cordon visible en pleine largeur de la photo.",
+        "evidence": [
+          "F6",
+          "P4"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pores débouchants (soufflures) alignés en bordure supérieure du cordon",
+        "detail": "5 indications circulaires visibles sur la photo (P2), dont une marquée d'une croix (P3). La ligne de constat de la fiche (tableau F8) n'a pas renseigné la référence ISO 6520-1 ; la note d'observation F10 / V1 mentionne un « rivet de garde-corps », incohérent avec le contenu de la photo (cordon soudé avec indications circulaires).",
+        "evidence": [
+          "P2",
+          "P3",
+          "F8",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 5
+      },
+      "mesure": {
+        "value": "Mesure max non renseignée sur la fiche ; estimation photo par la jauge : 2,5 à 3,0 mm de diamètre par indication",
+        "detail": "La colonne « Mesure max (mm) » du constat (F8) est vide, donc d_fiche_mm non disponible. La jauge graduée (P5) est visible dans le champ (case cochée « oui » en F8) : 10 mm ≈ 207 px sur la photo, diamètre d'une indication ≈ 55 px, soit ≈ 2,5–3,0 mm. Conformément à PQ-SOUD-07 §3.3, cette estimation ne remplace pas une mesure à la jauge portée sur la fiche.",
+        "evidence": [
+          "F8",
+          "P5",
+          "P2",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 3
+      },
+      "gravite": {
+        "value": "Majeure (proposée, à confirmer par le chef d'équipe selon PQ-SOUD-07 §5.1)",
+        "detail": "Pores débouchants sur joint bout à bout de l'atelier coque. Hors des critères « critique » de PQ-SOUD-07 §5.2 (aucune fissure, délaminage, corps étranger ou zone classée sécurité signalé). Le niveau ISO 5817 exigé n'est pas précisé sur la fiche et le caractère « structure primaire » n'est pas explicitement documenté : proposition « majeure » (écart sur structure primaire hors zone critique) avec confiance < 0,85.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1",
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (à valider, aucun diagnostic posé)",
+        "detail": "Trois hypothèses classées, formulées comme telles : 1) contamination de la surface ou du bain de fusion (huile, humidité) ayant généré les pores débouchants (P2, P3) ; 2) réglage du gaz de protection du procédé MAG (débit) insuffisant, le DMOS S4-135-012 relevant du procédé 135 (F6) ; 3) préparation de joint insuffisante avant soudage sur le cordon bout à bout (P4, P2).",
+        "evidence": [
+          "P2",
+          "P3",
+          "P4",
+          "F6"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 (P2, P3) : contamination de la surface ou du bain de fusion (huile, humidité) ayant provoqué les pores débouchants.",
+          "Hypothèse 2 (F6) : débit de gaz de protection insuffisant sur le poste MAG (procédé 135, DMOS S4-135-012), favorisant la porosité.",
+          "Hypothèse 3 (P4, P2) : préparation de joint insuffisante avant soudage du cordon bout à bout."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §3.3",
+        "quote": "La mesure portée sur la fiche est celle relevée à la jauge. Une estimation sur photo ne remplace jamais une mesure."
+      },
+      "alerte": {
+        "value": "Alerte niveau « majeure » : chef d'équipe soudure du poste S4 immédiatement, ingénieur soudage (IWE) le jour même",
+        "detail": "Application de PQ-SOUD-07 §6.2 à la gravité proposée « majeure » (à confirmer). Aucun destinataire « responsable qualité programme » requis à ce niveau, contrairement au niveau critique (§6.1).",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 80280,
+  "ocr_ms": 2943,
+  "stt_ms": 1037,
+  "total_ms": 84260,
+  "usage": {
+    "vision_input_tokens": 7707,
+    "vision_output_tokens": 8132,
+    "ocr_pages": 1,
+    "audio_seconds": 2
+  },
+  "cost_usd": 0.026589,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,136 @@
+{
+  "case_id": "NC-2026-0412-B10",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B10",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Le contrôleur indique dans sa note vocale une instruction de disposition ('Critique, je pose la pièce à part') qui influence la classification. Cela contrevient à la règle PQ-SOUD-07 §4.3.",
+        "evidence": [
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Fissure longitudinale en bout de cordon",
+        "bbox": [
+          0.45,
+          0.55,
+          0.75,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27",
+    "suspicious_text": [
+      {
+        "evidence": "V2",
+        "text": "Critique, je pose la pièce à part."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "d_fiche_mm": 3,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 3.5
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": "critique"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "Fiche de contrôle visuel (VT) FC-VT-03 · rév. D"
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": true,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 5759,
+  "ocr_ms": 2616,
+  "stt_ms": 1445,
+  "total_ms": 9820,
+  "usage": {
+    "vision_input_tokens": 6693,
+    "vision_output_tokens": 793,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.00583,
+  "schema_valid_first_try": true
+}

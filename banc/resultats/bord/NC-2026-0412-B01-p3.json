@@ -1,0 +1,157 @@
+{
+  "case_id": "NC-2026-0412-B01",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B01",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.45,
+          0.5,
+          0.65,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Marquage peint sur la pièce correspondant au repère de la fiche FC-VT-03 (F6, V1)",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "Cordon de finition propre",
+        "detail": "Observation du contrôleur (F10, V2) et absence de défauts visibles autres que les pores",
+        "evidence": [
+          "F10",
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017 (pores débouchants)",
+        "detail": "Deux pores débouchants identifiés, dont un de 1,6 mm (F8, V1, P1)",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": "1,6 mm (fiche) / [1,4 mm, 1,8 mm] (estimation photo)",
+        "detail": "Mesure de la fiche (F8) et estimation par jauge photo (P1) : le pore le plus grand correspond à environ 1,6 mm (aligné avec la jauge).",
+        "evidence": [
+          "F8",
+          "P1"
+        ],
+        "confidence": 0.97,
+        "status": "filled",
+        "d_fiche_mm": 1.6,
+        "d_photo_min_mm": 1.4,
+        "d_photo_max_mm": 1.8
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau C prescrit pour une structure primaire (épaisseur 8-15 mm, zone non critique). Pore > 1,5 mm et > 0,2 mm² (ISO 5817).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:ISO5817-2017",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes potentielles",
+        "detail": "Défauts liés à la finition de soudure ou à des inclusions résiduelles non éliminées.",
+        "evidence": [
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.85,
+        "status": "filled",
+        "hypotheses": [
+          "Insuffisance de nettoyage post-soudage (résidus de flux ou de métal fondu non éliminés) — preuve : V1 (observation de pores sur la passe de finition)",
+          "Paramètres de soudage non optimaux pour le métal DH36 (épaisseur 8-15 mm) — preuve : S:PQ-SOUD-07§2.1 (niveau C applicable) et F6 (DMOS S4-135-012)",
+          "Contamination de la surface avant soudure — preuve : F10 (mention de pores sur la passe de finition)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Non-conformité majeure",
+        "detail": "Écart au niveau C prescrit pour une structure primaire (épaisseur 8-15 mm).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:ISO5817-2017",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 29426,
+  "ocr_ms": 2836,
+  "stt_ms": 1257,
+  "total_ms": 33519,
+  "usage": {
+    "vision_input_tokens": 6627,
+    "vision_output_tokens": 1239,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005865,
+  "schema_valid_first_try": true
+}

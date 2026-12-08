@@ -1,0 +1,187 @@
+{
+  "case_id": "NC-2026-0412-B19",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B19",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Corps étrangers (rondelle et fragment de meule) cerclés en jaune",
+        "bbox": [
+          0.33,
+          0.63,
+          0.66,
+          0.83
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée en mm dans le champ",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Marquage peint sur la tôle : L-42 B405 · S6",
+        "bbox": [
+          0.08,
+          0.12,
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordon de soudure horizontal",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42 B405 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Repère pièce L-42, Bloc 405, Poste S6, Date 07/12/2026, DMOS S4-135-012, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "Joint bout à bout, procédé MAG (ISO 4063 135), matériau DH36, épaisseurs 8-15 mm, position PA",
+        "detail": "DMOS S4-135-012 : MAG fil plein, assemblage bout à bout, matériau DH36, épaisseurs 8-15 mm, position PA (à plat)",
+        "evidence": [
+          "F6",
+          "P4"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Corps étranger (rondelle et fragment de meule)",
+        "detail": "Deux corps étrangers visibles au fond du bloc, sous le cordon de soudure : une rondelle et un bout de meule.",
+        "evidence": [
+          "F10",
+          "V1",
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "iso6520_ref": "608",
+        "count": 2
+      },
+      "mesure": {
+        "value": "Non renseignée sur la fiche ; estimation photo par la jauge : 8 à 10 mm",
+        "detail": "Le champ mesure de la fiche FC-VT-03 est vide (F8). Estimation par la jauge graduée visible en photo (P2) : la dimension maximale du plus grand corps étranger (fragment rectangulaire) est estimée entre 8 et 10 mm.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P2"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 8,
+        "d_photo_max_mm": 10
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Corps étranger dans le bloc, classé critique selon PQ-SOUD-07 §5.2 (tout corps étranger = critique).",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses sur l'origine des corps étrangers",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses et non comme un diagnostic.",
+        "evidence": [
+          "V2",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.85,
+        "status": "filled",
+        "hypotheses": [
+          "Oubli d'outillage lors de la préparation du joint : une rondelle et un fragment de meule auraient été laissés au fond du bloc (V2, F10).",
+          "Défaut de nettoyage de la zone avant soudage, laissant des corps étrangers au fond (P1, V1).",
+          "Chute d'un outil lors d'une intervention antérieure sur le poste S6, non retiré avant fermeture (V2)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte immédiate - niveau critique",
+        "detail": "Selon PQ-SOUD-07 §6.1, en cas de gravité critique : alerte immédiate au chef d'équipe soudure du poste, à l'ingénieur soudage (IWE) et au responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 152214,
+  "ocr_ms": 2446,
+  "stt_ms": 1604,
+  "total_ms": 156264,
+  "usage": {
+    "vision_input_tokens": 7756,
+    "vision_output_tokens": 15957,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.043289,
+  "schema_valid_first_try": true
+}

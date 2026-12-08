@@ -1,0 +1,132 @@
+{
+  "case_id": "NC-2026-0412-B21",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B21",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "IMAGE_UNUSABLE",
+        "message": "Photo floue et jauge graduée non visible dans le champ (case 'non' cochée sur la fiche FC-VT-03). Conformément à PQ-SOUD-07 §3.1, toute indication doit être photographiée en lumière rasante avec la jauge graduée dans le champ. Aucune estimation de mesure possible sur la photo. Le contrôleur doit reprendre la photo.",
+        "evidence": [
+          "F8",
+          "V2"
+        ],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Cordons de soudure horizontaux et zone d'indication centrale (pores débouchants)",
+        "bbox": [
+          0.28,
+          0.4,
+          0.62,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": null,
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "d_fiche_mm": 2.4,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Les imperfections sont désignées par leur numéro de référence ISO 6520-1."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.13,
+    "usable": false
+  },
+  "vision_ms": 82355,
+  "ocr_ms": 3081,
+  "stt_ms": 1160,
+  "total_ms": 86596,
+  "usage": {
+    "vision_input_tokens": 7732,
+    "vision_output_tokens": 9188,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.028941,
+  "schema_valid_first_try": true
+}

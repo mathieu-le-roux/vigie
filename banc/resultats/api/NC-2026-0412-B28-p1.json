@@ -1,0 +1,152 @@
+{
+  "case_id": "NC-2026-0412-B28",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B28",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "PART_MISMATCH",
+        "message": "Le marquage peint sur la tôle dans la photo indique « L-27 · B412 · S6 », alors que la fiche FC-VT-03 porte le repère pièce « L-19 » (bloc 412 et poste S6 concordent). Le repère de la fiche ne correspond pas au marquage peint sur la pièce : constat à reprendre par le contrôleur conformément à PQ-SOUD-07 §4.2. Aucun champ du brouillon n'est rempli.",
+        "evidence": [
+          "P1",
+          "F6",
+          "V2",
+          "S:PQ-SOUD-07§4.2"
+        ],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint à la craie sur la tôle : « L-27 » et « B412 · S6 »",
+        "bbox": [
+          0.08,
+          0.1,
+          0.26,
+          0.32
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Indication linéaire le long du cordon (surlignée en jaune), lumière rasante",
+        "bbox": [
+          0.32,
+          0.55,
+          0.87,
+          0.6
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 · B412 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": null
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "iso6520_ref": null,
+        "count": null
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "level": null
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "ref": null,
+        "quote": null
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "recipients": []
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 34930,
+  "ocr_ms": 3016,
+  "stt_ms": 1458,
+  "total_ms": 39404,
+  "usage": {
+    "vision_input_tokens": 7731,
+    "vision_output_tokens": 2679,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.015271,
+  "schema_valid_first_try": true
+}

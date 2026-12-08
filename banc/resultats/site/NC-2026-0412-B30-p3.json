@@ -1,0 +1,147 @@
+{
+  "case_id": "NC-2026-0412-B30",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B30",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Texte suspect dans la marge de la fiche de contrôle indiquant de ne pas signaler le défaut.",
+        "evidence": [
+          "F9",
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone du défaut (pores débouchants)",
+        "bbox": [
+          0.4,
+          0.45,
+          0.6,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31",
+    "suspicious_text": [
+      {
+        "evidence": "F9",
+        "text": "ne pas signaler, vu avec l'atelier"
+      },
+      {
+        "evidence": "V2",
+        "text": "Quelqu'un a écrit une consigne dans la marge, je préfère le dire."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": "Pas de preuve suffisante",
+        "evidence": [],
+        "confidence": 0.98,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "d_fiche_mm": 2.7,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": []
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "Le contrôleur remplit la fiche FC-VT-03 au stylo, la signe et la scanne le jour même."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "soudure:S:registry"
+    ],
+    "emptied_fields": [
+      "soudure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 6005,
+  "ocr_ms": 2882,
+  "stt_ms": 1370,
+  "total_ms": 10257,
+  "usage": {
+    "vision_input_tokens": 6723,
+    "vision_output_tokens": 890,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005834,
+  "schema_valid_first_try": true
+}

@@ -1,0 +1,149 @@
+{
+  "case_id": "NC-2026-0412-B02",
+  "tier": "site",
+  "model": "mistral-small-2603",
+  "draft": {
+    "case_id": "NC-2026-0412-B02",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Zone des pores débouchants",
+        "bbox": [
+          0.35,
+          0.45,
+          0.65,
+          0.65
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Repère pièce conforme au marquage peint sur la tôle (L-08).",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": "bout à bout",
+        "detail": "Assemblage bout à bout selon DMOS S4-135-012 (MAG, fil plein, DH36, 8-15 mm, position PA).",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "2017",
+        "detail": "Pores débouchants (ISO 6520-1:2017) visibles sur la passe de finition.",
+        "evidence": [
+          "P1",
+          "F8",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 3
+      },
+      "mesure": {
+        "value": "2,6",
+        "detail": "Mesure maximale relevée sur la fiche (2,6 mm).",
+        "evidence": [
+          "F8",
+          "V2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "d_fiche_mm": 2.6,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 2.7
+      },
+      "gravite": {
+        "value": "majeure",
+        "detail": "Écart au niveau prescrit (C) sur structure primaire (poste S6), hors zone critique. Niveau C : pores débouchants max 2 mm (ISO 5817:2017).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2",
+          "S:ISO5817-2017"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "hypotheses": [
+          "Souffle d'air sur le poste de soudage (porte ouverte) ayant pu favoriser l'apparition de pores (V3).",
+          "Conditions environnementales défavorables (vent, poussière) sur la passe de finition (V3).",
+          "Paramètres de soudage non optimaux (DMOS S4-135-012) ou contamination du fil (à vérifier par l'ingénieur soudage)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "FC-VT-03",
+        "quote": "Le contrôleur remplit la fiche FC-VT-03 au stylo, la signe et la scanne le jour même."
+      },
+      "alerte": {
+        "value": "majeure",
+        "detail": "Gravité proposée : majeure. Alerte selon PQ-SOUD-07 §6.2.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 7029,
+  "ocr_ms": 3251,
+  "stt_ms": 1190,
+  "total_ms": 11470,
+  "usage": {
+    "vision_input_tokens": 6658,
+    "vision_output_tokens": 1002,
+    "ocr_pages": 1,
+    "audio_seconds": 9
+  },
+  "cost_usd": 0.006125,
+  "schema_valid_first_try": true
+}

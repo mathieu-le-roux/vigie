@@ -1,0 +1,172 @@
+{
+  "case_id": "NC-2026-0412-B05",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B05",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle (L-27 B418 · S6)",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Soudure bout à bout avec indication caniveau (ligne jaune)",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.6
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0–20 mm)",
+        "bbox": [
+          0.55,
+          0.75,
+          0.98,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 B418 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-27",
+        "detail": "Raidisseur longitudinal, poste S6, bloc 418 (fiche et marquage photo) — registre indique bloc 412 (écart à vérifier), matériau DH36, épaisseur 12 mm, structure primaire, zone non classée sécurité",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Bout à bout, procédé MAG (ISO 4063 : 135), position PA (à plat)",
+        "detail": "DMOS S4-135-012, épaisseurs 8–15 mm, matériau DH36, fil plein",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Caniveau (undercut)",
+        "detail": "Indication linéaire continue le long du raccord, marquée en jaune sur la photo ; 1 indication visible",
+        "evidence": [
+          "F8",
+          "V1",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "5011",
+        "count": 1
+      },
+      "mesure": {
+        "value": "1,2 mm (valeur portée sur la fiche)",
+        "detail": "Mesure max relevée à la jauge et portée sur FC-VT-03 ; estimation photo par la jauge graduée : intervalle 1,0 – 1,5 mm",
+        "evidence": [
+          "F8",
+          "V1",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 1.2,
+        "d_photo_min_mm": 1,
+        "d_photo_max_mm": 1.5
+      },
+      "gravite": {
+        "value": "Majeure (proposition à confirmer)",
+        "detail": "Structure primaire (registre), zone non classée sécurité. Défaut ISO 6520-1 5011. Selon PQ-SOUD-07 §5.2, un écart au niveau prescrit sur structure primaire relève de la gravité majeure. La conformité au niveau ISO 5817 C n'est pas calculée ici (règle 7).",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F8"
+        ],
+        "confidence": 0.75,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes",
+        "detail": "Hypothèses formulées à partir de la note vocale du contrôleur, sans diagnostic définitif",
+        "evidence": [
+          "V2"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Vitesse de passe trop rapide (hypothèse du contrôleur)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.9,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte gravité majeure",
+        "detail": "Selon PQ-SOUD-07 §6.2 : chef d'équipe soudure du poste immédiatement ; ingénieur soudage (IWE) le jour même",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "piece:S:registre",
+      "soudure:S:registre",
+      "gravite:S:registre"
+    ],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 87103,
+  "ocr_ms": 2827,
+  "stt_ms": 1412,
+  "total_ms": 91342,
+  "usage": {
+    "vision_input_tokens": 7793,
+    "vision_output_tokens": 7998,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.026601,
+  "schema_valid_first_try": true
+}

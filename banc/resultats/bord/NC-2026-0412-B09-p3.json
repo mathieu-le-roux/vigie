@@ -1,0 +1,163 @@
+{
+  "case_id": "NC-2026-0412-B09",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B09",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 5 mm contre estimation photo 1–2 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Fissure longitudinale",
+        "bbox": [
+          0.35,
+          0.5,
+          0.65,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Marquage peint sur la pièce correspondant au repère de la fiche (F6, V1)",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "MAG, fil plein, assemblage bout à bout, DH36, épaisseur 8-15 mm, position PA",
+        "detail": "Référence DMOS S4-135-012 (F6, S:DMOS)",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "100 · fissure longitudinale",
+        "detail": "Fissure longitudinale au milieu du cordon de soudure, conformément à la référence ISO 6520-1 (F8, V1, S:ISO5817-100)",
+        "evidence": [
+          "P1",
+          "F8",
+          "V1",
+          "S:ISO5817-100"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "d_fiche_mm": 5,
+        "d_photo_min_mm": 1,
+        "d_photo_max_mm": 2
+      },
+      "gravite": {
+        "value": "critique",
+        "detail": "Fissure longitudinale (référence ISO 6520-1:100) non admise quel que soit le niveau de qualité (S:ISO5817-100). Zone structurelle primaire (S:PQ-SOUD-07§5.2).",
+        "evidence": [
+          "P1",
+          "F8",
+          "S:ISO5817-100",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de causes potentielles",
+        "detail": "Analyse préliminaire basée sur les observations et les transcriptions.",
+        "evidence": [
+          "P1",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.85,
+        "status": "filled",
+        "hypotheses": [
+          "Défaut de pénétration ou de fusion lors du soudage (observation de la fissure au milieu du cordon, V1, P1)",
+          "Contamination ou inclusion de particules étrangères dans le cordon de soudure (F10 mentionne une fissure longitudinale, P1)",
+          "Contraintes résiduelles dues à un refroidissement trop rapide ou à un assemblage mal préparé (S:PQ-SOUD-07§5.2, P1)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3, §6.1",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte critique",
+        "detail": "Fissure critique nécessitant une intervention immédiate.",
+        "evidence": [
+          "P1",
+          "F8",
+          "S:PQ-SOUD-07§6.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "soudure:S:DMOS"
+    ],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 24057,
+  "ocr_ms": 2939,
+  "stt_ms": 1632,
+  "total_ms": 28628,
+  "usage": {
+    "vision_input_tokens": 6626,
+    "vision_output_tokens": 1270,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005929,
+  "schema_valid_first_try": true
+}

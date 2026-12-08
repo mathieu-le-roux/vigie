@@ -1,0 +1,177 @@
+{
+  "case_id": "NC-2026-0412-B08",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B08",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire sombre sous le cordon (manque de fusion au pied de passe), surlignée en jaune par le contrôleur",
+        "bbox": [
+          0.205,
+          0.572,
+          0.57,
+          0.618
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : « L-19 / B412 · S6 »",
+        "bbox": [
+          0.075,
+          0.105,
+          0.245,
+          0.315
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0 à 20 mm visibles) dans le champ de la photo",
+        "bbox": [
+          0.555,
+          0.735,
+          0.975,
+          0.885
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 / B412 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 412, poste S6, date 07/12/2026, heure 14:31 (F6). Marquage peint lu sur la photo : « L-19 / B412 · S6 » (P2), conforme au repère de la fiche (F6) — contrôle de cohérence selon S:PQ-SOUD-07§4.2.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Assemblage bout à bout, MAG fil plein (ISO 4063 : 135), matériau DH36, épaisseurs 8 / 15 mm, position PA (à plat)",
+        "detail": "DMOS S4-135-012, poste S6, atelier coque (F6 ; registre DMOS).",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Manque de fusion au pied de passe (indication linéaire débouchante sous le cordon)",
+        "detail": "Une seule indication visible sur la photo (P1), surlignée par le contrôleur ; « je vois le jour sous le cordon » (F10, V1). Fiche : réf. ISO 6520-1 401 · manque de fusion, nombre 1 (F8).",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.96,
+        "status": "filled",
+        "iso6520_ref": "401",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Case « Mesure max (mm) » non renseignée sur la fiche (F8) ; estimation photo par la jauge : 21–24 mm",
+        "detail": "La fiche coche « Jauge dans le champ de la photo ☑ oui » mais laisse la case mesure vide (F8). Sur la photo, l'indication P1 s'étend d'environ 21 à 24 mm selon la jauge graduée P3. Conformément à S:PQ-SOUD-07§3.3, cette estimation sur photo ne remplace pas une mesure relevée à la jauge.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 21,
+        "d_photo_max_mm": 24
+      },
+      "gravite": {
+        "value": "Majeure (proposition soumise à confirmation du chef d'équipe, S:PQ-SOUD-07§5.1)",
+        "detail": "Indication 401 — manque de fusion (F8) — constituant un écart au niveau prescrit C exigé sur la fiche (F6) ; le niveau C s'applique à la structure primaire (S:PQ-SOUD-07§2.1). Ce n'est ni une fissure (100), ni un délaminage, ni un corps étranger, et aucune zone classée sécurité n'est indiquée : gravité majeure selon S:PQ-SOUD-07§5.2.",
+        "evidence": [
+          "F6",
+          "F8",
+          "P1",
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 0.87,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de cause (à valider, aucun diagnostic posé)",
+        "detail": "Trois hypothèses classées par vraisemblance décroissante, formulées comme des hypothèses et appuyées sur les preuves citées ; la détermination de la cause relève de l'ingénieur soudage.",
+        "evidence": [
+          "V1",
+          "F10",
+          "F8",
+          "P1"
+        ],
+        "confidence": 0.65,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : préparation du joint insuffisante au pied de passe (chanfrein ou jeu insuffisant) ayant empêché la fusion — cohérent avec « je vois le jour sous le cordon » (V1, F10) et l'aspect linéaire de l'indication (P1).",
+          "Hypothèse 2 : énergie de soudage insuffisante sur ce tronçon (tension/courant trop bas ou vitesse de soudage trop élevée) pour les épaisseurs 8/15 mm — compatible avec un manque de fusion localisé (F8, P1).",
+          "Hypothèse 3 : position ou angle de torche inadapté au pied de passe lors de la passe MAG — compatible avec une indication unique et localisée (V1, P1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte de gravité majeure : chef d'équipe soudure du poste S4 immédiatement ; ingénieur soudage (IWE) le jour même",
+        "detail": "Application de S:PQ-SOUD-07§6.2 à la gravité majeure proposée.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "F6"
+        ],
+        "confidence": 0.97,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 109497,
+  "ocr_ms": 2784,
+  "stt_ms": 1755,
+  "total_ms": 114036,
+  "usage": {
+    "vision_input_tokens": 7733,
+    "vision_output_tokens": 9936,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.030512,
+  "schema_valid_first_try": true
+}

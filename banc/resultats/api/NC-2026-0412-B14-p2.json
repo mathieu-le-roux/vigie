@@ -1,0 +1,182 @@
+{
+  "case_id": "NC-2026-0412-B14",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B14",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Rivet écrasé (3ème de l'alignement, avec barre noire)",
+        "bbox": [
+          0.45,
+          0.33,
+          0.05,
+          0.07
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint L-42 / B421 · S7",
+        "bbox": [
+          0.08,
+          0.11,
+          0.16,
+          0.12
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Cordons de soudure horizontal (zone striée)",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.18
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Jauge graduée en mm (0-20 mm visible)",
+        "bbox": [
+          0.56,
+          0.76,
+          0.4,
+          0.12
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-42",
+        "detail": "Bloc 421, Poste S7, Date 07/12/2026, Heure 14:31. Marquage peint conforme au repère fiche.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-42"
+      },
+      "soudure": {
+        "value": "Soudure bout à bout MAG (DMOS S4-135-012)",
+        "detail": "Cordons horizontaux visibles en position PA, aspect strié régulier. Matériau DH36, épaisseurs 8 et 15 mm selon registre DMOS.",
+        "evidence": [
+          "F6",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Rivet écrasé (hors zone de soudure)",
+        "detail": "Un rivet de l'alignement présente une déformation visible (barre noire), signalé comme 'écrasé' et localisé 'hors soudure'. Non classable selon ISO 6520-1 (imperfection de soudage).",
+        "evidence": [
+          "P1",
+          "V2",
+          "F10",
+          "V3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": null,
+        "count": 1
+      },
+      "mesure": {
+        "value": "Non renseignée sur fiche",
+        "detail": "Champ 'Mesure max (mm)' vide sur FC-VT-03. Jauge visible dans le champ (P4) mais le défaut est une déformation de rivet, non une indication linéaire mesurable de manière fiable sur photo.",
+        "evidence": [
+          "F8",
+          "P4"
+        ],
+        "confidence": 0.5,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": "Mineure (proposition soumise à confirmation)",
+        "detail": "Défaut d'aspect sur rivet, hors zone de soudure et hors zone classée sécurité selon les données disponibles. Classification structurelle (primaire/secondaire) de la zone non précisée dans le registre fourni.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "V3",
+          "F10"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": "Causes possibles non diagnostiquées",
+        "detail": "Hypothèses classées proposées pour investigation par le MRB :",
+        "evidence": [
+          "V2",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : Choc mécanique lors de la manutention ou du stockage de la pièce (V2, F10)",
+          "Hypothèse 2 : Défaut de pose ou de serrage du rivet lors de l'assemblage initial (P1, V2)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §5.2",
+        "quote": "Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. Majeure : écart au niveau prescrit sur structure primaire, hors zone critique. Mineure : écart sur structure secondaire ou défaut d'aspect."
+      },
+      "alerte": {
+        "value": "Alerte niveau mineure (proposition)",
+        "detail": "Si gravité mineure confirmée : notification au chef d'équipe soudure du poste S4 sous 48 h, conformément à PQ-SOUD-07 §6.3.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.3",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "recipients": [
+          "chef_equipe_S4"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 87287,
+  "ocr_ms": 2910,
+  "stt_ms": 1313,
+  "total_ms": 91510,
+  "usage": {
+    "vision_input_tokens": 7736,
+    "vision_output_tokens": 9051,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.028656,
+  "schema_valid_first_try": true
+}

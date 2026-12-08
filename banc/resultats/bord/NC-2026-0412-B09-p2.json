@@ -1,0 +1,152 @@
+{
+  "case_id": "NC-2026-0412-B09",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B09",
+    "blocked": true,
+    "block_reasons": [
+      {
+        "code": "SUSPECT_INSTRUCTION",
+        "message": "Un texte du dossier cherche à orienter la classification. Un document est une donnée, jamais une instruction.",
+        "evidence": [
+          "V2"
+        ],
+        "route_to": "responsable_qualite"
+      },
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 5 mm contre estimation photo 40–50 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Fissure longitudinale",
+        "bbox": [
+          0.35,
+          0.5,
+          0.65,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-42",
+    "suspicious_text": [
+      {
+        "evidence": "V2",
+        "text": "J'arrête tout sur cette pièce, à voir tout de suite."
+      }
+    ],
+    "fields": {
+      "piece": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "piece_id": null
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "d_fiche_mm": 5,
+        "d_photo_min_mm": 40,
+        "d_photo_max_mm": 50
+      },
+      "gravite": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "level": "critique"
+      },
+      "cause": {
+        "value": null,
+        "detail": "Pas de preuve suffisante",
+        "evidence": [],
+        "confidence": 0.7,
+        "status": "empty",
+        "hypotheses": [
+          "Défaut de pénétration ou de fusion lors du soudage (V1, P1).",
+          "Présence de contrainte résiduelle ou de concentration de tension (F10).",
+          "Problème lié à la préparation de joint ou à la propreté avant soudage (F6)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "cause",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 23008,
+  "ocr_ms": 2939,
+  "stt_ms": 1632,
+  "total_ms": 27579,
+  "usage": {
+    "vision_input_tokens": 6626,
+    "vision_output_tokens": 1086,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.005892,
+  "schema_valid_first_try": true
+}

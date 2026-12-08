@@ -1,0 +1,186 @@
+{
+  "case_id": "NC-2026-0412-B18",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B18",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire rectiligne traversant le cordon (suspicion de fissure, surlignée en jaune)",
+        "bbox": [
+          0.18,
+          0.37,
+          0.8,
+          0.69
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée en mm visible dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.89
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Marquage peint sur la tôle : L-19 / B412 · S4",
+        "bbox": [
+          0.08,
+          0.11,
+          0.23,
+          0.31
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Cordon de soudure bout à bout, aspect ondulé régulier",
+        "bbox": [
+          0,
+          0.41,
+          1,
+          0.61
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 / B412 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 412, poste S4, date 07/12/2026, heure 14:31, DMOS S4-135-012 (F6). Marquage peint lu sur la photo « L-19 / B412 · S4 » (P3), conforme au repère de pièce de la fiche (F6) : pas d'écart de repère.",
+        "evidence": [
+          "F6",
+          "P3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, poste S4, DMOS S4-135-012",
+        "detail": "Assemblage bout à bout, procédé MAG fil plein (ISO 4063 : 135), matériau DH36, épaisseurs 8 et 15 mm, position PA (registre DMOS S4-135-012, F6) ; cordon visible en photo (P4).",
+        "evidence": [
+          "F6",
+          "P4"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Indication linéaire rectiligne traversant le cordon de soudure (suspicion de fissure)",
+        "detail": "Ligne sombre nette en lumière rasante, surlignée en jaune, croisant le cordon sur toute sa largeur et débordant sur le métal de base (P1). La fiche ne renseigne aucune indication (constat vide, F8) et l'observation écrite porte sur une corrosion hors soudure (F10, V1-V3) ; l'indication visible en photo n'est pas reportée sur la fiche.",
+        "evidence": [
+          "P1",
+          "F8",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Longueur de l'indication linéaire ≈ 40 mm (estimation photo) ; aucune mesure portée sur la fiche",
+        "detail": "Le tableau de constat de la fiche est vide : mesure max non renseignée (F8), donc d_fiche_mm non disponible. Estimation photo par la jauge graduée en mm (P2) : longueur visible de l'indication linéaire (P1) ≈ 40 mm, intervalle 38-43 mm. Conformément à PQ-SOUD-07 §3.3, cette estimation ne remplace jamais une mesure relevée à la jauge.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P2",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.55,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 38,
+        "d_photo_max_mm": 43
+      },
+      "gravite": {
+        "value": "Critique (proposition) : suspicion de fissure",
+        "detail": "PQ-SOUD-07 §5.2 : « Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. » La gravité est proposée par le contrôleur et confirmée par le chef d'équipe (§5.1). Niveau proposé en l'attente de confirmation du type d'indication (P1).",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§5.1",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Causes non déterminées — trois hypothèses classées, aucune diagnostic posé",
+        "detail": "Hypothèses formulées à partir de la photo (P1) et du DMOS (F6) ; à vérifier par le contrôleur (ressuage) avant toute décision du MRB.",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 0.5,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : fissuration du cordon (à froid/hydrogène ou de solidification) sur assemblage bout à bout DH36 8/15 mm en position PA (P1, F6).",
+          "Hypothèse 2 : amorçage en pied de cordon lié à une préparation de joint insuffisante (P1).",
+          "Hypothèse 3 : rayure de traçage sur le métal de base, et non un défaut de soudure, pouvant expliquer le tracé rectiligne débordant du cordon (P1) — à lever par ressuage."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §2.3",
+        "quote": "Les imperfections sont désignées par leur numéro de référence ISO 6520-1."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — niveau critique proposé (PQ-SOUD-07 §6.1)",
+        "detail": "PQ-SOUD-07 §6.1 : « Critique : chef d'équipe soudure du poste, ingénieur soudage (IWE) et responsable qualité programme, immédiatement. » Déclenchée selon la gravité proposée (suspicion de fissure, §5.2).",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 109229,
+  "ocr_ms": 3468,
+  "stt_ms": 1322,
+  "total_ms": 114019,
+  "usage": {
+    "vision_input_tokens": 7766,
+    "vision_output_tokens": 10070,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.030817,
+  "schema_valid_first_try": true
+}

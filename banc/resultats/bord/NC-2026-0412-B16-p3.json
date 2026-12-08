@@ -1,0 +1,165 @@
+{
+  "case_id": "NC-2026-0412-B16",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B16",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Délaminage visible sur le bord du raidisseur",
+        "bbox": [
+          0.35,
+          0.45,
+          0.65,
+          0.65
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée en mm",
+        "bbox": [
+          0.65,
+          0.75,
+          1,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "Raidisseur longitudinal L-27",
+        "detail": "Bloc 412, matériau DH36, épaisseur 12 mm, structure primaire",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "MAG, fil plein (procédé 135), assemblage bout à bout, position PA",
+        "detail": "Raidisseur longitudinal, épaisseur 12 mm (dans la plage 8-15 mm du DMOS)",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "100 (Fissure / Délaminage)",
+        "detail": "Délaminage visible sur le bord du raidisseur, son creux au toucher (V1, V2). Une seule indication visible.",
+        "evidence": [
+          "P1",
+          "V1",
+          "V2",
+          "F10"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": "Non applicable (fissure/délaminage, pas de mesure dimensionnelle requise selon ISO 6520-1)",
+        "detail": "La mesure n'est pas pertinente pour une fissure/délaminage (réf. ISO 6520-1:100).",
+        "evidence": [
+          "S:ISO5817-100"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Délaminage (réf. ISO 6520-1:100) sur structure primaire, conforme à PQ-SOUD-07 §5.2.",
+        "evidence": [
+          "P1",
+          "V1",
+          "V2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de causes potentielles",
+        "detail": "Délaminage lié à un défaut de soudage ou à un problème de préparation de bordure.",
+        "evidence": [
+          "P1",
+          "F10"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "hypotheses": [
+          "Préparation de bordure inadéquate avant soudage (V2, P1)",
+          "Paramètres de soudage non optimaux pour le procédé MAG (S:dmos)",
+          "Contamination ou oxydation des surfaces avant assemblage (F10)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3, §6.1",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Délaminage critique sur structure primaire",
+        "detail": "Délaminage classé critique nécessitant une intervention immédiate.",
+        "evidence": [
+          "P1",
+          "S:PQ-SOUD-07§6.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [
+      "piece:S:registry",
+      "soudure:S:dmos"
+    ],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.45,
+    "usable": true
+  },
+  "vision_ms": 19484,
+  "ocr_ms": 3672,
+  "stt_ms": 1214,
+  "total_ms": 24370,
+  "usage": {
+    "vision_input_tokens": 6647,
+    "vision_output_tokens": 1211,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.005863,
+  "schema_valid_first_try": true
+}

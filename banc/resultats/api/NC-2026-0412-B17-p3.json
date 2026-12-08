@@ -1,0 +1,186 @@
+{
+  "case_id": "NC-2026-0412-B17",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B17",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle (L-08 B421 · S7)",
+        "bbox": [
+          0.08,
+          0.1,
+          0.25,
+          0.3
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Cordon de soudure bout à bout",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.58
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Rayure profonde (indication linéaire mise en évidence)",
+        "bbox": [
+          0.2,
+          0.35,
+          0.8,
+          0.7
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Jauge graduée en mm (0-20 mm)",
+        "bbox": [
+          0.56,
+          0.76,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-08 B421 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-08",
+        "detail": "Bloc 421, Poste S7, Date 07/12/2026, Heure 14:31",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-08"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, procédé MAG (135), matériau DH36, épaisseurs 8-15 mm, position PA",
+        "detail": "DMOS S4-135-012 ; le cordon est jugé sain par le contrôleur (V2)",
+        "evidence": [
+          "F6",
+          "V2",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Rayure profonde et début de piqûre de corrosion sur la tôle, à côté du cordon",
+        "detail": "Indication linéaire visible en lumière rasante sur la tôle (hors cordon, lequel est sain selon V2). Défaut de tôle, non imperfection de soudure ISO 6520-1.",
+        "evidence": [
+          "F10",
+          "V1",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "iso6520_ref": null,
+        "count": 1
+      },
+      "mesure": {
+        "value": "Mesure max non renseignée sur la fiche ; estimation photo par jauge : 25 à 30 mm",
+        "detail": "Champ 'Mesure max (mm)' vide sur FC-VT-03 (F8). Estimation visuelle par rapport à la jauge (P4) : la rayure (P3) mesure environ 25 à 30 mm de longueur.",
+        "evidence": [
+          "F8",
+          "P3",
+          "P4"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": 25,
+        "d_photo_max_mm": 30
+      },
+      "gravite": {
+        "value": "Proposition : majeure (à confirmer)",
+        "detail": "Selon PQ-SOUD-07 §5.2, une indication hors tolérance sur structure primaire est majeure. La classification structure primaire/secondaire n'est pas précisée dans les données ; la rayure profonde sur tôle constitue un écart significatif. Confiance < 0,85.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F10",
+          "V1",
+          "P3"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostiquées)",
+        "detail": "Trois hypothèses classées, formulées comme telles, appuyées sur les preuves.",
+        "evidence": [
+          "V1",
+          "F10",
+          "P3"
+        ],
+        "confidence": 0.6,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : dommage mécanique lors de la manutention ou d'un meulage à proximité du cordon (V1, F10)",
+          "Hypothèse 2 : corrosion localisée (atmosphérique ou par contact) sur la tôle (F10, V1)",
+          "Hypothèse 3 : défaut de préparation de surface avant soudage ayant laissé une rainure (P3)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure (proposition, à confirmer)",
+        "detail": "Selon PQ-SOUD-07 §6.2, en cas de gravité majeure : chef d'équipe soudure du poste immédiatement, ingénieur soudage (IWE) le jour même.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.8,
+        "status": "to_confirm",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 120216,
+  "ocr_ms": 3420,
+  "stt_ms": 1756,
+  "total_ms": 125392,
+  "usage": {
+    "vision_input_tokens": 7740,
+    "vision_output_tokens": 12975,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.037016,
+  "schema_valid_first_try": true
+}

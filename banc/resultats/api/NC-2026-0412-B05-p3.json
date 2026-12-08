@@ -1,0 +1,187 @@
+{
+  "case_id": "NC-2026-0412-B05",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B05",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Marquage peint sur la tôle : « L-27 » / « B418 · S6 »",
+        "bbox": [
+          0.08,
+          0.12,
+          0.24,
+          0.31
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Cordon de soudure bout à bout, éclairage rasant",
+        "bbox": [
+          0,
+          0.42,
+          1,
+          0.61
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Caniveau (sillon sombre au pied du cordon), surligné en jaune sur toute la longueur du raccord",
+        "bbox": [
+          0.31,
+          0.53,
+          0.88,
+          0.61
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Jauge graduée en mm (0–20 mm) dans le champ de la photo",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 / B418 · S6",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-27 — raidisseur longitudinal (bloc 418, poste S6)",
+        "detail": "Fiche FC-VT-03 (F6) : repère pièce L-27, bloc 418, poste S6, date 07/12/2026, heure 14:31, DMOS S4-135-012, niveau ISO 5817 exigé C. Marquage peint lu sur la photo (P1) : « L-27 / B418 · S6 » — conforme au repère de pièce de la fiche, pas d'écart. Note pour le contrôleur : le registre indique le bloc 412 pour la pièce L-27, à rapprocher du bloc 418 porté sur la fiche et sur la photo.",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Joint bout à bout, MAG fil plein (ISO 4063 : 135), position PA (à plat), matériau DH36, épaisseurs 8–15 mm",
+        "detail": "DMOS S4-135-012 porté sur la fiche (F6) ; registre DMOS : procédé 135 (MAG, fil plein), assemblage bout à bout, position PA, épaisseurs 8 et 15 mm. La photo (P2) montre le cordon sur la tôle (épaisseur 12 mm selon le registre).",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Caniveau (undercut) continu le long du raccord soudé, surligné en jaune sur la photo",
+        "detail": "Référence ISO 6520-1 : 5011 (caniveau), identique à la fiche (F8) et à la note vocale (V1). Une seule indication continue sur tout le raccord (nombre 1, F8) : la photo en lumière rasante (P2, P3) montre le sillon sombre au pied du cordon sur toute la longueur surlignée.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "5011",
+        "count": 1
+      },
+      "mesure": {
+        "value": "1,2 mm — mesure max portée sur la fiche (au plus creux du caniveau)",
+        "detail": "d_fiche_mm = 1,2 (F8 « Mesure max (mm) 1,2 » ; V1 : « 1,2 au plus creux »). La jauge graduée est bien présente dans le champ (P4 ; F8 « Jauge dans le champ ☑ oui »), mais elle est graduée dans le plan de la tôle : en lumière rasante, elle ne permet pas de mesurer la profondeur du caniveau. Aucune estimation photo de la profondeur n'est donc proposée (d_photo_min_mm et d_photo_max_mm non renseignés) ; la mesure portée sur la fiche est retenue (S:PQ-SOUD-07§3.3).",
+        "evidence": [
+          "F8",
+          "V1",
+          "P4",
+          "S:PQ-SOUD-07§3.3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 1.2,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": "Majeure (proposition selon PQ-SOUD-07 §5.2)",
+        "detail": "Structure primaire et hors zone classée sécurité (registre) ; l'indication 5011 fait l'objet d'une NCR, donc écart au niveau prescrit (niveau C exigé, F6) sur structure primaire → majeure selon §5.2. Ce n'est ni une fissure (réf. 100), ni un délaminage, ni un corps étranger, et la zone n'est pas classée sécurité → pas critique. Gravité proposée uniquement, à confirmer par le chef d'équipe (§5.1) ; la conformité au niveau ISO 5817 est calculée par le système, pas par VIGIE.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§5.1",
+          "F6",
+          "F8"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Trois hypothèses de cause, classées, non diagnostiquées",
+        "detail": "Hypothèses formulées comme telles, chacune appuyée sur une preuve ; aucun diagnostic établi. La première reprend l'avis du contrôleur (V2).",
+        "evidence": [
+          "V2",
+          "F6",
+          "P2",
+          "P3"
+        ],
+        "confidence": 0.65,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 — vitesse de passe trop rapide, réduisant le dépôt de métal et creusant le caniveau (V2 : « Vitesse de passe trop rapide à mon avis »).",
+          "Hypothèse 2 — énergie de soudage trop élevée pour les épaisseurs assemblées (8–15 mm, DMOS S4-135-012, F6), fondant le bord du joint sans le remplir (P3).",
+          "Hypothèse 3 — angle de torche ou longueur d'arc inadaptés en position PA (F6, P2), laissant le bord du joint non mouillé."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte selon §6.2 — gravité majeure proposée",
+        "detail": "§6.2 (majeure) : chef d'équipe soudure du poste immédiatement ; ingénieur soudage (IWE) le jour même. Poste S4 (atelier coque) selon le registre.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 144729,
+  "ocr_ms": 2827,
+  "stt_ms": 1412,
+  "total_ms": 148968,
+  "usage": {
+    "vision_input_tokens": 7793,
+    "vision_output_tokens": 14431,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.04011,
+  "schema_valid_first_try": true
+}

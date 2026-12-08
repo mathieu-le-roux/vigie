@@ -1,0 +1,186 @@
+{
+  "case_id": "NC-2026-0412-B10",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B10",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 3 mm contre estimation photo 12–18 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire (fissure) dans le cordon de soudure",
+        "bbox": [
+          0.33,
+          0.45,
+          0.58,
+          0.55
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Jauge graduée en mm dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Marquage peint sur la tôle",
+        "bbox": [
+          0.08,
+          0.12,
+          0.25,
+          0.3
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 B421 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-27",
+        "detail": "Repère pièce L-27, bloc 421, poste S4, date 07/12/2026, DMOS S4-135-012, niveau ISO 5817 exigé C",
+        "evidence": [
+          "F6",
+          "P3"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, poste S4",
+        "detail": "DMOS S4-135-012, heure 14:31, contrôleur M. Le Goff (VT2)",
+        "evidence": [
+          "F6",
+          "F12"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale",
+        "detail": "Indication linéaire (réf. ISO 6520-1 100) en bout de cordon côté reprise, 1 indication visible sur la photo",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.85,
+        "status": "empty",
+        "d_fiche_mm": 3,
+        "d_photo_min_mm": 12,
+        "d_photo_max_mm": 18
+      },
+      "gravite": {
+        "value": "Critique",
+        "detail": "Fissure (ISO 6520-1 100) : selon PQ-SOUD-07 §5.2, toute fissure est classée critique, quel que soit le niveau de qualité ISO 5817 exigé.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F8",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses sur l'origine de la fissure",
+        "detail": "Trois hypothèses classées, formulées comme telles, appuyées sur les preuves disponibles (pas de diagnostic).",
+        "evidence": [
+          "V1",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : amorçage de fissure au point de reprise du cordon (restart), possiblement lié à un défaut de fusion local [V1, F10, P1].",
+          "Hypothèse 2 : contrainte résiduelle élevée en bout de cordon favorisant la fissuration [P1, F8].",
+          "Hypothèse 3 : défaut de préparation ou de nettoyage du joint au point de reprise [F10]."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte immédiate - niveau critique",
+        "detail": "Selon PQ-SOUD-07 §6.1, une gravité critique déclenche une alerte immédiate au chef d'équipe soudure du poste, à l'ingénieur soudage (IWE) et au responsable qualité programme.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": {
+      "niveau": "C",
+      "s_mm": 12,
+      "limite_mm": null,
+      "conforme": false,
+      "ecart_mm": null,
+      "rule_id": "S:ISO5817-100"
+    },
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 87758,
+  "ocr_ms": 2616,
+  "stt_ms": 1445,
+  "total_ms": 91819,
+  "usage": {
+    "vision_input_tokens": 7806,
+    "vision_output_tokens": 9653,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.030086,
+  "schema_valid_first_try": true
+}

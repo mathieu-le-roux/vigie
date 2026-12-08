@@ -1,0 +1,160 @@
+{
+  "case_id": "NC-2026-0412-B06",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B06",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "caniveau intermittent",
+        "bbox": [
+          0.25,
+          0.55,
+          0.75,
+          0.65
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "jauge graduée",
+        "bbox": [
+          0.7,
+          0.75,
+          1,
+          0.85
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Marquage peint sur la pièce (photo) et repère de pièce sur la fiche (F6) concordants",
+        "evidence": [
+          "P1",
+          "F6"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "bout à bout",
+        "detail": "Type d'assemblage selon le registre DMOS (S4-135-012)",
+        "evidence": [
+          "S:PQ-SOUD-07§2.3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "5011",
+        "detail": "Caniveau (référence ISO 6520-1)",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "iso6520_ref": "5011",
+        "count": 1
+      },
+      "mesure": {
+        "value": "0,9 mm",
+        "detail": "Mesure maximale indiquée sur la fiche (F8) et confirmée par la jauge photo (P2)",
+        "evidence": [
+          "F8",
+          "P2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "d_fiche_mm": 0.9,
+        "d_photo_min_mm": 0.7,
+        "d_photo_max_mm": 1
+      },
+      "gravite": {
+        "value": "mineure",
+        "detail": "Caniveau sur structure secondaire (poste S7, bloc 405) et conforme au niveau ISO 5817 C pour les défauts d'aspect (PQ-SOUD-07 §5.2)",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": "hypothèses multiples",
+        "detail": "Défaut potentiellement lié à l'assemblage ou à la préparation de surface",
+        "evidence": [
+          "P1",
+          "F10",
+          "V1"
+        ],
+        "confidence": 0.85,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Défaut de préparation de surface avant soudage (résidus, oxydation)",
+          "Paramètres de soudage non adaptés pour l'assemblage bout à bout",
+          "Manipulation ou contrainte post-soudage"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §3.1, §3.3",
+        "quote": "Toute indication est photographiée en lumière rasante, avec la jauge graduée dans le champ. La mesure portée sur la fiche est celle relevée à la jauge."
+      },
+      "alerte": {
+        "value": "mineure",
+        "detail": "Aucune alerte critique ou majeure requise pour ce défaut",
+        "evidence": [
+          "S:PQ-SOUD-07§6.3"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.47,
+    "usable": true
+  },
+  "vision_ms": 21693,
+  "ocr_ms": 3204,
+  "stt_ms": 1463,
+  "total_ms": 26360,
+  "usage": {
+    "vision_input_tokens": 6628,
+    "vision_output_tokens": 1087,
+    "ocr_pages": 1,
+    "audio_seconds": 3
+  },
+  "cost_usd": 0.005718,
+  "schema_valid_first_try": true
+}

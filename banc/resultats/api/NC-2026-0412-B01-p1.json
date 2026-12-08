@@ -1,0 +1,178 @@
+{
+  "case_id": "NC-2026-0412-B01",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B01",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Deux pores débouchants sur le cordon de soudure (zone cerclée en jaune)",
+        "bbox": [
+          0.31,
+          0.41,
+          0.58,
+          0.58
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle : L-31 / B418 · S4",
+        "bbox": [
+          0.08,
+          0.12,
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en millimètres visible dans le champ",
+        "bbox": [
+          0.56,
+          0.75,
+          0.97,
+          0.88
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-31 / B418 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-31",
+        "detail": "Bloc 418, Poste S4, Date 07/12/2026. Marquage peint sur la photo conforme au repère de la fiche.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-31"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, poste S4, atelier coque",
+        "detail": "Passe de finition. DMOS S4-135-012.",
+        "evidence": [
+          "F6",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pores débouchants (2 indications)",
+        "detail": "Deux pores sur la passe de finition, référence ISO 6520-1 2017.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 2
+      },
+      "mesure": {
+        "value": "1,6 mm (mesure max portée sur la fiche)",
+        "detail": "Valeur fiche : 1,6 mm. Estimation photo par la jauge graduée : entre 1,5 et 2,0 mm.",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 1.6,
+        "d_photo_min_mm": 1.5,
+        "d_photo_max_mm": 2
+      },
+      "gravite": {
+        "value": "Majeure (proposition)",
+        "detail": "Niveau ISO 5817 exigé C, applicable à la structure primaire (PQ-SOUD-07 §2.1). Défaut de type pore débouchant sur structure primaire, hors zone critique (pas de fissure) : proposition majeure selon PQ-SOUD-07 §5.2.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "S:PQ-SOUD-07§2.1",
+          "F6",
+          "F8"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (non diagnostiquées)",
+        "detail": "Trois hypothèses classées par ordre de vraisemblance décroissante, à confirmer par le contrôleur.",
+        "evidence": [
+          "V1",
+          "F10",
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 : défaut de protection gazeuse (débit insuffisant ou courant d'air) lors de la passe de finition (V1, P1).",
+          "Hypothèse 2 : contamination de la surface (huile, humidité) avant soudage (F10, P1).",
+          "Hypothèse 3 : réglage inadapté des paramètres de soudage MAG (F6, V1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau majeure",
+        "detail": "Notification immédiate au chef d'équipe soudure du poste S4 ; ingénieur soudage (IWE) le jour même, conformément à PQ-SOUD-07 §6.2.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 87127,
+  "ocr_ms": 2836,
+  "stt_ms": 1257,
+  "total_ms": 91220,
+  "usage": {
+    "vision_input_tokens": 7756,
+    "vision_output_tokens": 10152,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.03104,
+  "schema_valid_first_try": true
+}

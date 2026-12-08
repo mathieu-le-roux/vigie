@@ -1,0 +1,191 @@
+{
+  "case_id": "NC-2026-0412-B10",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B10",
+    "blocked": false,
+    "block_reasons": [
+      {
+        "code": "MEASURE_MISMATCH",
+        "message": "Fiche 3 mm contre estimation photo 9–11 mm.",
+        "evidence": [],
+        "route_to": "controleur"
+      }
+    ],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Indication linéaire (fissure) dans le cordon, mise en évidence par l'ellipse jaune",
+        "bbox": [
+          0.33,
+          0.45,
+          0.255,
+          0.1
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint « L-27 / B421 · S4 »",
+        "bbox": [
+          0.08,
+          0.11,
+          0.15,
+          0.2
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0–20 mm) dans le champ",
+        "bbox": [
+          0.565,
+          0.75,
+          0.4,
+          0.125
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27 / B421 · S4",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-27",
+        "detail": "Raidisseur longitudinal L-27, poste S4, bloc 421 selon la fiche (F6) et le marquage peint (P2) ; matériau DH36, épaisseur 12 mm, structure primaire (registre). Nota : le registre indique « bloc 412 » pour L-27 tandis que la fiche (F6) et le marquage (P2) indiquent 421 — écart signalé pour vérification par le contrôleur.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, poste S4 — MAG fil plein (ISO 4063 : 135), position PA, épaisseurs 8–15 mm, DH36",
+        "detail": "DMOS S4-135-012 (F6) ; registre DMOS : assemblage bout à bout, procédé 135 (MAG, fil plein), position PA (à plat), épaisseurs 8 et 15 mm, matériau DH36 ; cordon visible en P1.",
+        "evidence": [
+          "F6",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Fissure longitudinale (réf. ISO 6520-1 : 100)",
+        "detail": "Une indication linéaire sombre en pleine soudure, mise en évidence par l'ellipse jaune (P1) ; correspond au constat de la fiche « 100 · fissure longitudinale », nombre 1 (F8) et à la note vocale (V1). Comptage des indications visibles : 1.",
+        "evidence": [
+          "F8",
+          "V1",
+          "P1"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "iso6520_ref": "100",
+        "count": 1
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Mesure fiche incohérente avec l'estimation photo · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.75,
+        "status": "empty",
+        "d_fiche_mm": 3,
+        "d_photo_min_mm": 9,
+        "d_photo_max_mm": 11
+      },
+      "gravite": {
+        "value": "Critique (proposition)",
+        "detail": "PQ-SOUD-07 §5.2 : « Critique : toute fissure, tout délaminage, tout corps étranger, ou toute indication en zone classée sécurité. » Le constat porte une fissure (réf. ISO 6520-1 100, F8, P1) : gravité critique, indépendamment de la zone (zone classée sécurité : non, registre) et de la structure (primaire, registre). Le contrôleur propose « Critique » (V2). Gravité à confirmer par le chef d'équipe conformément à §5.1.",
+        "evidence": [
+          "S:PQ-SOUD-07§5.2",
+          "F8",
+          "V2",
+          "P1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "critique"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (aucune n'est un diagnostic)",
+        "detail": "Trois hypothèses classées, formulées comme des hypothèses ; le diagnostic relève de l'ingénieur soudage. Localisation en bout de cordon côté reprise (F10, V1, P1).",
+        "evidence": [
+          "F8",
+          "F10",
+          "V1",
+          "P1",
+          "F6"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Hypothèse 1 — fissure de cratère au point de reprise du cordon (bout de cordon côté reprise), liée à un arrêt/reprise du bain de fusion sans gestion de cratère (F10, V1, P1).",
+          "Hypothèse 2 — fissuration à froid induite par l'hydrogène, favorisée par un préchauffage insuffisant ou l'humidité du joint bout à bout DH36 en procédé 135, la structure primaire à forte rigidité limitant le retrait (F6, registre DMOS).",
+          "Hypothèse 3 — fissuration à chaud par ségrégation en fond de cordon, favorisée par un apport thermique ou une vitesse de soudage inadaptés sur assemblage bout à bout de 8 à 15 mm (F6, registre DMOS)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.99,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Les imperfections sont désignées par leur numéro de référence ISO 6520-1."
+      },
+      "alerte": {
+        "value": "Alerte immédiate — gravité critique proposée",
+        "detail": "PQ-SOUD-07 §6.1 : « Critique : chef d'équipe soudure du poste, ingénieur soudage (IWE) et responsable qualité programme, immédiatement. »",
+        "evidence": [
+          "S:PQ-SOUD-07§6.1",
+          "S:PQ-SOUD-07§5.2",
+          "F8",
+          "V2"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage",
+          "responsable_qualite_programme"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": {
+      "niveau": "C",
+      "s_mm": 12,
+      "limite_mm": null,
+      "conforme": false,
+      "ecart_mm": null,
+      "rule_id": "S:ISO5817-100"
+    },
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "mesure",
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 1,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 155807,
+  "ocr_ms": 2616,
+  "stt_ms": 1445,
+  "total_ms": 159868,
+  "usage": {
+    "vision_input_tokens": 7806,
+    "vision_output_tokens": 15079,
+    "ocr_pages": 1,
+    "audio_seconds": 6
+  },
+  "cost_usd": 0.04148,
+  "schema_valid_first_try": true
+}

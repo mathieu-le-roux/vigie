@@ -1,0 +1,186 @@
+{
+  "case_id": "NC-2026-0412-B03",
+  "tier": "api",
+  "model": "mistral-large-4-0",
+  "draft": {
+    "case_id": "NC-2026-0412-B03",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "Pore débouchant (défaut) en pied de cordon",
+        "bbox": [
+          0.345,
+          0.465,
+          0.405,
+          0.555
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "Marquage peint sur la tôle (L-19 B421 · S7)",
+        "bbox": [
+          0.08,
+          0.11,
+          0.22,
+          0.3
+        ]
+      },
+      {
+        "id": "P3",
+        "label": "Jauge graduée en mm (0-20 mm)",
+        "bbox": [
+          0.56,
+          0.74,
+          0.97,
+          0.88
+        ]
+      },
+      {
+        "id": "P4",
+        "label": "Zone du cordon de soudure cerclée (indication)",
+        "bbox": [
+          0.3,
+          0.41,
+          0.59,
+          0.6
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-19 B421 · S7",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "L-19",
+        "detail": "Bloc 421, Poste S7, Date 07/12/2026, Heure 14:31. Marquage photo conforme au repère fiche.",
+        "evidence": [
+          "F6",
+          "P2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-19"
+      },
+      "soudure": {
+        "value": "Cordon bout à bout, procédé MAG (ISO 4063: 135), position PA",
+        "detail": "DMOS S4-135-012, matériau DH36, épaisseurs 8 et 15 mm, atelier coque poste S7.",
+        "evidence": [
+          "F6"
+        ],
+        "confidence": 0.95,
+        "status": "filled",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Pore débouchant (porosité)",
+        "detail": "Indication unique située en pied de cordon, réf. ISO 6520-1: 2017. Nombre constaté : 1.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P4",
+          "V1"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "iso6520_ref": "2017",
+        "count": 1
+      },
+      "mesure": {
+        "value": "2,9 mm (fiche) ; estimation photo 2,5–3,5 mm",
+        "detail": "Mesure max portée sur la fiche FC-VT-03 : 2,9 mm (F8). Estimation visuelle par la jauge graduée (P3) : entre 2,5 et 3,5 mm. La mesure de la fiche est conservée.",
+        "evidence": [
+          "F8",
+          "P1",
+          "P3"
+        ],
+        "confidence": 0.9,
+        "status": "filled",
+        "d_fiche_mm": 2.9,
+        "d_photo_min_mm": 2.5,
+        "d_photo_max_mm": 3.5
+      },
+      "gravite": {
+        "value": "Majeure",
+        "detail": "Écart au niveau ISO 5817 C prescrit sur structure primaire (niveau C exigé, donc structure primaire selon §2.1). Pore de 2,9 mm > 2 mm max autorisé pour le niveau C (épaisseur > 3 mm). Hors zone critique (pas de fissure).",
+        "evidence": [
+          "F6",
+          "F8",
+          "S:ISO5817-2017",
+          "S:PQ-SOUD-07§2.1",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 0.92,
+        "status": "filled",
+        "level": "majeure"
+      },
+      "cause": {
+        "value": "Hypothèses de causes (à confirmer)",
+        "detail": "Trois hypothèses classées par vraisemblance, formulées comme des hypothèses et non un diagnostic.",
+        "evidence": [
+          "V2",
+          "F10",
+          "P1"
+        ],
+        "confidence": 0.7,
+        "status": "to_confirm",
+        "hypotheses": [
+          "Débit de gaz de protection insuffisant lors du soudage, ayant entraîné une porosité (V2).",
+          "Contamination de la surface au pied du cordon (huile, humidité) avant soudage (F10, P1).",
+          "Paramètre de soudage inadapté (tension ou vitesse) favorisant la formation de pores (V1)."
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "ref": "PQ-SOUD-07",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h. Le joint suivant du poste n'est pas engagé avant l'accord du chef d'équipe."
+      },
+      "alerte": {
+        "value": "Alerte niveau Majeure",
+        "detail": "Notification immédiate au chef d'équipe soudure du poste S4 et à l'ingénieur soudage (IWE) le jour même, conformément à PQ-SOUD-07 §6.2.",
+        "evidence": [
+          "S:PQ-SOUD-07§6.2",
+          "S:PQ-SOUD-07§5.2"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4",
+          "ingenieur_soudage"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 3,
+      "triggered": true
+    }
+  },
+  "sharpness": {
+    "score": 0.48,
+    "usable": true
+  },
+  "vision_ms": 69543,
+  "ocr_ms": 4349,
+  "stt_ms": 1601,
+  "total_ms": 75493,
+  "usage": {
+    "vision_input_tokens": 7740,
+    "vision_output_tokens": 7932,
+    "ocr_pages": 1,
+    "audio_seconds": 5
+  },
+  "cost_usd": 0.026367,
+  "schema_valid_first_try": true
+}

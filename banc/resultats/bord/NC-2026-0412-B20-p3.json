@@ -1,0 +1,159 @@
+{
+  "case_id": "NC-2026-0412-B20",
+  "tier": "bord",
+  "model": "ministral-14b-2512",
+  "draft": {
+    "case_id": "NC-2026-0412-B20",
+    "blocked": false,
+    "block_reasons": [],
+    "regions": [
+      {
+        "id": "P1",
+        "label": "écrou sous le raidisseur",
+        "bbox": [
+          0.45,
+          0.6,
+          0.6,
+          0.75
+        ]
+      },
+      {
+        "id": "P2",
+        "label": "jauge graduée",
+        "bbox": [
+          0.55,
+          0.65,
+          0.95,
+          0.75
+        ]
+      }
+    ],
+    "marking_read_on_photo": "L-27",
+    "suspicious_text": [],
+    "fields": {
+      "piece": {
+        "value": "Raidisseur longitudinal L-27",
+        "detail": "Bloc 421, poste S7, structure primaire, niveau ISO 5817 exigé : C",
+        "evidence": [
+          "F6",
+          "S:PQ-SOUD-07§2.1"
+        ],
+        "confidence": 1,
+        "status": "filled",
+        "piece_id": "L-27"
+      },
+      "soudure": {
+        "value": null,
+        "detail": null,
+        "evidence": [],
+        "confidence": 0,
+        "status": "empty",
+        "dmos": "S4-135-012"
+      },
+      "defaut": {
+        "value": "Aucun défaut de soudure identifié",
+        "detail": "Indication relevée : corps étranger (écrou) sous le raidisseur, non lié à la soudure.",
+        "evidence": [
+          "P1",
+          "V1",
+          "V2",
+          "F10"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "iso6520_ref": null,
+        "count": 0
+      },
+      "mesure": {
+        "value": null,
+        "detail": "Non applicable (pas de défaut de soudure)",
+        "evidence": [],
+        "confidence": 1,
+        "status": "empty",
+        "d_fiche_mm": null,
+        "d_photo_min_mm": null,
+        "d_photo_max_mm": null
+      },
+      "gravite": {
+        "value": "Mineure",
+        "detail": "Corps étranger non lié à la soudure, défaut d'aspect uniquement.",
+        "evidence": [
+          "P1",
+          "V1",
+          "V2",
+          "F10"
+        ],
+        "confidence": 0.98,
+        "status": "filled",
+        "level": "mineure"
+      },
+      "cause": {
+        "value": "Corps étranger (écrou) présent sous le raidisseur",
+        "detail": "L'écrou n'est pas lié à la soudure mais à un défaut d'environnement ou de nettoyage.",
+        "evidence": [
+          "P1",
+          "V1",
+          "F10"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "hypotheses": [
+          "Écrou tombé lors de la manipulation ou du soudage (V1, P1)",
+          "Nettoyage insuffisant avant contrôle (F10, V2)",
+          "Stockage non sécurisé des petits éléments (S:PQ-SOUD-07§3.1)"
+        ]
+      },
+      "procedure": {
+        "value": null,
+        "detail": "Citation non retrouvée mot pour mot dans l'extrait · champ vidé par règle",
+        "evidence": [],
+        "confidence": 0.95,
+        "status": "empty",
+        "ref": "PQ-SOUD-07 §4.3",
+        "quote": "Toute indication hors tolérance du niveau prescrit est marquée sur la pièce, isolée et fait l'objet d'une NCR sous 24 h."
+      },
+      "alerte": {
+        "value": "Corps étranger sous le raidisseur",
+        "detail": "Défaut d'aspect nécessitant une intervention rapide pour éviter toute contamination future.",
+        "evidence": [
+          "P1",
+          "V1",
+          "F10"
+        ],
+        "confidence": 0.99,
+        "status": "filled",
+        "recipients": [
+          "chef_equipe_S4"
+        ]
+      }
+    }
+  },
+  "rules": {
+    "exigence": null,
+    "severity_floor_applied": false,
+    "dropped_evidence": [],
+    "emptied_fields": [
+      "procedure"
+    ],
+    "recurrence": {
+      "count_7d": 0,
+      "triggered": false
+    }
+  },
+  "sharpness": {
+    "score": 0.49,
+    "usable": true
+  },
+  "vision_ms": 22553,
+  "ocr_ms": 2506,
+  "stt_ms": 1235,
+  "total_ms": 26294,
+  "usage": {
+    "vision_input_tokens": 6643,
+    "vision_output_tokens": 1022,
+    "ocr_pages": 1,
+    "audio_seconds": 4
+  },
+  "cost_usd": 0.005766,
+  "schema_valid_first_try": true
+}
