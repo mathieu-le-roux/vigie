@@ -1,5 +1,7 @@
 # VIGIE — cas d'école fictif construit sur les API Mistral
 
+*Préparé par Mathieu Le Roux.*
+
 ## En 30 secondes
 
 - **Le problème** (fictif mais réaliste) : en atelier, chaque non-conformité de soudure est

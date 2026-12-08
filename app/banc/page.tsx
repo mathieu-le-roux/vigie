@@ -91,7 +91,7 @@ export default function BancPage() {
   return (
     <main className="min-h-screen bg-[#D5DBE0] px-4 py-10 text-[#0B0D0F]">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">VIGIE · cas d&rsquo;école fictif sur les API Mistral</p>
+        <p className="font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">VIGIE · cas d&rsquo;école fictif sur les API Mistral · préparé par Mathieu Le&nbsp;Roux</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Tri des non-conformités soudure : le modèle propose, l&rsquo;humain dispose.</h1>
         <p className="mt-2 max-w-2xl text-sm text-[#4A535B]">
           Le banc compare 3 configurations Mistral sur 30 cas synthétiques pour choisir le tier de production (référence open-weight : non évaluée). Une seule erreur est inacceptable : classer moins grave un défaut critique. Tout le reste se discute.
