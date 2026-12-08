@@ -4,9 +4,25 @@ import { TIERS, type TierId } from "@/lib/tiers";
 
 export const maxDuration = 120;
 
+// Rate-limit simple : 10 runs par IP et par jour (mémoire d'instance — tripwire,
+// pas une barrière ; le crédit API reste borné par le prépayé).
+const hits = new Map<string, { day: string; n: number }>();
+function allowed(ip: string): boolean {
+  const day = new Date().toISOString().slice(0, 10);
+  const h = hits.get(ip);
+  if (!h || h.day !== day) { hits.set(ip, { day, n: 1 }); return true; }
+  if (h.n >= 10) return false;
+  h.n++;
+  return true;
+}
+
 // POST /api/triage — JSON {caseId, tier} pour les cas du kit, ou multipart
 // (photo, fiche, note?, station, bloc, tier) pour un import. Réponse : SSE.
 export async function POST(req: Request) {
+  const ip = (req.headers.get("x-forwarded-for") ?? "inconnu").split(",")[0].trim();
+  if (!allowed(ip)) {
+    return Response.json({ error: "Limite de démonstration atteinte (10 runs/jour)." }, { status: 429 });
+  }
   const ct = req.headers.get("content-type") ?? "";
   const encoder = new TextEncoder();
   const stream = new TransformStream();
