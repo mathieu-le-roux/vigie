@@ -1,10 +1,24 @@
 # VIGIE — cas d'école fictif construit sur les API Mistral
 
-**Un use case que j'ai construit pour tester les API Mistral (vision, OCR, voix) sur un cas
-d'usage industriel : le tri des non-conformités de soudure en atelier.** Cas fictif de bout en
-bout — aucun client, aucune entreprise réelle, aucune donnée réelle. Le scénario (chantier
-naval, poste de contrôle visuel, outil qualité existant) n'est qu'un cadre réaliste pour
-mettre les modèles en situation.
+## En 30 secondes
+
+- **Le problème** (fictif mais réaliste) : en atelier, chaque non-conformité de soudure est
+  saisie à la main — photo, fiche manuscrite, note vocale. Lent, inégal, sans lien entre une
+  valeur écrite et sa preuve.
+- **Ce qui est branché** : OCR 4.1 sur la fiche scannée, Voxtral Mini Transcribe 3 sur la note
+  vocale, Large 4 / Small 4 / Ministral 14B en sortie JSON stricte. Un moteur de règles
+  déterministe (ISO 5817) calcule la conformité : le modèle propose, l'humain dispose.
+- **Le résultat mesuré** : 30 cas synthétiques × 3 configurations × 3 passages (270 passages,
+  2,66 $). 0 critique sous-classé, 10/10 pièges refusés, champs exacts 70 %. Small 4 sur site
+  égale Large 4 en exactitude, ~5× moins cher, ~10× plus vite. Détail : `/banc` dans l'app et
+  `banc/resultats/summary.json` ici.
+- **Pourquoi ce cas** : tester les API Mistral dans des conditions proches d'un déploiement
+  industriel réel — données sensibles, tiers souverains (API, sur site, hors réseau), preuve
+  exigée sur chaque champ.
+
+Cas fictif de bout en bout — aucun client, aucune entreprise réelle, aucune donnée réelle. Le
+scénario (chantier naval, poste de contrôle visuel, outil qualité existant) n'est qu'un cadre
+réaliste pour mettre les modèles en situation.
 
 Le principe du produit : **le modèle propose, le MRB dispose.** VIGIE pré-remplit un brouillon
 de NCR où chaque champ porte sa preuve cliquable (photo, fiche OCR, note vocale, extrait de

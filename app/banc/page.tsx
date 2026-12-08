@@ -17,6 +17,25 @@ const cfg = [
   { name: "Réf. open-weight", where: "Externe, même protocole", verdict: "Non évaluée", vc: "#4A535B" },
 ];
 
+const pitch = [
+  {
+    k: "Le problème",
+    v: "En atelier, chaque non-conformité de soudure est saisie à la main : une photo, une fiche manuscrite, une note vocale. Lent, inégal, et rien ne relie une valeur écrite à sa preuve.",
+  },
+  {
+    k: "Ce qui est branché",
+    v: "OCR 4.1 sur la fiche scannée, Voxtral sur la note vocale, Large 4 / Small 4 / Ministral 14B en sortie JSON stricte. Un moteur de règles (ISO 5817) calcule la conformité : le modèle propose, l'humain dispose.",
+  },
+  {
+    k: "Le résultat mesuré",
+    v: "0 critique sous-classé, 10/10 pièges refusés, champs exacts 70 %, 2,66 $ pour 270 passages. Small 4 sur site égale Large 4 en exactitude, 5× moins cher, 10× plus vite.",
+  },
+  {
+    k: "Pourquoi ce cas",
+    v: "Un use case fictif construit pour tester les API Mistral dans des conditions proches d'un déploiement industriel réel : données sensibles, tiers souverains, preuve exigée sur chaque champ.",
+  },
+];
+
 const OK = "#0B0D0F";
 const KO = "#CF2116";
 
@@ -72,13 +91,25 @@ export default function BancPage() {
   return (
     <main className="min-h-screen bg-[#D5DBE0] px-4 py-10 text-[#0B0D0F]">
       <div className="mx-auto max-w-6xl">
-        <p className="font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">Banc d&rsquo;essai</p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Quel modèle, sur quel matériel ?</h1>
+        <p className="font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">VIGIE · cas d&rsquo;école fictif sur les API Mistral</p>
+        <h1 className="mt-2 text-3xl font-semibold tracking-tight">Tri des non-conformités soudure : le modèle propose, l&rsquo;humain dispose.</h1>
         <p className="mt-2 max-w-2xl text-sm text-[#4A535B]">
-          30 cas synthétiques, 3 configurations évaluées (référence open-weight : non évaluée). Une seule erreur est inacceptable : classer moins grave un défaut critique. Tout le reste se discute.
+          Le banc compare 3 configurations Mistral sur 30 cas synthétiques pour choisir le tier de production (référence open-weight : non évaluée). Une seule erreur est inacceptable : classer moins grave un défaut critique. Tout le reste se discute.
         </p>
         <p className="mt-4 inline-block border border-[#0B0D0F] bg-white px-3 py-2 font-mono text-[11px] text-[#0B0D0F]">
           Résultats réels du 8 déc. 2026 · 270 passages · 2,66 $ · vérités figées (gt-v1)
+        </p>
+
+        <div className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          {pitch.map((p) => (
+            <section key={p.k} className="border border-[#B8C0C7] bg-white p-4">
+              <h2 className="font-mono text-[10px] uppercase tracking-widest text-[#8C959D]">{p.k}</h2>
+              <p className="mt-2 text-xs leading-relaxed text-[#0B0D0F]">{p.v}</p>
+            </section>
+          ))}
+        </div>
+        <p className="mt-3 text-xs text-[#4A535B]">
+          La preuve ci-dessous, ou <Link href="/triage/NC-2026-0412-017" className="text-[#1747E6] underline underline-offset-4">la démo live sur un cas</Link>.
         </p>
 
         <h2 className="mt-10 text-xl font-semibold tracking-tight">Le jeu de test, cas par cas</h2>
