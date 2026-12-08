@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BLink from "@/components/vigie/BLink";
 
 // Capture terrain — écran statique de la maquette (texte repris du kit).
 const bars = [14, 22, 30, 18, 26, 34, 20, 28, 16, 24, 32, 19, 27, 15, 23, 31, 17, 25, 21, 29, 13, 24, 18, 26];
@@ -60,9 +60,9 @@ export default function TerrainPage() {
         </p>
 
         <nav className="mt-4 flex justify-center gap-4 font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">
-          <Link href="/" className="underline underline-offset-4">Tri</Link>
-          <Link href="/banc" className="underline underline-offset-4">Banc d&rsquo;essai</Link>
-          <Link href="/deploiement" className="underline underline-offset-4">Déploiement</Link>
+          <BLink href="/" className="underline underline-offset-4">Tri</BLink>
+          <BLink href="/banc" className="underline underline-offset-4">Banc d&rsquo;essai</BLink>
+          <BLink href="/deploiement" className="underline underline-offset-4">Déploiement</BLink>
         </nav>
       </div>
     </main>

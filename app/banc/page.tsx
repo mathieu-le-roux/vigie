@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BLink from "@/components/vigie/BLink";
 
 // Banc d'essai — résultats réels du 8 décembre 2026 : 30 cas x 3 configurations
 // x 3 passages vision (270 passages, coût total 2,66 $). Vérités figées (git tag
@@ -109,7 +109,7 @@ export default function BancPage() {
           ))}
         </div>
         <p className="mt-3 text-xs text-[#4A535B]">
-          La preuve ci-dessous, ou <Link href="/triage/NC-2026-0412-017" className="text-[#1747E6] underline underline-offset-4">la démo live sur un cas</Link>.
+          La preuve ci-dessous, ou <BLink href="/triage/NC-2026-0412-017" className="text-[#1747E6] underline underline-offset-4">la démo live sur un cas</BLink>.
         </p>
 
         <h2 className="mt-10 text-xl font-semibold tracking-tight">Le jeu de test, cas par cas</h2>
@@ -238,9 +238,9 @@ export default function BancPage() {
         </p>
 
         <nav className="mt-8 flex gap-4 font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">
-          <Link href="/" className="underline underline-offset-4">Tri</Link>
-          <Link href="/terrain" className="underline underline-offset-4">Terrain</Link>
-          <Link href="/deploiement" className="underline underline-offset-4">Déploiement</Link>
+          <BLink href="/" className="underline underline-offset-4">Tri</BLink>
+          <BLink href="/terrain" className="underline underline-offset-4">Terrain</BLink>
+          <BLink href="/deploiement" className="underline underline-offset-4">Déploiement</BLink>
         </nav>
       </div>
     </main>

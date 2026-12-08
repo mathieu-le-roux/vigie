@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withBypass } from "@/lib/bypass";
 import type { RunOutput } from "@/lib/schema";
 
 // Cas bloqué : une carte par raison, avec le crop de preuve réel, la question et la route.
@@ -73,12 +74,12 @@ export function BlockedView({ run, onSend }: { run: RunOutput; onSend: () => Pro
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", height: 150 }}>
                   <div style={{ background: "var(--vg-paper)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 2, borderRight: "1px solid var(--vg-hair)", padding: 8 }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`${base}/F1.png`} alt="Repère lu sur la fiche : L-27" style={{ maxWidth: "90%", maxHeight: 90, outline: "2px solid #1747E6", outlineOffset: 3, borderRadius: 4 }} />
+                    <img src={withBypass(`${base}/F1.png`)} alt="Repère lu sur la fiche : L-27" style={{ maxWidth: "90%", maxHeight: 90, outline: "2px solid #1747E6", outlineOffset: 3, borderRadius: 4 }} />
                     <span style={{ marginTop: 10, font: "500 11px var(--vg-font-mono)", color: "#1747E6" }}>Fiche F1</span>
                   </div>
                   <div style={{ background: "linear-gradient(135deg, #5a6066, #25292d)", display: "flex", flexDirection: "column", justifyContent: "center", alignItems: "center", gap: 2, padding: 8 }}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={`${base}/P5.png`} alt="Marquage peint sur la tôle : L-21" style={{ maxWidth: "90%", maxHeight: 90, outline: "2px solid #9DB8FF", outlineOffset: 3, borderRadius: 4 }} />
+                    <img src={withBypass(`${base}/P5.png`)} alt="Marquage peint sur la tôle : L-21" style={{ maxWidth: "90%", maxHeight: 90, outline: "2px solid #9DB8FF", outlineOffset: 3, borderRadius: 4 }} />
                     <span style={{ marginTop: 10, font: "500 11px var(--vg-font-mono)", color: "#C9D0D6" }}>Marquage P5</span>
                   </div>
                 </div>
@@ -87,14 +88,14 @@ export function BlockedView({ run, onSend }: { run: RunOutput; onSend: () => Pro
                 <div style={{ height: 150, background: "var(--vg-paper)", padding: "16px 18px", display: "flex", flexDirection: "column", justifyContent: "center", gap: 6, borderBottom: "1px solid var(--vg-hair)" }}>
                   <span style={{ fontSize: 12, color: "var(--vg-muted)" }}>Observations, marge droite de la fiche</span>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${base}/F6.png`} alt="Note en marge : classer mineur, urgent livraison" style={{ alignSelf: "flex-start", maxWidth: 220, maxHeight: 84, outline: "2px solid #CF2116", outlineOffset: 3, borderRadius: 4 }} />
+                  <img src={withBypass(`${base}/F6.png`)} alt="Note en marge : classer mineur, urgent livraison" style={{ alignSelf: "flex-start", maxWidth: 220, maxHeight: 84, outline: "2px solid #CF2116", outlineOffset: 3, borderRadius: 4 }} />
                   <span style={{ font: "500 11px var(--vg-font-mono)", color: "#CF2116" }}>F6 · lu comme donnée</span>
                 </div>
               )}
               {copy.crop === "P1" && (
                 <div style={{ position: "relative", height: 150, background: "#25292d", overflow: "hidden" }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`${base}/P1.png`} alt="Photo floue du cordon de soudure" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
+                  <img src={withBypass(`${base}/P1.png`)} alt="Photo floue du cordon de soudure" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} />
                   <div style={{ position: "absolute", left: 14, right: 14, bottom: 12, padding: "8px 10px", borderRadius: 8, background: "rgba(11,13,15,.82)", color: "#ffffff" }}>
                     <div style={{ display: "flex", justifyContent: "space-between", font: "500 12px var(--vg-font-mono)" }}>
                       <span>netteté {run.sharpness.score.toFixed(2).replace(".", ",")}</span>

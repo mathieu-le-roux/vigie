@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
+import BLink from "@/components/vigie/BLink";
 import type { RunOutput } from "@/lib/schema";
 import type { Registry } from "@/lib/data";
 import { TriageView } from "./TriageView";
@@ -31,7 +31,7 @@ export function ImportResult({ registry }: { registry: Registry }) {
       <div style={{ minHeight: "100vh", background: "var(--vg-ground)", padding: 40, fontFamily: "var(--vg-font-text)" }}>
         <p>Aucun constat importé dans cette session.</p>
         <p>
-          <Link href="/triage/NC-2026-0412-017">Retour au triage</Link>
+          <BLink href="/triage/NC-2026-0412-017">Retour au triage</BLink>
         </p>
       </div>
     );

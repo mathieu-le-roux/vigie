@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { withBypass } from "@/lib/bypass";
 import type { RunOutput } from "@/lib/schema";
 import { TIERS, type TierId } from "@/lib/tiers";
 
@@ -161,7 +162,7 @@ export function VoicePanel({
       {notePath && (
         <audio
           ref={audioRef}
-          src={notePath}
+          src={withBypass(notePath)}
           onPlay={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}

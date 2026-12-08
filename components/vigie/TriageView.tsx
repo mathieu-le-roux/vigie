@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { RunOutput, FieldKey } from "@/lib/schema";
+import { withBypass } from "@/lib/bypass";
 import type { Registry } from "@/lib/data";
 import { TIERS, type TierId, HONEST_TIER_NOTE } from "@/lib/tiers";
 import { Header } from "./Header";
@@ -66,7 +67,7 @@ export function TriageView({
       const ctrl = new AbortController();
       abortRef.current = ctrl;
       try {
-        const res = await fetch("/api/triage", {
+        const res = await fetch(withBypass("/api/triage"), {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ caseId: run.case_id, tier: t }),
@@ -126,7 +127,7 @@ export function TriageView({
   );
 
   const onSign = useCallback(async () => {
-    await fetch("/api/audit", {
+    await fetch(withBypass("/api/audit"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "sign_and_send_mrb", case_id: run.case_id, tier }),
@@ -135,7 +136,7 @@ export function TriageView({
   }, [run.case_id, tier]);
 
   const onSendRequests = useCallback(async () => {
-    await fetch("/api/audit", {
+    await fetch(withBypass("/api/audit"), {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ action: "send_requests", case_id: run.case_id, reasons: run.draft.block_reasons.map((r) => r.code) }),
@@ -144,7 +145,7 @@ export function TriageView({
 
   const onCorrect = useCallback(
     async (field: FieldKey, value: string) => {
-      await fetch("/api/correction", {
+      await fetch(withBypass("/api/correction"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ case_id: run.case_id, field, from: run.draft.fields[field as keyof typeof run.draft.fields], to: value }),

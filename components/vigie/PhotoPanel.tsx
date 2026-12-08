@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { withBypass } from "@/lib/bypass";
 import gsap from "gsap";
 import type { RunOutput } from "@/lib/schema";
 
@@ -68,7 +69,7 @@ export function PhotoPanel({
       <div style={{ position: "relative", aspectRatio: "10 / 7", overflow: "hidden" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src={photoPath}
+          src={withBypass(photoPath)}
           alt="Cordon de soudure bout à bout sur tôle d’acier"
           style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", display: "block" }}
         />

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { withBypass } from "@/lib/bypass";
 import { useRouter } from "next/navigation";
 import type { TierId } from "@/lib/tiers";
 
@@ -28,7 +29,7 @@ export function ImportDialog({ tier, onClose }: { tier: TierId; onClose: () => v
       if (note) fd.set("note", note);
       fd.set("station", "S4");
       fd.set("bloc", "412");
-      const res = await fetch("/api/triage", { method: "POST", body: fd });
+      const res = await fetch(withBypass("/api/triage"), { method: "POST", body: fd });
       if (!res.ok || !res.body) throw new Error(`HTTP ${res.status}`);
       const reader = res.body.getReader();
       const decoder = new TextDecoder();

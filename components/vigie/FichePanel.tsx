@@ -1,6 +1,7 @@
 "use client";
 
 import type { RunOutput } from "@/lib/schema";
+import { withBypass } from "@/lib/bypass";
 import { TIERS, type TierId } from "@/lib/tiers";
 
 // Fiche scannée réelle + boîtes OCR 4.1 (include_blocks) en pointillés, tags F# et confiance.
@@ -42,7 +43,7 @@ export function FichePanel({
       </div>
       <div style={{ position: "relative", width: "100%" }}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={fichePath} alt="Scan de la fiche FC-VT-03 remplie à la main" style={{ width: "100%", display: "block" }} />
+        <img src={withBypass(fichePath)} alt="Scan de la fiche FC-VT-03 remplie à la main" style={{ width: "100%", display: "block" }} />
         {run.ocr_blocks.map((b) => {
           if (!b.bbox) return null;
           const active = activeEvidence.has(b.id);

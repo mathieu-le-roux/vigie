@@ -1,4 +1,4 @@
-import Link from "next/link";
+import BLink from "@/components/vigie/BLink";
 
 // Déploiement et succès — maquette statique, texte du kit (tier 1 adapté : Large 4).
 const ON = "#1747E6";
@@ -154,9 +154,9 @@ export default function DeploiementPage() {
         </p>
 
         <nav className="mt-6 flex gap-4 font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">
-          <Link href="/" className="underline underline-offset-4">Tri</Link>
-          <Link href="/terrain" className="underline underline-offset-4">Terrain</Link>
-          <Link href="/banc" className="underline underline-offset-4">Banc d&rsquo;essai</Link>
+          <BLink href="/" className="underline underline-offset-4">Tri</BLink>
+          <BLink href="/terrain" className="underline underline-offset-4">Terrain</BLink>
+          <BLink href="/banc" className="underline underline-offset-4">Banc d&rsquo;essai</BLink>
         </nav>
       </div>
     </main>
