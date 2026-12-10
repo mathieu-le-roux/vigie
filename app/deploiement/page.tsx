@@ -9,7 +9,7 @@ const tiers = [
     tag: "tier 1 · prouver",
     name: "API Mistral",
     where: "Endpoint régional UE (api.eu.mistral.ai)",
-    models: "Large 4 · OCR 4.1 · Voxtral Transcribe",
+    models: "Large 4 · OCR 4.1 · Voxtral Transcribe (disponibilité régionale vérifiée le 10 déc.)",
     hw: "Aucun",
     data: "Inférence traitée dans l'UE et l'AELE ; le plan de contrôle (clés, facturation) reste global, sujet séparé",
     when: "Prouver la valeur en deux semaines, sur données synthétiques ; toute donnée réelle exige un accord explicite du client",
@@ -20,7 +20,7 @@ const tiers = [
     tag: "tier 2 · produire",
     name: "Sur site",
     where: "Nœud GPU sur le réseau du chantier",
-    models: "Small 4 (119 B MoE, 6 B actifs, Apache 2.0) · OCR 4.1 en conteneur (à valider) · Voxtral",
+    models: "Small 4 (119 B MoE, 6 B actifs, Apache 2.0) · OCR 4.1 en conteneur (à valider) · Voxtral sur site (à valider)",
     hw: "4×H100, 2×H200 ou 1 DGX B200 au minimum",
     data: "Objectif : rester sur le réseau du chantier — exigence à vérifier sur toute la chaîne (OCR, transcription, journaux, dépendances)",
     when: "La production en atelier, intégrée à l’outil qualité existant",
@@ -62,7 +62,7 @@ const route = [
   { kind: "plus d’utilisateurs", title: "Atelier coque", body: "Tous les postes de soudure, les chefs d’équipe en relais." },
   { kind: "plus d’usages", title: "Tout le chantier", body: "Autres contrôles : ressuage, rapports d’ultrasons scannés." },
   { kind: "nouveau produit", title: "NCR fournisseurs", body: "Certificats matière 3.1 (EN 10204) lus par Document AI." },
-  { kind: "nouveau produit", title: "Modèle maison", body: "Forge, entraîné sur l’historique NCR du client, chez lui." },
+  { kind: "nouveau produit", title: "Modèle maison", body: "Modèle adapté à l’historique NCR du client ; fine-tuning et hébergement sur site à valider avec Mistral." },
 ];
 
 export default function DeploiementPage() {
@@ -72,7 +72,7 @@ export default function DeploiementPage() {
         <p className="font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">Déploiement et succès</p>
         <h1 className="mt-2 text-3xl font-semibold tracking-tight">Un pipeline, trois lieux d&rsquo;exécution</h1>
         <p className="mt-2 max-w-2xl text-sm text-[#4A535B]">
-          Le modèle suit le matériel disponible. Les données restent là où elles sont nées : sur le chantier, ou sur l&rsquo;appareil.
+          Le modèle suit le matériel disponible. Selon le tier, les données partent vers l&rsquo;API régionale européenne ou restent sur le chantier ou l&rsquo;appareil : une exigence à vérifier sur toute la chaîne, pas un effet automatique.
         </p>
 
         <div className="mt-8 grid gap-4 md:grid-cols-3">
