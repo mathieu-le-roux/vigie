@@ -32,7 +32,7 @@ export default function TerrainPage() {
           </div>
           <div className="px-4 py-4">
             <div className="flex items-center justify-between text-xs text-[#4A535B]">
-              <span>Dictée · Voxtral Realtime</span>
+              <span>Dictée · Voxtral Transcribe</span>
               <span className="font-mono">0:08</span>
             </div>
             <div className="mt-3 flex h-10 items-end gap-1" aria-hidden>

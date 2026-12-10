@@ -60,9 +60,9 @@ export const TIERS: Record<TierId, TierConfig> = {
     visionModel: "ministral-14b-2512",
     visionLabel: "Ministral 3 14B",
     ocrModel: "mistral-ocr-4-1",
-    ocrLabel: "OCR 4.1 en conteneur local",
+    ocrLabel: "OCR 4.1 en conteneur (à valider)",
     sttModel: "voxtral-mini-transcribe-3-0",
-    sttLabel: "Voxtral Realtime local",
+    sttLabel: "Transcription locale (à valider)",
     modelsLine: "Ministral 3 14B · Voxtral",
     dataLine: "Traité sur le poste durci, synchronisé au retour réseau",
     honestNote:

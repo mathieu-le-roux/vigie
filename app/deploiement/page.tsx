@@ -8,11 +8,11 @@ const tiers = [
   {
     tag: "tier 1 · prouver",
     name: "API Mistral",
-    where: "Cloud Mistral, en Europe",
+    where: "Endpoint régional UE (api.eu.mistral.ai)",
     models: "Large 4 · OCR 4.1 · Voxtral Transcribe",
     hw: "Aucun",
-    data: "Sortent du chantier, chiffrées",
-    when: "Prouver la valeur en deux semaines, sur données synthétiques ou déclassifiées",
+    data: "Inférence traitée dans l'UE et l'AELE ; le plan de contrôle (clés, facturation) reste global, sujet séparé",
+    when: "Prouver la valeur en deux semaines, sur données synthétiques ; toute donnée réelle exige un accord explicite du client",
     dark: false,
     z: [ON, ON, ON],
   },
@@ -20,9 +20,9 @@ const tiers = [
     tag: "tier 2 · produire",
     name: "Sur site",
     where: "Nœud GPU sur le réseau du chantier",
-    models: "Small 4 (119 B MoE, 6 B actifs, Apache 2.0) · OCR 4.1 en conteneur · Voxtral",
+    models: "Small 4 (119 B MoE, 6 B actifs, Apache 2.0) · OCR 4.1 en conteneur (à valider) · Voxtral",
     hw: "4×H100, 2×H200 ou 1 DGX B200 au minimum",
-    data: "Restent sur le réseau du chantier",
+    data: "Objectif : rester sur le réseau du chantier — exigence à vérifier sur toute la chaîne (OCR, transcription, journaux, dépendances)",
     when: "La production en atelier, intégrée à l’outil qualité existant",
     dark: true,
     z: [OFF, ON, ON],
@@ -31,9 +31,9 @@ const tiers = [
     tag: "tier 3 · au plus près",
     name: "Hors réseau",
     where: "Poste durci, fond de coque",
-    models: "Ministral 3 8B ou 14B (vision, Apache 2.0) · Voxtral Realtime 4B",
+    models: "Ministral 3 8B ou 14B (vision, Apache 2.0) · transcription vocale hors réseau à valider",
     hw: "GPU embarqué",
-    data: "Restent sur l’appareil, synchronisées au retour réseau",
+    data: "Objectif : rester sur l'appareil si chaque maillon est vérifié ; synchronisation au retour réseau",
     when: "Les zones sans réseau, et la capture vocale gants aux mains",
     dark: false,
     z: [OFF, OFF, ON],
@@ -150,7 +150,7 @@ export default function DeploiementPage() {
         </ol>
 
         <p className="mt-10 border-t border-[#B8C0C7] pt-4 text-xs text-[#4A535B]">
-          Cas d'école fictif, aucun client réel. Tiers, modèles et exigences matérielles d&rsquo;après la documentation publique de Mistral (Large 4, Small 4, Ministral 3, OCR 4.1, Voxtral Realtime). Plan et indicateurs à valider avec le client.
+          Cas d'école fictif, aucun client réel. Tiers, modèles et exigences matérielles d&rsquo;après la documentation publique de Mistral (Large 4, Small 4, Ministral 3, OCR 4.1, Voxtral Transcribe ; endpoint régional UE). Les éléments marqués « à valider » ne sont pas confirmés dans la documentation publique. Plan et indicateurs à valider avec le client.
         </p>
 
         <nav className="mt-6 flex gap-4 font-mono text-[11px] uppercase tracking-widest text-[#4A535B]">
